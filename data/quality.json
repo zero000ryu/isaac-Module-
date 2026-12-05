@@ -1,15 +1,15 @@
 {
  "summary": {
-  "openClinics": 7783,
+  "openClinics": 7784,
   "fieldCoverage": {
-   "phone": 7780,
-   "address": 7783,
-   "zip": 7783,
-   "hours": 7358,
+   "phone": 7781,
+   "address": 7784,
+   "zip": 7784,
+   "hours": 7361,
    "dentists": 7048,
-   "doctors": 5657,
-   "programs": 7193,
-   "regFee": 6738,
+   "doctors": 5658,
+   "programs": 7194,
+   "regFee": 6739,
    "website": 0,
    "line": 0,
    "email": 0,
@@ -18,23 +18,23 @@
    "googleRating": 0
   },
   "phoneConflicts": 592,
-  "nameDiffs": 96,
+  "nameDiffs": 97,
   "addressDiffs": 281,
   "relocations": 122,
   "sharedAddress": 439,
   "namedDentists": 13129,
-  "dentistsAtSeveralClinics": 1366,
-  "clinicsWithDoctors": 5657,
+  "dentistsAtSeveralClinics": 1367,
+  "clinicsWithDoctors": 5658,
   "avgCompleteness": 53,
   "hoursCompared": 0,
   "hoursDiffer": 0,
-  "withZip": 7783,
+  "withZip": 7784,
   "withVillage": 1783,
   "tdaMatched": 1346,
   "ownersResolved": 815,
   "byCategory": {
-   "健保特約診所": 6998,
-   "自費診所": 595,
+   "健保特約診所": 6997,
+   "自費診所": 597,
    "醫院牙科": 190,
    "已歇業／終止": 283
   }
@@ -5936,6 +5936,15 @@
    ]
   },
   {
+   "code": "3732010073",
+   "name": "九大牙醫診所",
+   "type": "名稱不一致",
+   "values": [
+    "正大牙醫診所",
+    "九大牙醫診所"
+   ]
+  },
+  {
    "code": "3732010804",
    "name": "永安牙醫診所",
    "type": "電話不一致",
@@ -11054,11 +11063,6 @@
    "3731142165",
    "3731142325"
   ],
-  "李瑄": [
-   "3731033901",
-   "3731043621",
-   "3731043836"
-  ],
   "曾笙庭": [
    "3731053065",
    "3731063570",
@@ -11494,6 +11498,10 @@
   "陳奎元": [
    "0501110514",
    "3707010369"
+  ],
+  "陳怡伶": [
+   "0502080015",
+   "3731063641"
   ]
  }
 }
