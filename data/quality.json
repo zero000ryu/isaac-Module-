@@ -1,14 +1,14 @@
 {
  "summary": {
-  "openClinics": 7784,
+  "openClinics": 7785,
   "fieldCoverage": {
-   "phone": 7781,
-   "address": 7784,
-   "zip": 7784,
+   "phone": 7782,
+   "address": 7785,
+   "zip": 7785,
    "hours": 7361,
    "dentists": 7048,
-   "doctors": 5658,
-   "programs": 7194,
+   "doctors": 5656,
+   "programs": 7195,
    "regFee": 6739,
    "website": 0,
    "line": 0,
@@ -21,20 +21,20 @@
   "nameDiffs": 97,
   "addressDiffs": 281,
   "relocations": 122,
-  "sharedAddress": 439,
-  "namedDentists": 13129,
-  "dentistsAtSeveralClinics": 1367,
-  "clinicsWithDoctors": 5658,
+  "sharedAddress": 441,
+  "namedDentists": 13126,
+  "dentistsAtSeveralClinics": 1366,
+  "clinicsWithDoctors": 5656,
   "avgCompleteness": 53,
   "hoursCompared": 0,
   "hoursDiffer": 0,
-  "withZip": 7784,
+  "withZip": 7785,
   "withVillage": 1783,
   "tdaMatched": 1346,
   "ownersResolved": 815,
   "byCategory": {
    "健保特約診所": 6996,
-   "自費診所": 598,
+   "自費診所": 599,
    "醫院牙科": 190,
    "已歇業／終止": 283
   }
@@ -10743,11 +10743,6 @@
    "3703180020",
    "3735011492"
   ],
-  "陳鈺勳": [
-   "3703150031",
-   "3737040151",
-   "3737181102"
-  ],
   "蔡秉勳": [
    "3703150095",
    "3707010369",
@@ -10857,6 +10852,11 @@
    "3703270387",
    "3717060317",
    "3737071147"
+  ],
+  "邱國洲": [
+   "3703270672",
+   "3717050688",
+   "3736190705"
   ],
   "林彥君": [
    "3703290183",
