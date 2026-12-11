@@ -26,7 +26,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
-VERSION = "v9"
+VERSION = "v10"
 THIN = Side(style="thin", color="000000")
 BORDER = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
 NUM_RE = re.compile(r"^-?(0|[1-9]\d{0,2}(,\d{3})+|[1-9]\d*)(\.\d+)?$")
@@ -524,6 +524,7 @@ def extract_orders(doc):
             m = rx.search(text)  # 取這張單第一次出現的（避免抓到下方備註的「連絡人」）
             info[key] = m.group(1).strip() if m else ""
         info["日期"] = re.sub(r"\s*([/\-.])\s*", r"\1", info["日期"])
+        info["客戶"] = re.sub(r"\s+", " ", info["客戶"].replace("\xa0", " ")).strip()
         info["狀態"] = o["status"]
         info["總計"] = o["total"]
         info["_blocks"] = o["blocks"]
@@ -633,8 +634,15 @@ def customer_groups(orders):
     return groups
 
 
+def file_safe(name):
+    name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", name).strip(" .")
+    return name[:80] or "未填客戶"
+
+
 def process(files, out_dir=None):
-    """把多個 Word 依月份分組，每月寫成一個 Excel。回傳 (結果訊息, 錯誤訊息)。"""
+    """依「客戶 + 月份」分組：每個客戶每個月一個 Excel，
+    放在「2026年06月」這種月份資料夾裡，檔名是「客戶名稱_2026年06月.xlsx」。
+    回傳 (結果訊息, 錯誤訊息)。"""
     from openpyxl import load_workbook
 
     groups = {}   # (年, 月) -> {"files": {路徑: doc}, "rows": [...]}
@@ -654,7 +662,16 @@ def process(files, out_dir=None):
             continue
         for info, items in orders:
             ym = order_month(info, p)
-            g = groups.setdefault(ym, {"files": {}, "rows": [], "orders": 0})
+            g = groups.setdefault((ym, info.get("客戶", "")), {"files": {}, "rows": [], "orders": 0, "seen": {}})
+            no = info.get("單號", "")
+            prev = g["seen"].get(no)
+            if no and prev and prev != p:
+                # 同客戶同單號出現在另一份 Word：以後讀到的為準，移除前一份的
+                g["files"][prev] = [o for o in g["files"][prev] if o[0].get("單號") != no]
+                g["rows"] = [r for r in g["rows"] if not (r["單號"] == no and r["來源檔案"] == prev.name)]
+                g["orders"] -= 1
+            if no:
+                g["seen"][no] = p
             g["files"].setdefault(p, []).append((info, items))
             g["orders"] += 1
             base = {k: info.get(k, "") for k in ("日期", "單號", "客戶", "統編", "連絡人", "狀態")}
@@ -663,9 +680,11 @@ def process(files, out_dir=None):
                 g["rows"].append({**base, **it})
 
     results = []
-    for (y, mo), g in sorted(groups.items()):
-        folder = Path(out_dir) if out_dir else next(iter(g["files"])).parent
-        dst = folder / f"訂貨彙整_{y}年{mo:02d}月.xlsx"
+    for ((y, mo), cust), g in sorted(groups.items()):
+        base_dir = Path(out_dir) if out_dir else next(iter(g["files"])).parent
+        folder = base_dir / f"{y}年{mo:02d}月"
+        folder.mkdir(parents=True, exist_ok=True)
+        dst = folder / f"{file_safe(cust)}_{y}年{mo:02d}月.xlsx"
         if dst.exists():
             wb = load_workbook(dst)
             old = read_summary(wb[SUMMARY]) if SUMMARY in wb.sheetnames else []
@@ -679,9 +698,11 @@ def process(files, out_dir=None):
             sheet = safe_sheet_name(p.stem)
             if sheet in wb.sheetnames:  # 同一個 Word 再轉一次 → 覆蓋
                 del wb[sheet]
-            build_layout(wb.create_sheet(sheet), customer_groups(file_orders))
+            if file_orders:
+                build_layout(wb.create_sheet(sheet), customer_groups(file_orders))
 
-        rows = [r for r in old if r.get("來源檔案") not in names] + g["rows"]
+        new_nos = {r["單號"] for r in g["rows"] if r.get("單號")}
+        rows = [r for r in old if r.get("來源檔案") not in names and r.get("單號") not in new_nos] + g["rows"]
         # 同客戶排在一起，客戶內依日期、單號；穩定排序，品項維持原順序
         rows.sort(key=lambda r: (str(r.get("客戶", "")), norm(str(r.get("日期", ""))), str(r.get("單號", ""))))
 
@@ -694,7 +715,7 @@ def process(files, out_dir=None):
         n_orders = len({(r.get("單號"), r.get("客戶")) for r in rows})
         try:
             wb.save(dst)
-            results.append(f"{dst.name}：本次讀到 {g['orders']} 張單，這個月共 {n_orders} 張")
+            results.append(f"{folder.name}\\{dst.name}：本次 {g['orders']} 張單，這個月共 {n_orders} 張")
         except PermissionError:
             errors.append(f"{dst.name}：檔案正在開啟中，請先關閉 Excel 再轉換")
     return results, errors
@@ -785,7 +806,10 @@ def gui():
     results, errors = process(files, out_dir)
     msg = ""
     if results:
-        msg += f"完成！Excel 存在：\n{out_dir}\n\n" + "\n".join(results)
+        months = sorted({r.split("\\")[0] for r in results})
+        shown = results if len(results) <= 12 else results[:12] + [f"……其餘 {len(results) - 12} 個檔案"]
+        msg += (f"完成！共 {len(results)} 個客戶檔案，依月份放在：\n{out_dir}\n"
+                f"（{'、'.join(months)}）\n\n" + "\n".join(shown))
     msg += f"\n\n程式版本：{VERSION}"
     if errors:
         msg += "\n\n有問題的檔案：\n" + "\n".join(errors)
