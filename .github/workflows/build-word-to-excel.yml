@@ -1,0 +1,48 @@
+name: Build WordToExcel.exe
+
+on:
+  push:
+    branches: ['claude/**']
+    paths:
+      - 'tools/word_to_excel/word_to_excel.py'
+      - '.github/workflows/build-word-to-excel.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install packages
+        run: python -m pip install python-docx openpyxl pyinstaller
+
+      - name: Build exe
+        working-directory: tools/word_to_excel
+        run: python -m PyInstaller --onefile --windowed --noconfirm --clean --name WordToExcel word_to_excel.py
+
+      - name: Smoke test (CLI mode on a generated Word file)
+        working-directory: tools/word_to_excel
+        shell: pwsh
+        run: |
+          python -c "from docx import Document; d=Document(); d.add_paragraph('單  號：20260601A1\t\t日  期：115 / 06 / 01'); d.add_paragraph('客  戶：測試診所'); t=d.add_table(rows=3, cols=6); [t.cell(0,j).__setattr__('text',h) for j,h in enumerate(['品項','品名','數量','單價','金額','備註'])]; [t.cell(1,j).__setattr__('text',v) for j,v in enumerate(['01','測試品','2','100','200',''])]; t.cell(2,0).text='總計'; t.cell(2,1).text='NT$ 200'; d.save('smoke.docx')"
+          $p = Start-Process -FilePath dist\WordToExcel.exe -ArgumentList 'smoke.docx' -Wait -PassThru
+          if (-not (Test-Path '訂貨彙整_2026年06月.xlsx')) { throw 'exe did not produce the Excel file' }
+          Remove-Item smoke.docx, '訂貨彙整_2026年06月.xlsx'
+
+      - name: Commit exe back to this branch
+        shell: bash
+        run: |
+          cp tools/word_to_excel/dist/WordToExcel.exe tools/word_to_excel/WordToExcel.exe
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/word_to_excel/WordToExcel.exe
+          git commit -m "Build WordToExcel.exe" || exit 0
+          git push
