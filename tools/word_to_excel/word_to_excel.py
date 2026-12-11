@@ -12,6 +12,7 @@
 - 之後每個 Word 檔一個工作表，保留原本版面
 - 同月份的 Excel 已存在時會「加進去」；同一個 Word 再轉一次會覆蓋舊資料，不會重複
 """
+import io
 import math
 import re
 import sys
@@ -25,7 +26,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
-VERSION = "v5"
+VERSION = "v6（含 Logo 圖片）"
 THIN = Side(style="thin", color="000000")
 BORDER = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
 NUM_RE = re.compile(r"^-?(0|[1-9]\d{0,2}(,\d{3})+|[1-9]\d*)(\.\d+)?$")
@@ -135,6 +136,7 @@ def read_table(table):
                     "style": run_style(cell.paragraphs),
                     "align": para_align(cell.paragraphs[0]) if cell.paragraphs else "left",
                     "fill": cell_fill(tc),
+                    "imgs": images_in(tc, table.part),
                 }
                 cells.append(info)
                 if vm == "restart":
@@ -186,6 +188,73 @@ def safe_sheet_name(name):
     return name[:31]
 
 
+# ---------- 圖片（Logo、QR Code…） ----------
+
+EMU_PER_PX = 9525
+_img_cache = {}
+
+
+def images_in(elm, part):
+    """找出這個段落／儲存格「自己」的圖片（不含文字方塊裡的），
+    回傳 [(PNG bytes, 寬 px, 高 px, 是否浮動), ...]"""
+    out = []
+    for blip in elm.iter(qn("a:blip")):
+        owner = next((a for a in blip.iterancestors() if a.tag == qn("w:p")), None)
+        if elm.tag == qn("w:p") and owner is not elm:
+            continue
+        frame = next((a for a in blip.iterancestors()
+                      if a.tag in (qn("wp:anchor"), qn("wp:inline"))), None)
+        if frame is None:
+            continue
+        ext = frame.find(qn("wp:extent"))
+        w = max(1, int(int(ext.get("cx")) / EMU_PER_PX))
+        h = max(1, int(int(ext.get("cy")) / EMU_PER_PX))
+        rid = blip.get(qn("r:embed"))
+        crop = blip.getparent().find(qn("a:srcRect"))
+        crop_key = tuple(crop.get(k, "0") for k in "ltrb") if crop is not None else None
+        key = (id(part), rid, crop_key, w, h)
+        if key not in _img_cache:
+            try:
+                data = image_bytes(part.related_parts[rid].blob, crop, w, h)
+            except Exception:  # noqa: BLE001 — 圖片格式讀不了就略過
+                data = None
+            _img_cache[key] = data
+        if _img_cache[key]:
+            out.append((_img_cache[key], w, h, frame.tag == qn("wp:anchor")))
+    return out
+
+
+def image_bytes(blob, crop, w, h):
+    """依 Word 的裁切設定裁圖，縮成顯示大小（2 倍解析度）後轉 PNG。"""
+    from PIL import Image as PILImage
+    im = PILImage.open(io.BytesIO(blob))
+    im.load()
+    if im.mode not in ("RGB", "RGBA"):
+        im = im.convert("RGBA")
+    if crop is not None:  # 單位：千分之一百分比
+        W, H = im.size
+        l, t, r, b = (int(crop.get(k, "0")) / 100000 for k in "ltrb")
+        box = (int(W * l), int(H * t), int(W * (1 - r)), int(H * (1 - b)))
+        if box[2] > box[0] and box[3] > box[1]:
+            im = im.crop(box)
+    im.thumbnail((w * 2, h * 2))
+    buf = io.BytesIO()
+    im.save(buf, "PNG", optimize=True)
+    return buf.getvalue()
+
+
+def add_images(ws, imgs, row, col=1, x_offset=0):
+    """把圖片放在 (row, col)；回傳圖片佔用的高度（點）。"""
+    from openpyxl.drawing.image import Image as XLImage
+    used = 0
+    for data, w, h, _floating in imgs:
+        pic = XLImage(io.BytesIO(data))
+        pic.width, pic.height = w, h
+        ws.add_image(pic, f"{get_column_letter(col)}{row}")
+        used = max(used, h * 0.75)
+    return used
+
+
 def build_layout(doc, ws):
     """把整份 Word 依原本版面畫進工作表 ws。"""
     blocks = collect_blocks(doc)
@@ -202,6 +271,14 @@ def build_layout(doc, ws):
     for b in blocks:
         if isinstance(b, Paragraph):
             text = b.text
+            imgs = images_in(b._element, b.part)
+            if imgs:
+                h = add_images(ws, imgs, row)
+                if not text.strip() and not all(f for *_, f in imgs):
+                    # 段落裡只有一般（非浮動）圖片：往下留出圖片的高度
+                    ws.row_dimensions[row].height = max(h, 15)
+                    row += 1
+                    continue
             if not text.strip():
                 continue
             style = run_style([b])
@@ -234,6 +311,9 @@ def build_layout(doc, ws):
                 c2 = c1 + info["colspan"] - 1
                 c = ws.cell(row=r1, column=c1, value=to_value(info["text"]))
                 apply_style(c, info["style"], info["align"], info["fill"], border=True)
+                if info.get("imgs"):
+                    h = add_images(ws, info["imgs"], r1, c1)
+                    ws.row_dimensions[r1].height = max(ws.row_dimensions[r1].height or 0, h)
                 merge(ws, r1, c1, r2, c2, border=True)
                 w = max((display_width(l) for l in info["text"].splitlines()), default=0) + 3
                 spans.append((c1, c2, w))

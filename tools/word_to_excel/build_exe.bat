@@ -21,7 +21,7 @@ if exist "WordToExcel.exe" (
 )
 
 echo [1/2] Installing packages...
-"%PY%" -m pip install --upgrade python-docx openpyxl pyinstaller
+"%PY%" -m pip install --upgrade python-docx openpyxl pillow pyinstaller
 if errorlevel 1 goto fail
 
 echo [2/2] Building WordToExcel.exe ...
