@@ -43,7 +43,7 @@ jobs:
           out = p.stdout.decode("utf-8", "replace") + p.stderr.decode("utf-8", "replace")
           print(out)
           assert p.returncode == 0, p.returncode
-          wb = openpyxl.load_workbook("smoke/訂貨總彙整_202601-202602.xlsx")
+          wb = openpyxl.load_workbook("smoke/測試牙醫診所_訂貨總彙整_202601-202602.xlsx")
           assert wb.sheetnames == ["總表", "品項統計", "月份品項統計", "客戶品項統計", "明細"], wb.sheetnames
           assert wb["明細"].max_row >= 4
           print("OK")
@@ -56,7 +56,7 @@ jobs:
           訂貨彙整加總 使用方式
           1. 把「訂貨彙整加總.exe」和要合併的訂貨彙整 Excel 放在同一個資料夾，雙擊 exe。
              或把 Excel 檔（可多選）拖到 exe 上。
-          2. 同一個資料夾會產生「訂貨總彙整_起月-迄月.xlsx」：
+          2. 同一個資料夾會依客戶各產生一個「客戶名稱_訂貨總彙整_起月-迄月.xlsx」：
              總表、品項統計、月份品項統計、客戶品項統計、明細（合計都是公式）。
           3. Windows 第一次執行若出現「Windows 已保護您的電腦」，按「其他資訊」→「仍要執行」。
           "@ | Out-File -Encoding utf8 pkg/使用說明.txt

@@ -8,7 +8,7 @@
 
 讀取每個檔案的「彙整」工作表（表頭：日期、單號、客戶、品項、品名、數量、單價、金額…），
 略過「小計」「合計」和空白列；同一張單號的同一個品項出現兩次只算一次。
-輸出「訂貨總彙整_起月-迄月.xlsx」，工作表：
+每個客戶輸出一個「客戶名稱_訂貨總彙整_起月-迄月.xlsx」，工作表：
   總表        各月份、各客戶的數量和金額
   品項統計    每個品名的總數量、總金額、平均單價（折扣列另外分類）
   月份品項統計 每月 × 品名
@@ -152,7 +152,7 @@ def collect(args):
         elif os.path.isfile(a):
             files.append(a)
     files = sorted({os.path.abspath(f) for f in files
-                    if not os.path.basename(f).startswith(("~$", OUT_PREFIX))})
+                    if not os.path.basename(f).startswith("~$") and OUT_PREFIX not in os.path.basename(f)})
     return files
 
 
@@ -182,7 +182,7 @@ def widths(ws, ws_widths):
         ws.column_dimensions[get_column_letter(i)].width = w
 
 
-def build(rows, out_path):
+def build(rows, out_path, title=OUT_PREFIX):
     rows.sort(key=lambda r: (r["date"] or dt.date.max, r["customer"], r["no"], r["line"]))
     wb = Workbook()
 
@@ -224,7 +224,7 @@ def build(rows, out_path):
 
     # ---------- 總表 ----------
     sm = wb.create_sheet("總表", 0)
-    sm.append([f"{OUT_PREFIX}（{months[0] if months else ''} ~ {months[-1] if months else ''}）"])
+    sm.append([f"{title}（{months[0] if months else ''} ~ {months[-1] if months else ''}）"])
     sm["A1"].font = Font(bold=True, size=14)
     sm.append([f"共 {len(set(r['file'] for r in rows))} 個檔案、{len({r['no'] for r in rows if r['no']})} 張單、{len(rows)} 筆品項；"
                "商品數量不含折扣列，金額已扣折扣"])
@@ -333,6 +333,10 @@ def build(rows, out_path):
     wb.save(out_path)
 
 
+def safe_name(s):
+    return re.sub(r'[\\/:*?"<>|\x00-\x1f]+', "_", s).strip(" .") or "未填客戶"
+
+
 def main(argv):
     # Windows 把輸出導到檔案或管線時預設 cp1252，印中文會當掉
     for stream in (sys.stdout, sys.stderr):
@@ -366,20 +370,32 @@ def main(argv):
     if not uniq:
         print("沒有讀到任何品項。")
         return 1
-    ms = sorted(r["date"].strftime("%Y%m") for r in uniq if r["date"])
-    label = (ms[0] if ms[0] == ms[-1] else f"{ms[0]}-{ms[-1]}") if ms else dt.date.today().strftime("%Y%m%d")
     out_dir = os.path.dirname(files[0]) if argv else base_dir()
-    out = os.path.join(out_dir, f"{OUT_PREFIX}_{label}.xlsx")
-    build(uniq, out)
-    goods = [r for r in uniq if not is_discount(r)]
+    # 依客戶分開存檔：「客戶名稱_訂貨總彙整_起月-迄月.xlsx」
+    by_cust = {}
+    for r in uniq:
+        by_cust.setdefault(r["customer"] or "未填客戶", []).append(r)
+    outs = []
+    for cust in sorted(by_cust):
+        rs = by_cust[cust]
+        ms = sorted(r["date"].strftime("%Y%m") for r in rs if r["date"])
+        label = (ms[0] if ms[0] == ms[-1] else f"{ms[0]}-{ms[-1]}") if ms else dt.date.today().strftime("%Y%m%d")
+        out = os.path.join(out_dir, f"{safe_name(cust)}_{OUT_PREFIX}_{label}.xlsx")
+        build(rs, out, f"{cust} {OUT_PREFIX}")
+        goods = [r for r in rs if not is_discount(r)]
+        print()
+        print(f"【{cust}】")
+        print(f"  商品數量合計：{sum(r['qty'] or 0 for r in goods):,}")
+        print(f"  商品金額合計：{sum(r['amount'] or 0 for r in goods):,}")
+        print(f"  折扣金額合計：{sum(r['amount'] or 0 for r in rs if is_discount(r)):,}")
+        print(f"  應收金額合計：{sum(r['amount'] or 0 for r in rs):,}")
+        outs.append(out)
     print()
-    print(f"商品數量合計：{sum(r['qty'] or 0 for r in goods):,}")
-    print(f"商品金額合計：{sum(r['amount'] or 0 for r in goods):,}")
-    print(f"折扣金額合計：{sum(r['amount'] or 0 for r in uniq if is_discount(r)):,}")
-    print(f"應收金額合計：{sum(r['amount'] or 0 for r in uniq):,}")
     for w in warns:
         print("注意：" + w)
-    print(f"\n已輸出：{out}")
+    print(f"已輸出 {len(outs)} 個檔案（每個客戶一個）：")
+    for o in outs:
+        print("  " + o)
     return 0
 
 

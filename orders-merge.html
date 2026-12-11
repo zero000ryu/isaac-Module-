@@ -143,7 +143,7 @@ tr.disc td{color:var(--muted)}
           <tbody id="rows"></tbody>
         </table>
       </div>
-      <p class="help">改數量或單價時，金額會自動算成「數量×單價」；金額和數量×單價不一樣時會標紅。修改會自動保存在這台裝置；要給別人看或換電腦，請按「存到檔案網站」。</p>
+      <p class="help">下載和存檔會依客戶分開，檔名是「客戶名稱_訂貨總彙整_起月-迄月.xlsx」；上方有選客戶時只存那一家。改數量或單價時，金額會自動算成「數量×單價」；金額和數量×單價不一樣時會標紅。修改會自動保存在這台裝置；要給別人看或換電腦，請按「存到檔案網站」。</p>
     </section>
   </div>
 </div>
@@ -366,8 +366,8 @@ function sheet(rows, cols) {
 }
 const nc = (v, z, f) => (v == null || v === "") && !f ? "" : { t: "n", v: Number(v) || 0, ...(z ? { z } : {}), ...(f ? { f } : {}) };
 function serial(d) { const [y, m, dd] = d.split("-").map(Number); return (Date.UTC(y, m - 1, dd) - Date.UTC(1899, 11, 30)) / 864e5; }
-function buildWorkbook() {
-  const rows = [...state.rows].sort(sortRows);
+function buildWorkbook(cust) {
+  const rows = state.rows.filter(r => (r.customer || "未填客戶") === cust).sort(sortRows);
   const n = rows.length + 1;
   const det = [["月份", "日期", "單號", "客戶", "品項", "品名", "類別", "數量", "單價", "金額", "備註", "來源"]];
   rows.forEach(r => det.push([monthOf(r), r.date ? { t: "n", v: serial(r.date), z: "yyyy/mm/dd" } : "", r.no, r.customer, r.line, r.name, isDisc(r) ? "折扣" : "商品", nc(r.qty, QTY), nc(r.price, MONEY), nc(r.amount, MONEY), r.note, r.file]));
@@ -378,7 +378,7 @@ function buildWorkbook() {
 
   const R = c => `明細!$${c}$2:$${c}$${n}`;
   const months = [...new Set(rows.map(monthOf))].sort(), custs = [...new Set(rows.map(r => r.customer))].sort((a, b) => a.localeCompare(b, "zh-Hant"));
-  const sm = [[`訂貨總彙整（${months[0]} ~ ${months[months.length - 1]}）`], ["商品數量不含折扣列；應收金額已扣折扣。改「明細」的數字，這裡會自動重算。"], [],
+  const sm = [[`${cust} 訂貨總彙整（${months[0]} ~ ${months[months.length - 1]}）`], ["商品數量不含折扣列；應收金額已扣折扣。改「明細」的數字，這裡會自動重算。"], [],
     ["月份", "客戶", "單數", "商品數量", "商品金額", "折扣", "應收金額"]];
   const first = sm.length + 1;
   months.forEach(m => custs.forEach(c => {
@@ -423,13 +423,20 @@ function buildWorkbook() {
   XLSX.utils.book_append_sheet(wb, wsD, "明細");
   const ms = months.filter(m => m.includes("/")).map(m => m.replace("/", ""));
   const label = ms.length ? (ms[0] === ms[ms.length - 1] ? ms[0] : `${ms[0]}-${ms[ms.length - 1]}`) : new Date().toISOString().slice(0, 10).replace(/-/g, "");
-  return { name: `訂貨總彙整_${label}.xlsx`, blob: new Blob([XLSX.write(wb, { bookType: "xlsx", type: "array", compression: true })], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }) };
+  return { name: `${safeFile(cust)}_訂貨總彙整_${label}.xlsx`, blob: new Blob([XLSX.write(wb, { bookType: "xlsx", type: "array", compression: true })], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }) };
 }
-$("#dl").addEventListener("click", () => {
-  const f = buildWorkbook();
-  const a = document.createElement("a"); a.href = URL.createObjectURL(f.blob); a.download = f.name;
-  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
-  toast("已下載 " + f.name);
+/* 依客戶分開存檔：「客戶名稱_訂貨總彙整_起月-迄月.xlsx」；有選客戶時只存那一家 */
+const safeFile = s => String(s).replace(/[\\/:*?"<>|\u0000-\u001f]+/g, "_").replace(/^[ .]+|[ .]+$/g, "") || "未填客戶";
+const exportCusts = () => ui.cust ? [ui.cust] : [...new Set(state.rows.map(r => r.customer || "未填客戶"))].sort((a, b) => a.localeCompare(b, "zh-Hant"));
+$("#dl").addEventListener("click", async () => {
+  const cs = exportCusts();
+  for (const c of cs) {
+    const f = buildWorkbook(c);
+    const a = document.createElement("a"); a.href = URL.createObjectURL(f.blob); a.download = f.name;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    if (cs.length > 1) await new Promise(r => setTimeout(r, 600)); // 連續下載多個檔案時稍微間隔，瀏覽器才不會擋
+  }
+  toast(cs.length > 1 ? `已下載 ${cs.length} 個客戶的檔案` : "已下載 " + buildWorkbook(cs[0]).name);
 });
 
 /* ---------- ERP：登入、檔案網站 ---------- */
@@ -487,12 +494,16 @@ $("#pickBox").addEventListener("click", async e => {
   if (errs.length) $("#log").innerHTML += errs.map(x => `<div class="err">${esc(x)}</div>`).join("");
 });
 $("#fsSave").addEventListener("click", async () => {
-  const f = buildWorkbook();
+  const cs = exportCusts(); let n = 0, dup = 0, last = "";
   try {
-    const r = await erpApi(`${FILES_API}&folder=${encodeURIComponent(SAVE_FOLDER)}&name=${encodeURIComponent(f.name)}`, { method: "POST", raw: f.blob });
-    toast(r.duplicate ? "檔案網站已經有一模一樣的檔案" : `已存到檔案網站「${SAVE_FOLDER}」：${f.name}`);
+    for (const c of cs) {
+      const f = buildWorkbook(c); last = f.name;
+      const r = await erpApi(`${FILES_API}&folder=${encodeURIComponent(SAVE_FOLDER)}&name=${encodeURIComponent(f.name)}`, { method: "POST", raw: f.blob });
+      r.duplicate ? dup++ : n++;
+    }
+    toast(cs.length > 1 ? `已存 ${n} 個客戶的檔案到檔案網站「${SAVE_FOLDER}」` + (dup ? `，${dup} 個內容沒變` : "") : (dup ? "檔案網站已經有一模一樣的檔案" : `已存到檔案網站「${SAVE_FOLDER}」：${last}`));
     pick.files = [];
-  } catch (e) { toast(e.status === 401 ? "登入已過期，請重新登入後再存（資料還在這台裝置）" : "存檔失敗：" + e.message); }
+  } catch (e) { toast((e.status === 401 ? "登入已過期，請重新登入後再存（資料還在這台裝置）" : "存檔失敗：" + e.message) + (n + dup ? `（已存 ${n + dup} 個）` : "")); }
 });
 
 load();
