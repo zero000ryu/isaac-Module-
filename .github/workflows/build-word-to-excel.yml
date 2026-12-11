@@ -34,8 +34,9 @@ jobs:
         run: |
           python -c "from docx import Document; d=Document(); d.add_paragraph('單  號：20260601A1\t\t日  期：115 / 06 / 01'); d.add_paragraph('客  戶：測試診所'); t=d.add_table(rows=3, cols=6); [t.cell(0,j).__setattr__('text',h) for j,h in enumerate(['品項','品名','數量','單價','金額','備註'])]; [t.cell(1,j).__setattr__('text',v) for j,v in enumerate(['01','測試品','2','100','200',''])]; t.cell(2,0).text='總計'; t.cell(2,1).text='NT$ 200'; d.save('smoke.docx')"
           $p = Start-Process -FilePath dist\WordToExcel.exe -ArgumentList 'smoke.docx' -Wait -PassThru
-          if (-not (Test-Path '訂貨彙整_2026年06月.xlsx')) { throw 'exe did not produce the Excel file' }
-          Remove-Item smoke.docx, '訂貨彙整_2026年06月.xlsx'
+          if (-not (Test-Path '2026年06月\測試診所_2026年06月.xlsx')) { throw 'exe did not produce the Excel file' }
+          Remove-Item smoke.docx
+          Remove-Item -Recurse '2026年06月'
 
       - name: Commit exe back to this branch
         shell: bash
