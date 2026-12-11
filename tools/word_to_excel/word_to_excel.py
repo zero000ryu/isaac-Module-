@@ -26,7 +26,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
-VERSION = "v8"
+VERSION = "v9"
 THIN = Side(style="thin", color="000000")
 BORDER = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
 NUM_RE = re.compile(r"^-?(0|[1-9]\d{0,2}(,\d{3})+|[1-9]\d*)(\.\d+)?$")
@@ -633,7 +633,7 @@ def customer_groups(orders):
     return groups
 
 
-def process(files):
+def process(files, out_dir=None):
     """把多個 Word 依月份分組，每月寫成一個 Excel。回傳 (結果訊息, 錯誤訊息)。"""
     from openpyxl import load_workbook
 
@@ -664,7 +664,7 @@ def process(files):
 
     results = []
     for (y, mo), g in sorted(groups.items()):
-        folder = next(iter(g["files"])).parent
+        folder = Path(out_dir) if out_dir else next(iter(g["files"])).parent
         dst = folder / f"訂貨彙整_{y}年{mo:02d}月.xlsx"
         if dst.exists():
             wb = load_workbook(dst)
@@ -702,8 +702,45 @@ def process(files):
 
 # ---------- 執行介面 ----------
 
+# ---------- 存檔資料夾（建議放 OneDrive / Google 雲端硬碟，換電腦也能接著編輯） ----------
+
+def config_path():
+    import os
+    base = os.environ.get("APPDATA") or str(Path.home())
+    return Path(base) / "WordToExcel" / "config.json"
+
+
+def load_out_dir():
+    import json
+    try:
+        d = json.loads(config_path().read_text(encoding="utf-8")).get("out_dir")
+        return d if d and Path(d).is_dir() else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def save_out_dir(d):
+    import json
+    p = config_path()
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps({"out_dir": str(d)}, ensure_ascii=False), encoding="utf-8")
+
+
+def cloud_default():
+    """找電腦上的雲端同步資料夾（OneDrive、Google 雲端硬碟）。"""
+    import os
+    cands = [os.environ.get(k) for k in ("OneDrive", "OneDriveConsumer", "OneDriveCommercial")]
+    home = Path.home()
+    cands += [str(home / "OneDrive"), str(home / "Google Drive" / "我的雲端硬碟"),
+              str(home / "Google Drive" / "My Drive"), "G:\\我的雲端硬碟", "G:\\My Drive"]
+    for c in cands:
+        if c and Path(c).is_dir():
+            return str(Path(c) / "訂貨彙整")
+    return None
+
+
 def gui():
-    """雙擊執行檔時：跳出視窗選檔案，可一次選多個。"""
+    """雙擊執行檔時：選 Word 檔 → 確認存檔資料夾 → 轉換。"""
     import os
     import tkinter as tk
     from tkinter import filedialog, messagebox
@@ -716,16 +753,45 @@ def gui():
     )
     if not files:
         return
-    results, errors = process(files)
+
+    out_dir = load_out_dir()
+    if out_dir:
+        ans = messagebox.askyesnocancel(
+            "存檔位置",
+            f"Excel 會存到：\n{out_dir}\n\n按「是」繼續\n按「否」換一個資料夾",
+        )
+        if ans is None:
+            return
+        if ans is False:
+            out_dir = None
+    if not out_dir:
+        suggest = cloud_default()
+        messagebox.showinfo(
+            "選擇存檔資料夾",
+            "請選擇 Excel 要存放的資料夾。\n\n"
+            "想在不同電腦用同一個帳號接著編輯，請選 OneDrive 或 Google 雲端硬碟裡的資料夾"
+            + (f"\n（建議：{suggest}）" if suggest else "") + "。",
+        )
+        if suggest:
+            Path(suggest).mkdir(parents=True, exist_ok=True)
+        out_dir = filedialog.askdirectory(
+            title="選擇 Excel 存檔資料夾",
+            initialdir=suggest or str(Path(files[0]).parent),
+        )
+        if not out_dir:
+            return
+        save_out_dir(out_dir)  # 記住，下次不用再選
+
+    results, errors = process(files, out_dir)
     msg = ""
     if results:
-        msg += "完成！Excel 存在 Word 檔同一個資料夾：\n\n" + "\n".join(results)
+        msg += f"完成！Excel 存在：\n{out_dir}\n\n" + "\n".join(results)
     msg += f"\n\n程式版本：{VERSION}"
     if errors:
         msg += "\n\n有問題的檔案：\n" + "\n".join(errors)
     (messagebox.showerror if errors and not results else messagebox.showinfo)(f"Word 轉 Excel {VERSION}", msg.strip())
     if results:
-        os.startfile(Path(files[0]).parent)
+        os.startfile(out_dir)
 
 
 def expand(args):
