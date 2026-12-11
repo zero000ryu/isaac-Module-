@@ -26,7 +26,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
-VERSION = "v6（含 Logo 圖片）"
+VERSION = "v7"
 THIN = Side(style="thin", color="000000")
 BORDER = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
 NUM_RE = re.compile(r"^-?(0|[1-9]\d{0,2}(,\d{3})+|[1-9]\d*)(\.\d+)?$")
@@ -255,6 +255,9 @@ def add_images(ws, imgs, row, col=1, x_offset=0):
     return used
 
 
+KEEP_KEYS = ("單號", "日期", "客戶", "地址", "電話/傳真", "連絡人")
+
+
 def build_layout(doc, ws):
     """把整份 Word 依原本版面畫進工作表 ws。"""
     blocks = collect_blocks(doc)
@@ -267,19 +270,17 @@ def build_layout(doc, ws):
     para_rows = []  # (row, 文字, 跨欄數, 字體大小) 用來估算列高
     row = 1
     t_iter = iter(tables)
+    in_order = False  # 目前是否在某張單的「單號～出貨表格」之間
 
     for b in blocks:
         if isinstance(b, Paragraph):
             text = b.text
-            imgs = images_in(b._element, b.part)
-            if imgs:
-                h = add_images(ws, imgs, row)
-                if not text.strip() and not all(f for *_, f in imgs):
-                    # 段落裡只有一般（非浮動）圖片：往下留出圖片的高度
-                    ws.row_dimensions[row].height = max(h, 15)
-                    row += 1
-                    continue
-            if not text.strip():
+            if LABEL_RE["單號"].search(text):
+                in_order = True
+                if row > 1:
+                    row += 1  # 每張單之間空一列
+            # 只保留：單號、日期、客戶、地址、電話、連絡人（公司抬頭、備註、匯款資訊等都略過）
+            if not (in_order and any(LABEL_RE[k].search(text) for k in KEEP_KEYS)):
                 continue
             style = run_style([b])
             align = para_align(b)
@@ -303,6 +304,12 @@ def build_layout(doc, ws):
             row += 1
         else:
             cells, nrows, _ = next(t_iter)
+            grid, g_rows = table_grid(b)
+            is_items = find_header(grid, g_rows)[0] is not None or \
+                any("NT$" in norm(t).upper() for t in grid.values())
+            if not (in_order and is_items):
+                continue  # 只保留每張單的出貨表格
+            in_order = False
             spans = []
             for info in cells:
                 r1 = row + info["row"]
@@ -325,7 +332,6 @@ def build_layout(doc, ws):
                     add = (w - cur) / (c2 - c1 + 1)
                     for c in range(c1, c2 + 1):
                         col_width[c] += add
-            row += 1  # 表格後空一列
 
     for c, w in col_width.items():
         ws.column_dimensions[get_column_letter(c)].width = min(w, 50)
