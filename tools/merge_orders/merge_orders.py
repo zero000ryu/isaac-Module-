@@ -382,5 +382,8 @@ def main(argv):
 if __name__ == "__main__":
     code = main(sys.argv[1:])
     if getattr(sys, "frozen", False) and os.name == "nt":
-        input("\n按 Enter 關閉視窗…")
+        try:
+            input("\n按 Enter 關閉視窗…")
+        except EOFError:
+            pass
     sys.exit(code)
