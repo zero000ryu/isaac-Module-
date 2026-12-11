@@ -57,6 +57,14 @@
 - 下載一個彙整 Excel（應收總表、出貨明細、每張應收單各一個工作表），或每張應收單各一個檔案（ZIP）
 - 放在牙材 ERP 裡（`scripts/build_erp_shipping.py` 產生 dental-erp 的 `tools/shipping.html`）時多一個「匯入 ERP」步驟，把出貨單建成 ERP 的已出貨訂單
 
+## 訂貨彙整加總（`orders-merge.html`）
+放在牙材 ERP 的 `/tools/orders-merge.html`，用 ERP 帳號登入後使用（`scripts/build_erp_orders_merge.py` 產生 dental-erp 的頁面）。
+- 上傳多個月份的「訂貨彙整_YYYY年MM月.xlsx」，或從 ERP 檔案網站勾選，合併成一張明細；讀「彙整」工作表，略過小計和合計，同單號同品項重複的只算一次
+- 依品項、月份、客戶、月份×品項統計數量和金額；折扣列（單價或金額是負的）不算進商品數量，應收金額已扣折扣
+- 明細可直接修改、新增、刪除，統計即時更新；修改自動存在這台裝置
+- 下載「訂貨總彙整」Excel（總表、品項統計、月份品項統計、明細，合計都是公式），或存到檔案網站的「訂貨彙整」資料夾，之後再開啟繼續編輯
+- 離線版：`python tools/merge_orders/merge_orders.py 資料夾`（需要 openpyxl）輸出同樣的加總 Excel
+
 ## 全台牙醫診所資料庫（`dental.html`）
 網址：**https://dental.top-geng.com/**（登入後使用；每日排程以 `scripts/upload_erp_data.py` 和 secret `DENTAL_DATA_TOKEN` 把資料送進 ERP）
 
