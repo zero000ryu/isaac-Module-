@@ -1,0 +1,513 @@
+<title>訂貨彙整加總</title>
+<meta name="description" content="把多個月份的訂貨彙整 Excel 合併，線上編輯並統計數量和金額。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#f3f5f8; --panel:#ffffff; --ink:#18202e; --muted:#5b6577; --line:#dbe0e8;
+  --accent:#2747a8; --accent-ink:#ffffff; --accent-soft:#e4eaf9;
+  --warn:#a8461d; --warn-soft:#fbebe3; --ok:#22714a; --ok-soft:#e1f1e8;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#10141b; --panel:#171d27; --ink:#e4e9f1; --muted:#98a3b5; --line:#2a3342;
+    --accent:#8fa8f0; --accent-ink:#0d1424; --accent-soft:#1f2a45;
+    --warn:#f09a72; --warn-soft:#3a2219; --ok:#7fd1a3; --ok-soft:#183026; color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 var(--f-body)}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px;display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+h1{font-size:22px;margin:0}
+h2{font-size:16px;margin:0}
+.sub{color:var(--muted);margin:2px 0 0}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:20px 16px;text-align:center;cursor:pointer;display:flex;flex-direction:column;gap:6px;align-items:center}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop strong{font-size:16px}
+.drop small{color:var(--muted)}
+button,select,input{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:500}
+button.small{padding:3px 9px;font-size:13px}
+button.danger{color:var(--warn)}
+button:disabled{opacity:.5;cursor:not-allowed}
+select,input[type=search],input[type=text]{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:6px 9px;min-width:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sechead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi span{display:block;font-size:12px;color:var(--muted)}
+.kpi b{font-size:22px;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.kpi.main b{color:var(--accent)}
+.tabs{display:flex;gap:4px;background:var(--bg);border-radius:8px;padding:3px}
+.tabs button{border:0;background:transparent;padding:5px 12px}
+.tabs button.on{background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.12);font-weight:500}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:var(--bg);font-size:12px;color:var(--muted);font-weight:500;position:sticky;top:0}
+td.r,th.r{text-align:right}
+tr.tot td{background:var(--accent-soft);font-weight:700}
+tr.disc td{color:var(--muted)}
+.edit td{padding:2px 3px}
+.edit input{width:100%;border:1px solid transparent;background:transparent;border-radius:4px;padding:4px 6px;font:inherit}
+.edit input:hover{border-color:var(--line)}
+.edit input:focus{border-color:var(--accent);background:var(--panel);outline:none}
+.edit input.r{text-align:right;font-family:var(--f-mono)}
+.edit input.bad{color:var(--warn);font-weight:700}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.help{font-size:13px;color:var(--muted)}
+.log{font-size:13px;color:var(--muted);margin-top:8px}
+.log .err{color:var(--warn)}
+.pill{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;background:var(--warn-soft);color:var(--warn)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.empty{color:var(--muted);padding:18px;text-align:center}
+.user{font-size:13px;color:var(--muted)}
+.user a,.login a{color:var(--accent)}
+.login{text-align:center;padding:40px 16px}
+.pick{margin-top:10px;display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px}
+.pick label{display:flex;gap:8px;align-items:center;font-size:13px}
+.pick label small{color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:8px;font-size:13px;z-index:9}
+[hidden]{display:none!important}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>訂貨彙整加總</h1>
+      <p class="sub">把多個月份的「訂貨彙整」Excel 合併，直接在表格上修改，數量和金額即時加總。</p>
+    </div>
+    <div class="user" id="who"></div>
+  </header>
+
+  <section class="panel login" id="needLogin" hidden>
+    <h2>請先登入</h2>
+    <p class="help">這個頁面要登入牙材 ERP 後才能使用（同一組帳號）。</p>
+    <p><a id="loginLink" href="#">前往登入</a></p>
+  </section>
+
+  <div id="tool" class="wrap" style="padding:0">
+    <section class="panel">
+      <label class="drop" id="drop">
+        <input id="file" type="file" accept=".xlsx,.xls,.xlsm,.csv" multiple hidden>
+        <strong>把 Excel 拖到這裡，或點一下選檔案（可多選）</strong>
+        <small>讀「彙整」工作表（日期、單號、客戶、品名、數量、單價、金額），自動略過小計和合計；同單號同品項重複的只算一次。之前下載的「訂貨總彙整」也可以再放進來繼續編輯。</small>
+      </label>
+      <div class="btns" style="margin-top:10px">
+        <button id="pickOpen" hidden>從檔案網站選檔案</button>
+        <button id="addRow" class="small">新增一列</button>
+        <button id="clearAll" class="small danger">清除全部</button>
+      </div>
+      <div id="pickBox" hidden></div>
+      <div id="log" class="log"></div>
+    </section>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section class="panel">
+      <div class="sechead">
+        <h2>統計</h2>
+        <div class="tabs" id="tabs">
+          <button data-tab="item" class="on">依品項</button>
+          <button data-tab="month">依月份</button>
+          <button data-tab="cust">依客戶</button>
+          <button data-tab="cross">月份 × 品項</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <select id="fMonth" aria-label="月份"></select>
+        <select id="fCust" aria-label="客戶"></select>
+        <input id="fQ" type="search" placeholder="搜尋品名、單號、備註">
+      </div>
+      <div class="tablebox"><table id="statTable"></table></div>
+      <p class="help">「商品數量」不含折扣列（單價或金額是負的），「應收金額」已扣掉折扣。上方的月份、客戶、搜尋也會套用到下面的明細。</p>
+    </section>
+
+    <section class="panel">
+      <div class="sechead">
+        <h2>明細（可直接修改）</h2>
+        <div class="btns">
+          <button id="dl" class="primary">下載加總 Excel</button>
+          <button id="fsSave" hidden>存到檔案網站</button>
+        </div>
+      </div>
+      <div class="tablebox">
+        <table class="edit">
+          <thead><tr><th>日期</th><th>單號</th><th>客戶</th><th>品名</th><th class="r">數量</th><th class="r">單價</th><th class="r">金額</th><th>備註</th><th>來源</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="help">下載和存檔會依客戶分開，檔名是「客戶名稱_訂貨總彙整_起月-迄月.xlsx」（例如「星宇牙醫_訂貨總彙整_202603-202611.xlsx」，名稱後面的「診所」會省略）；上方有選客戶時只存那一家。改數量或單價時，金額會自動算成「數量×單價」；金額和數量×單價不一樣時會標紅。修改會自動保存在這台裝置；要給別人看或換電腦，請按「存到檔案網站」。</p>
+    </section>
+  </div>
+</div>
+<div id="toast" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+"use strict";
+const ERP_MODE = !!document.querySelector('meta[name="erp"]');
+const FILES_API = "/api/lookup?route=files";
+const SAVE_FOLDER = "訂貨彙整";
+const STORE = "orders-merge-v1";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = n => (n == null || n === "" || isNaN(n)) ? "" : Math.round(n).toLocaleString("zh-TW");
+const fmtQ = n => (n == null || n === "" || isNaN(n)) ? "" : (Math.round(n * 100) / 100).toLocaleString("zh-TW");
+const uid = () => Math.random().toString(36).slice(2, 10);
+const pad = n => String(n).padStart(2, "0");
+function toast(m) { const t = $("#toast"); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 3000); }
+
+let state = { rows: [] };
+const ui = { tab: "item", month: "", cust: "", q: "" };
+function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+function load() { try { const s = JSON.parse(localStorage.getItem(STORE) || "null"); if (s && Array.isArray(s.rows)) state = s; } catch (e) {} }
+
+/* ---------- 讀 Excel ---------- */
+const norm = s => String(s ?? "").replace(/[！-～]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[　 ]/g, " ").replace(/\s+/g, " ").trim();
+const key = s => norm(s).replace(/\s/g, "");
+function num(v) {
+  if (v == null || v === "") return null;
+  if (typeof v === "number") return v;
+  const n = Number(norm(v).replace(/,|NT\$|\$/g, ""));
+  return isFinite(n) ? n : null;
+}
+function parseDate(v) {
+  if (v instanceof Date && !isNaN(v)) return `${v.getFullYear()}-${pad(v.getMonth() + 1)}-${pad(v.getDate())}`;
+  if (typeof v === "number" && v > 20000 && v < 80000) { const d = new Date(Date.UTC(1899, 11, 30) + v * 864e5); return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`; }
+  const m = norm(v).match(/^(\d{2,4})\s*[\/\-.年]\s*(\d{1,2})\s*[\/\-.月]\s*(\d{1,2})/);
+  if (!m) return "";
+  let y = +m[1]; if (y < 1911) y += 1911;
+  return `${y}-${pad(+m[2])}-${pad(+m[3])}`;
+}
+const COLS = { date: ["日期", "出貨日期", "訂貨日期"], no: ["單號", "出貨單號", "訂單號碼"], customer: ["客戶", "客戶名稱", "診所"], line: ["品項"], name: ["品名"], qty: ["數量"], price: ["單價"], amount: ["金額"], note: ["備註"] };
+function sheetRows(ws, file) {
+  const grid = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: "" });
+  const hi = grid.slice(0, 20).findIndex(r => { const c = r.map(key); return c.includes("品名") && (c.includes("金額") || c.includes("數量")); });
+  if (hi < 0) return null;
+  const head = grid[hi].map(key), col = {};
+  for (const [k, names] of Object.entries(COLS)) { const j = head.findIndex(h => names.includes(h)); if (j >= 0) col[k] = j; }
+  if (col.date == null) return null; // 「合併結果」那種一張張的單據格式，沒有日期欄，改讀「彙整」
+  const out = [];
+  grid.slice(hi + 1).forEach(r => {
+    const g = k => col[k] == null ? "" : r[col[k]];
+    const first = norm(r[0]);
+    const name = norm(g("name"));
+    if (!name || /^(小計|合計|總計)/.test(first)) return;
+    const qty = num(g("qty")), price = num(g("price"));
+    let amount = num(g("amount"));
+    if (amount == null && qty != null && price != null) amount = qty * price;
+    const src = norm(r[head.indexOf("來源")] ?? "");
+    out.push({ id: uid(), date: parseDate(g("date")), no: norm(g("no")), customer: norm(g("customer")), line: norm(g("line")), name, qty, price, amount, note: norm(g("note")), file: src && head.indexOf("來源") >= 0 ? src : file });
+  });
+  return out;
+}
+function readWorkbook(buf, file) {
+  const wb = XLSX.read(buf, { type: "array", cellDates: true });
+  const order = [...wb.SheetNames].sort((a, b) => (["明細", "彙整"].includes(b) ? 1 : 0) - (["明細", "彙整"].includes(a) ? 1 : 0));
+  for (const sn of order) { const r = sheetRows(wb.Sheets[sn], file); if (r && r.length) return r; }
+  return [];
+}
+const dupKey = r => r.no ? [r.no, r.line, r.name, r.qty, r.amount].join("|") : "";
+function addRows(rows) {
+  const seen = new Set(state.rows.map(dupKey).filter(Boolean));
+  let added = 0, dup = 0;
+  rows.forEach(r => { const k = dupKey(r); if (k && seen.has(k)) { dup++; return; } if (k) seen.add(k); state.rows.push(r); added++; });
+  return { added, dup };
+}
+async function handleFiles(files) {
+  const log = [];
+  for (const f of files) {
+    try {
+      const rows = readWorkbook(new Uint8Array(await f.arrayBuffer()), f.name);
+      if (!rows.length) { log.push(`<div class="err">${esc(f.name)}：找不到品項（需要有「日期」「品名」「數量」「金額」欄位）</div>`); continue; }
+      const { added, dup } = addRows(rows);
+      log.push(`<div>${esc(f.name)}：加入 ${added} 筆${dup ? `，${dup} 筆重複略過` : ""}</div>`);
+    } catch (e) { log.push(`<div class="err">${esc(f.name)}：無法讀取（${esc(e.message)}）</div>`); }
+  }
+  $("#log").innerHTML = log.join("");
+  save(); render();
+}
+
+/* ---------- 統計 ---------- */
+const isDisc = r => (Number(r.amount) || 0) < 0 || (Number(r.price) || 0) < 0;
+const monthOf = r => r.date ? r.date.slice(0, 7).replace("-", "/") : "（無日期）";
+const sortRows = (a, b) => (a.date || "9").localeCompare(b.date || "9") || a.customer.localeCompare(b.customer, "zh-Hant") || a.no.localeCompare(b.no) || a.line.localeCompare(b.line, undefined, { numeric: true });
+function filtered() {
+  const q = norm(ui.q).toLowerCase();
+  return state.rows.filter(r => (!ui.month || monthOf(r) === ui.month) && (!ui.cust || r.customer === ui.cust) &&
+    (!q || [r.name, r.no, r.note, r.customer, r.file].join(" ").toLowerCase().includes(q)));
+}
+function sums(list) {
+  const goods = list.filter(r => !isDisc(r));
+  return {
+    orders: new Set(list.map(r => r.no || r.id)).size,
+    qty: goods.reduce((s, r) => s + (Number(r.qty) || 0), 0),
+    goods: goods.reduce((s, r) => s + (Number(r.amount) || 0), 0),
+    disc: list.filter(isDisc).reduce((s, r) => s + (Number(r.amount) || 0), 0),
+    total: list.reduce((s, r) => s + (Number(r.amount) || 0), 0),
+  };
+}
+function groupBy(list, fn) { const m = new Map(); list.forEach(r => { const k = fn(r); if (!m.has(k)) m.set(k, []); m.get(k).push(r); }); return m; }
+function itemTable(list) {
+  const m = groupBy(list, r => (isDisc(r) ? "1" : "0") + "\u0001" + r.name);
+  return [...m.entries()].map(([k, rs]) => {
+    const qty = rs.reduce((s, r) => s + (Number(r.qty) || 0), 0), amount = rs.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+    return { name: rs[0].name, disc: isDisc(rs[0]), qty, amount, avg: qty ? amount / qty : null, orders: new Set(rs.map(r => r.no || r.id)).size, months: new Set(rs.map(monthOf)).size };
+  }).sort((a, b) => (a.disc - b.disc) || (b.amount - a.amount));
+}
+
+/* ---------- 畫面 ---------- */
+function render() {
+  const all = state.rows;
+  const months = [...new Set(all.map(monthOf))].sort(), custs = [...new Set(all.map(r => r.customer).filter(Boolean))].sort((a, b) => a.localeCompare(b, "zh-Hant"));
+  if (ui.month && !months.includes(ui.month)) ui.month = "";
+  if (ui.cust && !custs.includes(ui.cust)) ui.cust = "";
+  $("#fMonth").innerHTML = `<option value="">全部月份</option>` + months.map(m => `<option${m === ui.month ? " selected" : ""}>${m}</option>`).join("");
+  $("#fCust").innerHTML = `<option value="">全部客戶</option>` + custs.map(c => `<option${c === ui.cust ? " selected" : ""}>${esc(c)}</option>`).join("");
+  const list = filtered();
+  const s = sums(list);
+  $("#kpis").innerHTML = [["單數", s.orders, fmt], ["商品數量", s.qty, fmtQ], ["商品金額", s.goods, fmt], ["折扣", s.disc, fmt], ["應收金額", s.total, fmt, "main"]]
+    .map(([l, v, f, c]) => `<div class="kpi ${c || ""}"><span>${l}</span><b>${f(v)}</b></div>`).join("");
+  renderStats(list);
+  renderRows(list);
+  $("#dl").disabled = !all.length;
+  $("#fsSave").disabled = !all.length;
+}
+function renderStats(list) {
+  const t = $("#statTable");
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === ui.tab));
+  if (!list.length) { t.innerHTML = `<tbody><tr><td class="empty">${state.rows.length ? "沒有符合條件的資料。" : "放入 Excel 後，這裡會統計每個品項、月份、客戶的數量和金額。"}</td></tr></tbody>`; return; }
+  const S = sums(list);
+  if (ui.tab === "item") {
+    const rows = itemTable(list);
+    t.innerHTML = `<thead><tr><th>品名</th><th>類別</th><th class="r">數量</th><th class="r">金額</th><th class="r">平均單價</th><th class="r">單數</th><th class="r">月份數</th></tr></thead><tbody>` +
+      rows.map(r => `<tr class="${r.disc ? "disc" : ""}"><td>${esc(r.name)}</td><td>${r.disc ? "折扣" : "商品"}</td><td class="r num">${fmtQ(r.qty)}</td><td class="r num">${fmt(r.amount)}</td><td class="r num">${r.avg == null ? "" : fmt(r.avg)}</td><td class="r num">${r.orders}</td><td class="r num">${r.months}</td></tr>`).join("") +
+      `<tr class="tot"><td>合計</td><td></td><td class="r num">${fmtQ(S.qty)}</td><td class="r num">${fmt(S.total)}</td><td colspan="3"></td></tr></tbody>`;
+    return;
+  }
+  if (ui.tab === "month" || ui.tab === "cust") {
+    const label = ui.tab === "month" ? "月份" : "客戶";
+    const m = groupBy(list, ui.tab === "month" ? monthOf : r => r.customer || "（無客戶）");
+    const keys = [...m.keys()].sort((a, b) => a.localeCompare(b, "zh-Hant"));
+    t.innerHTML = `<thead><tr><th>${label}</th><th class="r">單數</th><th class="r">商品數量</th><th class="r">商品金額</th><th class="r">折扣</th><th class="r">應收金額</th></tr></thead><tbody>` +
+      keys.map(k => { const x = sums(m.get(k)); return `<tr><td>${esc(k)}</td><td class="r num">${x.orders}</td><td class="r num">${fmtQ(x.qty)}</td><td class="r num">${fmt(x.goods)}</td><td class="r num">${fmt(x.disc)}</td><td class="r num"><b>${fmt(x.total)}</b></td></tr>`; }).join("") +
+      `<tr class="tot"><td>合計</td><td class="r num">${S.orders}</td><td class="r num">${fmtQ(S.qty)}</td><td class="r num">${fmt(S.goods)}</td><td class="r num">${fmt(S.disc)}</td><td class="r num">${fmt(S.total)}</td></tr></tbody>`;
+    return;
+  }
+  // 月份 × 品項：每格「數量／金額」
+  const months = [...new Set(list.map(monthOf))].sort();
+  const items = itemTable(list);
+  const cell = (rs) => { if (!rs.length) return `<td class="r help">—</td>`; const q = rs.reduce((s, r) => s + (Number(r.qty) || 0), 0), a = rs.reduce((s, r) => s + (Number(r.amount) || 0), 0); return `<td class="r num">${fmtQ(q)}<br><small class="help">${fmt(a)}</small></td>`; };
+  t.innerHTML = `<thead><tr><th>品名（數量／金額）</th>${months.map(m => `<th class="r">${m}</th>`).join("")}<th class="r">合計</th></tr></thead><tbody>` +
+    items.map(it => { const rs = list.filter(r => r.name === it.name && isDisc(r) === it.disc); return `<tr class="${it.disc ? "disc" : ""}"><td>${esc(it.name)}${it.disc ? "（折扣）" : ""}</td>${months.map(m => cell(rs.filter(r => monthOf(r) === m))).join("")}${cell(rs)}</tr>`; }).join("") +
+    `<tr class="tot"><td>應收金額</td>${months.map(m => `<td class="r num">${fmt(sums(list.filter(r => monthOf(r) === m)).total)}</td>`).join("")}<td class="r num">${fmt(S.total)}</td></tr></tbody>`;
+}
+const amtBad = r => r.qty != null && r.qty !== "" && r.price != null && r.price !== "" && r.amount != null && r.amount !== "" && Math.abs(r.qty * r.price - r.amount) > 1;
+function renderRows(list) {
+  const body = $("#rows");
+  if (!list.length) { body.innerHTML = `<tr><td colspan="10" class="empty">${state.rows.length ? "沒有符合條件的資料。" : "還沒有資料。"}</td></tr>`; return; }
+  const inp = (r, f, cls = "", type = "text") => `<input data-id="${r.id}" data-f="${f}" class="${cls}" type="${type}" value="${esc(r[f] ?? "")}" aria-label="${f}">`;
+  body.innerHTML = [...list].sort(sortRows).map(r =>
+    `<tr><td style="min-width:140px">${inp(r, "date", "", "date")}</td><td style="min-width:110px">${inp(r, "no")}</td><td style="min-width:130px">${inp(r, "customer")}</td><td style="min-width:160px">${inp(r, "name")}</td>` +
+    `<td style="min-width:70px">${inp(r, "qty", "r")}</td><td style="min-width:85px">${inp(r, "price", "r")}</td><td style="min-width:95px">${inp(r, "amount", "r" + (amtBad(r) ? " bad" : ""))}</td>` +
+    `<td style="min-width:120px">${inp(r, "note")}</td><td class="help" style="max-width:160px;overflow:hidden;text-overflow:ellipsis" title="${esc(r.file)}">${esc(r.file)}</td><td><button class="small danger" data-del="${r.id}" title="刪除這一列">刪除</button></td></tr>`).join("");
+}
+$("#rows").addEventListener("change", e => {
+  const el = e.target.closest("input[data-id]"); if (!el) return;
+  const r = state.rows.find(x => x.id === el.dataset.id); if (!r) return;
+  const f = el.dataset.f;
+  if (["qty", "price", "amount"].includes(f)) {
+    r[f] = el.value.trim() === "" ? null : num(el.value);
+    if (f !== "amount" && r.qty != null && r.price != null) r.amount = Math.round(r.qty * r.price * 100) / 100;
+  } else r[f] = f === "date" ? el.value : norm(el.value);
+  save(); render();
+});
+$("#rows").addEventListener("click", e => {
+  const b = e.target.closest("[data-del]"); if (!b) return;
+  state.rows = state.rows.filter(r => r.id !== b.dataset.del); save(); render(); toast("已刪除一列");
+});
+$("#addRow").addEventListener("click", () => {
+  const last = [...state.rows].sort(sortRows).pop();
+  state.rows.push({ id: uid(), date: new Date().toISOString().slice(0, 10), no: "", customer: ui.cust || (last ? last.customer : ""), line: "", name: "（新品項）", qty: 1, price: 0, amount: 0, note: "", file: "手動新增" });
+  ui.month = ""; ui.q = ""; $("#fQ").value = ""; save(); render();
+});
+$("#clearAll").addEventListener("click", () => {
+  if (!state.rows.length || !confirm("確定清除全部資料？（已存到檔案網站的檔案不受影響）")) return;
+  state.rows = []; $("#log").innerHTML = ""; save(); render();
+});
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (!b) return; ui.tab = b.dataset.tab; renderStats(filtered()); });
+$("#fMonth").addEventListener("change", e => { ui.month = e.target.value; render(); });
+$("#fCust").addEventListener("change", e => { ui.cust = e.target.value; render(); });
+$("#fQ").addEventListener("input", e => { ui.q = e.target.value; render(); });
+const drop = $("#drop");
+$("#file").addEventListener("change", e => { handleFiles([...e.target.files]); e.target.value = ""; });
+["dragenter", "dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => handleFiles([...e.dataTransfer.files]));
+
+/* ---------- 匯出 Excel（合計都是公式，改明細會自動重算） ---------- */
+const MONEY = "#,##0;[Red]-#,##0", QTY = "#,##0.##";
+function sheet(rows, cols) {
+  const ws = {}; let maxC = 0;
+  rows.forEach((row, r) => row.forEach((v, c) => {
+    if (v == null || v === "") return; maxC = Math.max(maxC, c);
+    ws[XLSX.utils.encode_cell({ r, c })] = typeof v === "object" ? v : typeof v === "number" ? { t: "n", v } : { t: "s", v: String(v) };
+  }));
+  ws["!ref"] = XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: Math.max(rows.length - 1, 0), c: maxC } });
+  if (cols) ws["!cols"] = cols.map(wch => ({ wch }));
+  return ws;
+}
+const nc = (v, z, f) => (v == null || v === "") && !f ? "" : { t: "n", v: Number(v) || 0, ...(z ? { z } : {}), ...(f ? { f } : {}) };
+function serial(d) { const [y, m, dd] = d.split("-").map(Number); return (Date.UTC(y, m - 1, dd) - Date.UTC(1899, 11, 30)) / 864e5; }
+function buildWorkbook(cust) {
+  const rows = state.rows.filter(r => (r.customer || "未填客戶") === cust).sort(sortRows);
+  const n = rows.length + 1;
+  const det = [["月份", "日期", "單號", "客戶", "品項", "品名", "類別", "數量", "單價", "金額", "備註", "來源"]];
+  rows.forEach(r => det.push([monthOf(r), r.date ? { t: "n", v: serial(r.date), z: "yyyy/mm/dd" } : "", r.no, r.customer, r.line, r.name, isDisc(r) ? "折扣" : "商品", nc(r.qty, QTY), nc(r.price, MONEY), nc(r.amount, MONEY), r.note, r.file]));
+  const S = sums(rows);
+  det.push([], ["合計", "", "", "", "", "", "", nc(S.qty, QTY, `SUMIFS(H2:H${n},G2:G${n},"商品")`), "", nc(S.total, MONEY, `SUM(J2:J${n})`)]);
+  const wsD = sheet(det, [9, 11, 13, 16, 6, 24, 6, 8, 9, 11, 18, 26]);
+  wsD["!autofilter"] = { ref: `A1:L${n}` };
+
+  const R = c => `明細!$${c}$2:$${c}$${n}`;
+  const months = [...new Set(rows.map(monthOf))].sort(), custs = [...new Set(rows.map(r => r.customer))].sort((a, b) => a.localeCompare(b, "zh-Hant"));
+  const sm = [[`${cust} 訂貨總彙整（${months[0]} ~ ${months[months.length - 1]}）`], ["商品數量不含折扣列；應收金額已扣折扣。改「明細」的數字，這裡會自動重算。"], [],
+    ["月份", "客戶", "單數", "商品數量", "商品金額", "折扣", "應收金額"]];
+  const first = sm.length + 1;
+  months.forEach(m => custs.forEach(c => {
+    const rs = rows.filter(r => monthOf(r) === m && r.customer === c); if (!rs.length) return;
+    const x = sums(rs), i = sm.length + 1;
+    const f = (col, kind) => `SUMIFS(${R(col)},${R("A")},$A${i},${R("D")},$B${i}${kind ? `,${R("G")},"${kind}"` : ""})`;
+    sm.push([m, c, x.orders, nc(x.qty, QTY, f("H", "商品")), nc(x.goods, MONEY, f("J", "商品")), nc(x.disc, MONEY, f("J", "折扣")), nc(x.total, MONEY, `E${i}+F${i}`)]);
+  }));
+  const last = sm.length, ti = last + 1;
+  sm.push(["總計", "", nc(S.orders, null, `SUM(C${first}:C${last})`), nc(S.qty, QTY, `SUM(D${first}:D${last})`), nc(S.goods, MONEY, `SUM(E${first}:E${last})`), nc(S.disc, MONEY, `SUM(F${first}:F${last})`), nc(S.total, MONEY, `SUM(G${first}:G${last})`)]);
+  const wsS = sheet(sm, [10, 18, 7, 10, 12, 11, 12]);
+
+  const it = [["品名", "類別", "數量", "金額", "平均單價", "單數", "月份數"]];
+  itemTable(rows).forEach(x => {
+    const i = it.length + 1;
+    it.push([x.name, x.disc ? "折扣" : "商品", nc(x.qty, QTY, `SUMIFS(${R("H")},${R("F")},$A${i},${R("G")},$B${i})`), nc(x.amount, MONEY, `SUMIFS(${R("J")},${R("F")},$A${i},${R("G")},$B${i})`),
+      x.avg == null ? "" : nc(x.avg, MONEY, `IF(C${i}=0,"",D${i}/C${i})`), x.orders, x.months]);
+  });
+  const il = it.length;
+  it.push([], ["合計（數量不含折扣）", "", nc(S.qty, QTY, `SUMIFS(C2:C${il},B2:B${il},"商品")`), nc(S.total, MONEY, `SUM(D2:D${il})`)]);
+  const wsI = sheet(it, [26, 6, 9, 12, 10, 7, 8]);
+
+  const items = itemTable(rows);
+  const cx = [["品名", "類別", ...months.flatMap(m => [`${m} 數量`, `${m} 金額`]), "數量合計", "金額合計"]];
+  items.forEach(x => {
+    const i = cx.length + 1, row = [x.name, x.disc ? "折扣" : "商品"];
+    months.forEach((m, j) => {
+      const rs = rows.filter(r => r.name === x.name && isDisc(r) === x.disc && monthOf(r) === m);
+      const cond = `${R("F")},$A${i},${R("G")},$B${i},${R("A")},"${m}"`;
+      row.push(nc(rs.reduce((s, r) => s + (Number(r.qty) || 0), 0), QTY, `SUMIFS(${R("H")},${cond})`), nc(rs.reduce((s, r) => s + (Number(r.amount) || 0), 0), MONEY, `SUMIFS(${R("J")},${cond})`));
+    });
+    const qc = months.map((_, j) => XLSX.utils.encode_col(2 + j * 2) + i).join("+") || "0", ac = months.map((_, j) => XLSX.utils.encode_col(3 + j * 2) + i).join("+") || "0";
+    row.push(nc(x.qty, QTY, qc), nc(x.amount, MONEY, ac));
+    cx.push(row);
+  });
+  const wsX = sheet(cx, [24, 6, ...months.flatMap(() => [10, 11]), 10, 12]);
+
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, wsS, "總表");
+  XLSX.utils.book_append_sheet(wb, wsI, "品項統計");
+  XLSX.utils.book_append_sheet(wb, wsX, "月份品項統計");
+  XLSX.utils.book_append_sheet(wb, wsD, "明細");
+  const ms = months.filter(m => m.includes("/")).map(m => m.replace("/", ""));
+  const label = ms.length ? (ms[0] === ms[ms.length - 1] ? ms[0] : `${ms[0]}-${ms[ms.length - 1]}`) : new Date().toISOString().slice(0, 10).replace(/-/g, "");
+  return { name: `${safeFile(cust)}_訂貨總彙整_${label}.xlsx`, blob: new Blob([XLSX.write(wb, { bookType: "xlsx", type: "array", compression: true })], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }) };
+}
+/* 依客戶分開存檔：「客戶名稱_訂貨總彙整_起月-迄月.xlsx」；有選客戶時只存那一家 */
+const shortName = s => { const t = String(s).trim().replace(/(診所|醫院)$/, ""); return t.length >= 2 ? t : String(s); }; // 檔名用簡短名稱：星宇牙醫診所 → 星宇牙醫
+const safeFile = s => shortName(s).replace(/[\\/:*?"<>|\u0000-\u001f]+/g, "_").replace(/^[ ._]+|[ ._]+$/g, "") || "未填客戶";
+const exportCusts = () => ui.cust ? [ui.cust] : [...new Set(state.rows.map(r => r.customer || "未填客戶"))].sort((a, b) => a.localeCompare(b, "zh-Hant"));
+$("#dl").addEventListener("click", async () => {
+  const cs = exportCusts();
+  for (const c of cs) {
+    const f = buildWorkbook(c);
+    const a = document.createElement("a"); a.href = URL.createObjectURL(f.blob); a.download = f.name;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    if (cs.length > 1) await new Promise(r => setTimeout(r, 600)); // 連續下載多個檔案時稍微間隔，瀏覽器才不會擋
+  }
+  toast(cs.length > 1 ? `已下載 ${cs.length} 個客戶的檔案` : "已下載 " + buildWorkbook(cs[0]).name);
+});
+
+/* ---------- ERP：登入、檔案網站 ---------- */
+const erp = { user: null, perms: [] };
+const erpCan = p => erp.perms.includes("*") || erp.perms.includes(p);
+async function erpApi(path, opts = {}) {
+  const res = await fetch(path, { credentials: "same-origin", method: opts.method || "GET", headers: opts.raw ? { "Content-Type": "application/octet-stream" } : {}, body: opts.raw });
+  let data = {}; try { data = await res.json(); } catch (e) {}
+  if (!res.ok) { const err = new Error(data.error || `ERP 回應錯誤（${res.status}）`); err.status = res.status; throw err; }
+  return data;
+}
+async function erpInit() {
+  const loginUrl = "/?back=" + encodeURIComponent(location.pathname) + "#/login";
+  try { const me = await erpApi("/api/auth"); erp.user = me.user; erp.perms = me.perms || []; } catch (e) {}
+  if (!erp.user) {
+    $("#tool").hidden = true; $("#needLogin").hidden = false; $("#loginLink").href = loginUrl;
+    $("#who").innerHTML = `<a href="${loginUrl}">登入</a>`;
+    return;
+  }
+  $("#who").innerHTML = `${esc(erp.user.name || erp.user.email)}　<a href="/">回 ERP</a>`;
+  $("#pickOpen").hidden = false;
+  $("#fsSave").hidden = !erpCan("files.write");
+}
+const pick = { open: false, files: [], sel: new Set(), loading: false, error: "" };
+function renderPick() {
+  const box = $("#pickBox"); box.hidden = !pick.open; if (!pick.open) return;
+  if (pick.loading) { box.innerHTML = `<p class="help">讀取檔案網站…</p>`; return; }
+  if (pick.error) { box.innerHTML = `<p class="log"><span class="err">${esc(pick.error)}</span></p>`; return; }
+  if (!pick.files.length) { box.innerHTML = `<p class="help">檔案網站上沒有 Excel 檔。</p>`; return; }
+  box.innerHTML = `<div class="pick">${pick.files.map(f => `<label><input type="checkbox" data-pick="${f.id}"${pick.sel.has(f.id) ? " checked" : ""}> ${esc(f.name)} <small>${esc(f.folder || "")}</small></label>`).join("")}</div>
+    <div class="btns" style="margin-top:8px"><button id="pickGo" class="primary small"${pick.sel.size ? "" : " disabled"}>讀取選取的 ${pick.sel.size} 個檔案</button></div>`;
+}
+$("#pickOpen").addEventListener("click", async () => {
+  pick.open = !pick.open; renderPick();
+  if (!pick.open || pick.files.length) return;
+  pick.loading = true; renderPick();
+  try { pick.files = (await erpApi(FILES_API)).files.filter(f => /\.(xlsx|xlsm|xls|csv)$/i.test(f.name)); }
+  catch (e) { pick.error = e.status === 401 ? "登入已過期，請重新登入。" : e.message; }
+  pick.loading = false; renderPick();
+});
+$("#pickBox").addEventListener("change", e => { const c = e.target.closest("[data-pick]"); if (!c) return; const id = +c.dataset.pick; c.checked ? pick.sel.add(id) : pick.sel.delete(id); renderPick(); });
+$("#pickBox").addEventListener("click", async e => {
+  if (!e.target.closest("#pickGo")) return;
+  const ids = [...pick.sel], files = [], errs = [];
+  pick.sel.clear(); pick.open = false; renderPick();
+  for (const id of ids) {
+    try {
+      const res = await fetch(`${FILES_API}&id=${id}`, { credentials: "same-origin" });
+      if (!res.ok) throw new Error(`讀取失敗（${res.status}）`);
+      const name = (pick.files.find(f => f.id === id) || {}).name || `檔案${id}.xlsx`;
+      files.push(new File([await res.blob()], name));
+    } catch (err) { errs.push(`檔案 #${id}：${err.message}`); }
+  }
+  if (files.length) await handleFiles(files);
+  if (errs.length) $("#log").innerHTML += errs.map(x => `<div class="err">${esc(x)}</div>`).join("");
+});
+$("#fsSave").addEventListener("click", async () => {
+  const cs = exportCusts(); let n = 0, dup = 0, last = "";
+  try {
+    for (const c of cs) {
+      const f = buildWorkbook(c); last = f.name;
+      const r = await erpApi(`${FILES_API}&folder=${encodeURIComponent(SAVE_FOLDER)}&name=${encodeURIComponent(f.name)}`, { method: "POST", raw: f.blob });
+      r.duplicate ? dup++ : n++;
+    }
+    toast(cs.length > 1 ? `已存 ${n} 個客戶的檔案到檔案網站「${SAVE_FOLDER}」` + (dup ? `，${dup} 個內容沒變` : "") : (dup ? "檔案網站已經有一模一樣的檔案" : `已存到檔案網站「${SAVE_FOLDER}」：${last}`));
+    pick.files = [];
+  } catch (e) { toast((e.status === 401 ? "登入已過期，請重新登入後再存（資料還在這台裝置）" : "存檔失敗：" + e.message) + (n + dup ? `（已存 ${n + dup} 個）` : "")); }
+});
+
+load();
+render();
+if (ERP_MODE) erpInit();
+</script>

@@ -1,0 +1,67 @@
+name: Build 訂貨彙整加總 exe
+
+on:
+  push:
+    paths:
+      - tools/merge_orders/**
+      - .github/workflows/build-merge-orders.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install openpyxl pyinstaller
+      - name: Build exe
+        run: pyinstaller --onefile --console --name 訂貨彙整加總 tools/merge_orders/merge_orders.py
+      - name: Smoke test (two sample month files)
+        shell: python
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          import os, subprocess, openpyxl
+          os.makedirs("smoke", exist_ok=True)
+          head = ["日期","單號","客戶","統編","連絡人","品項","品名","數量","單價","金額","備註","狀態","來源檔案"]
+          for name, rows in {
+              "訂貨彙整_2026年01月.xlsx": [["115/01/05","A1","測試牙醫診所",None,None,"01","再生膜",2,3500,7000,None,"未請款","x"],
+                                         ["115/01/05","A1","測試牙醫診所",None,None,"02","團購折扣",1,-700,-700,None,"未請款","x"]],
+              "訂貨彙整_2026年02月.xlsx": [["115/02/10","B1","測試牙醫診所",None,None,"01","再生膜",1,3500,3500,None,"未請款","x"]],
+          }.items():
+              wb = openpyxl.Workbook(); ws = wb.active; ws.title = "彙整"; ws.append(head)
+              for r in rows: ws.append(r)
+              ws.append(["小計",None,"測試牙醫診所",None,None,None,"共 1 張單",None,None,"=SUM(J2:J3)"])
+              wb.save(os.path.join("smoke", name))
+          p = subprocess.run(["dist/訂貨彙整加總.exe", "smoke"], capture_output=True, input=b"", timeout=120)
+          out = p.stdout.decode("utf-8", "replace") + p.stderr.decode("utf-8", "replace")
+          print(out)
+          assert p.returncode == 0, p.returncode
+          wb = openpyxl.load_workbook("smoke/測試牙醫_訂貨總彙整_202601-202602.xlsx")
+          assert wb.sheetnames == ["總表", "品項統計", "月份品項統計", "客戶品項統計", "明細"], wb.sheetnames
+          assert wb["明細"].max_row >= 4
+          print("OK")
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory pkg | Out-Null
+          Copy-Item dist/訂貨彙整加總.exe pkg/
+          @"
+          訂貨彙整加總 使用方式
+          1. 把「訂貨彙整加總.exe」和要合併的訂貨彙整 Excel 放在同一個資料夾，雙擊 exe。
+             或把 Excel 檔（可多選）拖到 exe 上。
+          2. 同一個資料夾會依客戶各產生一個「客戶名稱_訂貨總彙整_起月-迄月.xlsx」：
+             總表、品項統計、月份品項統計、客戶品項統計、明細（合計都是公式）。
+          3. Windows 第一次執行若出現「Windows 已保護您的電腦」，按「其他資訊」→「仍要執行」。
+          "@ | Out-File -Encoding utf8 pkg/使用說明.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 訂貨彙整加總-windows
+          path: pkg/
+          retention-days: 30
