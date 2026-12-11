@@ -26,7 +26,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
-VERSION = "v7"
+VERSION = "v8"
 THIN = Side(style="thin", color="000000")
 BORDER = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
 NUM_RE = re.compile(r"^-?(0|[1-9]\d{0,2}(,\d{3})+|[1-9]\d*)(\.\d+)?$")
@@ -258,30 +258,46 @@ def add_images(ws, imgs, row, col=1, x_offset=0):
 KEEP_KEYS = ("單號", "日期", "客戶", "地址", "電話/傳真", "連絡人")
 
 
-def build_layout(doc, ws):
-    """把整份 Word 依原本版面畫進工作表 ws。"""
-    blocks = collect_blocks(doc)
-    tables = [read_table(b) for b in blocks if isinstance(b, Table)]
+SUBTOTAL_FILL = PatternFill("solid", fgColor="FFF2CC")
+
+
+def build_layout(ws, groups):
+    """畫「合併」頁。groups = [(客戶, [每張單的 blocks, ...], 小計金額, 張數), ...]
+    每張單只有：單號、日期、客戶、地址、電話、連絡人、出貨表格；同客戶的單排在一起並加小計。"""
+    all_blocks = [b for _, orders, _, _ in groups for blocks in orders for b in blocks]
+    tables = [read_table(b) for b in all_blocks if isinstance(b, Table)]
     ncols = max([t[2] for t in tables] + [1])
     if ncols == 1:
-        ncols = 6  # 沒有表格時，給文字段落一個合理寬度
+        ncols = 6
 
     col_width = {c: 6 for c in range(1, ncols + 1)}
     para_rows = []  # (row, 文字, 跨欄數, 字體大小) 用來估算列高
     row = 1
     t_iter = iter(tables)
-    in_order = False  # 目前是否在某張單的「單號～出貨表格」之間
 
-    for b in blocks:
+    stream = []  # 依序要畫的東西：block，或 ("gap",) / ("subtotal", 文字)
+    for cust, orders, subtotal, n in groups:
+        for blocks in orders:
+            stream.extend(blocks)
+            stream.append(("gap",))
+        if n > 1 or len(groups) > 1:
+            amount = f"NT$ {subtotal:,.0f}" if isinstance(subtotal, (int, float)) else ""
+            stream.append(("subtotal", f"{cust or '（未填客戶）'}　本月小計：{amount}（共 {n} 張單）"))
+            stream.append(("gap",))
+
+    for b in stream:
+        if isinstance(b, tuple):
+            if b[0] == "gap":
+                row += 1
+            else:
+                c = ws.cell(row=row, column=1, value=b[1])
+                apply_style(c, {"bold": True, "size": DEFAULT_SIZE + 1}, "right", "FFF2CC", border=True)
+                merge(ws, row, 1, row, ncols, border=True)
+                ws.row_dimensions[row].height = 22
+                row += 1
+            continue
         if isinstance(b, Paragraph):
             text = b.text
-            if LABEL_RE["單號"].search(text):
-                in_order = True
-                if row > 1:
-                    row += 1  # 每張單之間空一列
-            # 只保留：單號、日期、客戶、地址、電話、連絡人（公司抬頭、備註、匯款資訊等都略過）
-            if not (in_order and any(LABEL_RE[k].search(text) for k in KEEP_KEYS)):
-                continue
             style = run_style([b])
             align = para_align(b)
             parts = [p.strip() for p in text.split("\t") if p.strip()]
@@ -304,12 +320,6 @@ def build_layout(doc, ws):
             row += 1
         else:
             cells, nrows, _ = next(t_iter)
-            grid, g_rows = table_grid(b)
-            is_items = find_header(grid, g_rows)[0] is not None or \
-                any("NT$" in norm(t).upper() for t in grid.values())
-            if not (in_order and is_items):
-                continue  # 只保留每張單的出貨表格
-            in_order = False
             spans = []
             for info in cells:
                 r1 = row + info["row"]
@@ -424,7 +434,7 @@ def extract_orders(doc):
     last_header = []
 
     def new_order():
-        o = {"lines": [], "items": [], "status": "", "total": None}
+        o = {"lines": [], "items": [], "status": "", "total": None, "blocks": [], "closed": False}
         orders.append(o)
         return o
 
@@ -480,6 +490,9 @@ def extract_orders(doc):
         if isinstance(b, Paragraph):
             for line in b.text.split("\n"):
                 add_line(line)
+            # 「合併」頁只保留：單號、日期、客戶、地址、電話、連絡人
+            if cur is not None and not cur["closed"] and any(LABEL_RE[k].search(b.text) for k in KEEP_KEYS):
+                cur["blocks"].append(b)
             continue
         grid, nrows = table_grid(b)
         head, cols = find_header(grid, nrows)
@@ -499,6 +512,9 @@ def extract_orders(doc):
         for r in range(head):  # 標題列之前的列（單號、客戶…）
             add_line(row_line(grid, r))
         add_table_rows(grid, head + 1, nrows, cols)
+        if not cur["closed"]:
+            cur["blocks"].append(b)  # 出貨表格
+            cur["closed"] = True
 
     result = []
     for o in orders:
@@ -510,6 +526,7 @@ def extract_orders(doc):
         info["日期"] = re.sub(r"\s*([/\-.])\s*", r"\1", info["日期"])
         info["狀態"] = o["status"]
         info["總計"] = o["total"]
+        info["_blocks"] = o["blocks"]
         if info["單號"] or o["items"]:
             result.append((info, o["items"]))
     return result
@@ -541,32 +558,45 @@ HEAD_FILL = PatternFill("solid", fgColor="DDEBF7")
 
 
 def write_summary(ws, rows):
-    ws.append(COLUMNS)
-    for r in rows:
-        ws.append([r.get(c, "") for c in COLUMNS])
-    last = ws.max_row
+    """彙整頁：同客戶排在一起，每個客戶下面一列小計，最後一列合計。"""
+    amt = COLUMNS.index("金額") + 1
+    L = get_column_letter(amt)
     money = [COLUMNS.index(c) + 1 for c in ("數量", "單價", "金額")]
-    if last > 1:
-        ws.append([])
-        total_row = ws.max_row + 1
+    ws.append(COLUMNS)
+    sub_rows = []
+    i = 0
+    while i < len(rows):
+        cust = rows[i].get("客戶", "")
+        start = ws.max_row + 1
+        while i < len(rows) and rows[i].get("客戶", "") == cust:
+            ws.append([rows[i].get(c, "") for c in COLUMNS])
+            i += 1
+        end = ws.max_row
+        n = len({r.get("單號") for r in rows if r.get("客戶", "") == cust})
+        ws.append(["小計", "", cust, "", "", "", f"共 {n} 張單", "", "", f"=SUM({L}{start}:{L}{end})"])
+        sub_rows.append(ws.max_row)
+    last = ws.max_row
+    if rows:
+        total_row = last + 2
         ws.cell(row=total_row, column=1, value="合計")
-        amt = COLUMNS.index("金額") + 1
-        L = get_column_letter(amt)
-        ws.cell(row=total_row, column=amt, value=f"=SUM({L}2:{L}{last})")
+        ws.cell(row=total_row, column=amt, value=f'=SUMIF(A2:A{last},"小計",{L}2:{L}{last})')
         for c in ws[total_row]:
             c.font = Font(bold=True)
+        ws.cell(row=total_row, column=amt).number_format = "#,##0"
     for row in ws.iter_rows(min_row=1, max_row=last):
         for c in row:
             c.border = BORDER
             c.alignment = Alignment(vertical="center", wrap_text=False)
             if c.column in money and c.row > 1:
                 c.number_format = "#,##0"
+    for r in sub_rows:
+        for c in ws[r]:
+            c.font = Font(bold=True)
+            c.fill = SUBTOTAL_FILL
     for c in ws[1]:
         c.font = Font(bold=True)
         c.fill = HEAD_FILL
         c.alignment = Alignment(horizontal="center", vertical="center")
-    if ws.max_row > 1:
-        ws.cell(row=ws.max_row, column=COLUMNS.index("金額") + 1).number_format = "#,##0"
     for i, name in enumerate(COLUMNS, 1):
         w = max([display_width(name)] + [display_width(r.get(name, "")) for r in rows])
         ws.column_dimensions[get_column_letter(i)].width = min(w + 3, 45)
@@ -579,10 +609,28 @@ def read_summary(ws):
     rows = []
     head = [c.value for c in ws[1]]
     for vals in ws.iter_rows(min_row=2, values_only=True):
-        if not any(v not in (None, "") for v in vals) or vals[0] == "合計":
+        if not any(v not in (None, "") for v in vals) or vals[0] in ("合計", "小計"):
             continue
         rows.append({h: ("" if v is None else v) for h, v in zip(head, vals)})
     return rows
+
+
+def customer_groups(orders):
+    """[(info, items), ...] → 依客戶分組（客戶依筆畫/名稱排序，同客戶內依日期）。"""
+    by = {}
+    for info, items in orders:
+        by.setdefault(info.get("客戶", ""), []).append((info, items))
+    groups = []
+    for cust in sorted(by):
+        lst = sorted(by[cust], key=lambda o: (norm(o[0].get("日期", "")), o[0].get("單號", "")))
+        total = 0
+        for info, items in lst:
+            t = info.get("總計")
+            if not isinstance(t, (int, float)):
+                t = sum(i["金額"] for i in items if isinstance(i.get("金額"), (int, float)))
+            total += t
+        groups.append((cust, [o[0]["_blocks"] for o in lst], total, len(lst)))
+    return groups
 
 
 def process(files):
@@ -607,7 +655,7 @@ def process(files):
         for info, items in orders:
             ym = order_month(info, p)
             g = groups.setdefault(ym, {"files": {}, "rows": [], "orders": 0})
-            g["files"][p] = doc
+            g["files"].setdefault(p, []).append((info, items))
             g["orders"] += 1
             base = {k: info.get(k, "") for k in ("日期", "單號", "客戶", "統編", "連絡人", "狀態")}
             base["來源檔案"] = p.name
@@ -627,14 +675,15 @@ def process(files):
             old = []
 
         names = {p.name for p in g["files"]}
-        for p, doc in g["files"].items():  # 每個 Word 檔一頁原始版面
+        for p, file_orders in g["files"].items():  # 每個 Word 檔一頁「合併」：只放這個月的單
             sheet = safe_sheet_name(p.stem)
             if sheet in wb.sheetnames:  # 同一個 Word 再轉一次 → 覆蓋
                 del wb[sheet]
-            build_layout(doc, wb.create_sheet(sheet))
+            build_layout(wb.create_sheet(sheet), customer_groups(file_orders))
 
         rows = [r for r in old if r.get("來源檔案") not in names] + g["rows"]
-        rows.sort(key=lambda r: (norm(str(r.get("日期", ""))), str(r.get("單號", ""))))  # 穩定排序，品項維持原順序
+        # 同客戶排在一起，客戶內依日期、單號；穩定排序，品項維持原順序
+        rows.sort(key=lambda r: (str(r.get("客戶", "")), norm(str(r.get("日期", ""))), str(r.get("單號", ""))))
 
         if SUMMARY in wb.sheetnames:
             del wb[SUMMARY]
