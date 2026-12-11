@@ -333,8 +333,15 @@ def build(rows, out_path, title=OUT_PREFIX):
     wb.save(out_path)
 
 
+def short_name(s):
+    """檔名用簡短的客戶名稱：星宇牙醫診所 → 星宇牙醫（Excel 裡仍是完整名稱）"""
+    t = re.sub(r"(診所|醫院)$", "", s.strip())
+    return t if len(t) >= 2 else s
+
+
 def safe_name(s):
-    return re.sub(r'[\\/:*?"<>|\x00-\x1f]+', "_", s).strip(" .") or "未填客戶"
+    s = short_name(s)
+    return re.sub(r'[\\/:*?"<>|\x00-\x1f]+', "_", s).strip(" ._") or "未填客戶"
 
 
 def main(argv):

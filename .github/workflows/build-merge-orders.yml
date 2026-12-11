@@ -43,7 +43,7 @@ jobs:
           out = p.stdout.decode("utf-8", "replace") + p.stderr.decode("utf-8", "replace")
           print(out)
           assert p.returncode == 0, p.returncode
-          wb = openpyxl.load_workbook("smoke/測試牙醫診所_訂貨總彙整_202601-202602.xlsx")
+          wb = openpyxl.load_workbook("smoke/測試牙醫_訂貨總彙整_202601-202602.xlsx")
           assert wb.sheetnames == ["總表", "品項統計", "月份品項統計", "客戶品項統計", "明細"], wb.sheetnames
           assert wb["明細"].max_row >= 4
           print("OK")

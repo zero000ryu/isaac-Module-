@@ -143,7 +143,7 @@ tr.disc td{color:var(--muted)}
           <tbody id="rows"></tbody>
         </table>
       </div>
-      <p class="help">下載和存檔會依客戶分開，檔名是「客戶名稱_訂貨總彙整_起月-迄月.xlsx」；上方有選客戶時只存那一家。改數量或單價時，金額會自動算成「數量×單價」；金額和數量×單價不一樣時會標紅。修改會自動保存在這台裝置；要給別人看或換電腦，請按「存到檔案網站」。</p>
+      <p class="help">下載和存檔會依客戶分開，檔名是「客戶名稱_訂貨總彙整_起月-迄月.xlsx」（例如「星宇牙醫_訂貨總彙整_202603-202611.xlsx」，名稱後面的「診所」會省略）；上方有選客戶時只存那一家。改數量或單價時，金額會自動算成「數量×單價」；金額和數量×單價不一樣時會標紅。修改會自動保存在這台裝置；要給別人看或換電腦，請按「存到檔案網站」。</p>
     </section>
   </div>
 </div>
@@ -426,7 +426,8 @@ function buildWorkbook(cust) {
   return { name: `${safeFile(cust)}_訂貨總彙整_${label}.xlsx`, blob: new Blob([XLSX.write(wb, { bookType: "xlsx", type: "array", compression: true })], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }) };
 }
 /* 依客戶分開存檔：「客戶名稱_訂貨總彙整_起月-迄月.xlsx」；有選客戶時只存那一家 */
-const safeFile = s => String(s).replace(/[\\/:*?"<>|\u0000-\u001f]+/g, "_").replace(/^[ .]+|[ .]+$/g, "") || "未填客戶";
+const shortName = s => { const t = String(s).trim().replace(/(診所|醫院)$/, ""); return t.length >= 2 ? t : String(s); }; // 檔名用簡短名稱：星宇牙醫診所 → 星宇牙醫
+const safeFile = s => shortName(s).replace(/[\\/:*?"<>|\u0000-\u001f]+/g, "_").replace(/^[ ._]+|[ ._]+$/g, "") || "未填客戶";
 const exportCusts = () => ui.cust ? [ui.cust] : [...new Set(state.rows.map(r => r.customer || "未填客戶"))].sort((a, b) => a.localeCompare(b, "zh-Hant"));
 $("#dl").addEventListener("click", async () => {
   const cs = exportCusts();
