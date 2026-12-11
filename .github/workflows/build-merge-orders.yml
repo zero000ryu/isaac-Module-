@@ -24,6 +24,8 @@ jobs:
         run: pyinstaller --onefile --console --name 訂貨彙整加總 tools/merge_orders/merge_orders.py
       - name: Smoke test (two sample month files)
         shell: python
+        env:
+          PYTHONIOENCODING: utf-8
         run: |
           import os, subprocess, openpyxl
           os.makedirs("smoke", exist_ok=True)
