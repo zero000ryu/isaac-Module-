@@ -334,6 +334,10 @@ def build(rows, out_path):
 
 
 def main(argv):
+    # Windows 把輸出導到檔案或管線時預設 cp1252，印中文會當掉
+    for stream in (sys.stdout, sys.stderr):
+        if stream and not stream.isatty() and hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     files = collect(argv)
     if not files:
         print("找不到 Excel 檔。請把 .xlsx 和程式放在同一個資料夾，或把檔案拖到程式上。")
