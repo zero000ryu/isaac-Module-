@@ -105,6 +105,17 @@ def main():
     ap.add_argument('--max-age-days', type=int, default=60)
     a = ap.parse_args()
     clinics = json.load(open(os.path.join(DATA, 'dental.json'), encoding='utf-8'))['clinics']
+    # sites found today by enrich_google.py / enrich_osm.py, before the next build merges them
+    found = {}
+    for name in ('google.json', 'osm.json'):
+        fp = os.path.join(DATA, name)
+        if os.path.exists(fp):
+            for code, rec in json.load(open(fp, encoding='utf-8')).items():
+                if isinstance(rec, dict) and str(rec.get('website', '')).startswith('http'):
+                    found.setdefault(code, rec['website'])
+    for c in clinics:
+        if not c.get('website', '').startswith('http') and c['code'] in found:
+            c['website'] = found[c['code']]
     wpath = os.path.join(DATA, 'web.json')
     w = json.load(open(wpath, encoding='utf-8')) if os.path.exists(wpath) else {}
     cutoff = (dt.date.today() - dt.timedelta(days=a.max_age_days)).isoformat()

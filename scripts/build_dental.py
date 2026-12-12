@@ -9,6 +9,7 @@ Sources (all government open data, no key needed):
                                                                                   registered for tax; optional, --tax)
 Then merges, keyed by 醫事機構代碼:
   data/google.json     (scripts/enrich_google.py: Google rating / website, needs an API key)
+  data/osm.json        (scripts/enrich_osm.py: website / email / LINE / Facebook from OpenStreetMap, © OSM contributors, ODbL)
   data/web.json        (scripts/enrich_web.py: LINE / Facebook / email / 統編 / 負責人 found on the clinic's own site)
   data/dental-extra.csv (hand-maintained corrections; always wins)
 
@@ -238,6 +239,7 @@ def main():
     nhi = {**nhi, **hosp}  # hospitals share the NHI file layout
 
     google, web, extra, dentists = load_json('google.json'), load_json('web.json'), load_extra(), load_json('dentists.json')
+    osm = load_json('osm.json')
     detail, tda = load_json('nhi_detail.json'), load_json('tda.json')
     geo = load_geo()
     prev = {c['code']: c for c in load_json('dental.json').get('clinics', [])} if os.path.exists(os.path.join(DATA, 'dental.json')) else {}
@@ -297,6 +299,12 @@ def main():
             if names:
                 c['doctors'] = names
                 c['doctorPrograms'] = {p: v for p, v in dr['plans'].items() if v}
+        o = osm.get(code)
+        if o:
+            for k in ('website', 'email', 'line', 'facebook', 'instagram'):
+                if o.get(k) and not c.get(k):
+                    c[k] = o[k]
+            c['sources'].append('OpenStreetMap')
         w = web.get(code)
         if w:
             for k in ('line', 'facebook', 'instagram', 'email', 'owner', 'taxId', 'schedulePage'):
@@ -349,6 +357,7 @@ def main():
     }
     meta['sources']['hospitals'] = {'name': '健保署 健保特約醫院（醫學中心、區域、地區）設牙科者', 'url': 'https://data.gov.tw/dataset/39280', 'records': len(hosp)}
     meta['sources']['tda'] = {'name': '臺北市牙醫師公會 診所查詢（負責醫師）', 'url': 'https://www.tda.org.tw/people/hospital/', 'records': len(tda)}
+    meta['sources']['osm'] = {'name': 'OpenStreetMap 牙醫診所的網站、Email、LINE、Facebook（© OpenStreetMap 貢獻者，ODbL 授權）', 'url': 'https://www.openstreetmap.org/copyright', 'records': len(osm)}
     meta['sources']['post'] = {'name': '中華郵政 郵遞區號前3碼、村里名稱', 'url': 'https://www.post.gov.tw/post/internet/Download/index.jsp?ID=220306'}
     meta['sources']['nhiDetail'] = {'name': '健保署 院所查詢（計畫、掛號費、無障礙、預防保健）', 'url': 'https://info.nhi.gov.tw/INAE1000/INAE1000S01', 'records': len(detail)}
     meta['sources']['nhiDoctors'] = {'name': '健保署 牙醫計畫院所查詢醫師名單與醫療團名單', 'url': 'https://info.nhi.gov.tw/INAE1000/INAE1020S01', 'records': len(dentists)}

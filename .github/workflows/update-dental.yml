@@ -39,6 +39,9 @@ jobs:
           GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
           GOOGLE_LIMIT: ${{ vars.GOOGLE_LIMIT || '30' }}   # ~900/month stays inside Places API free monthly usage
         run: python scripts/enrich_google.py
+      - name: Website, email, LINE, Facebook from OpenStreetMap (no key needed)
+        continue-on-error: true
+        run: python scripts/enrich_osm.py
       - name: LINE, Facebook, 統編, 負責人 from clinic websites
         run: python scripts/enrich_web.py --limit 400
       # NHI's site sometimes drops connections from GitHub's servers; keep yesterday's data and carry on
