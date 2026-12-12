@@ -210,6 +210,63 @@ def load_extra():
     return out
 
 
+OSM_SOURCE = 'OpenStreetMap 牙醫診所的網站、Email、LINE、Facebook（© OpenStreetMap 貢獻者，ODbL 授權）'
+
+
+def enrich(c, google, dentists, osm, web, extra):
+    """Fields from the add-on sources (Google, NHI dentist lists, OpenStreetMap, clinic websites, hand edits)."""
+    g = google.get(c['code'])
+    if g:
+        c.update({k: g[k] for k in ('googleRating', 'googleReviews', 'googlePlaceId', 'googleUrl') if g.get(k) not in (None, '')})
+        if g.get('website'):
+            c['website'] = g['website']
+        c['googleFetched'] = g.get('fetched', '')
+        if g.get('hours'):
+            c['googleHours'] = g['hours']
+    dr = dentists.get(c['code'])
+    if dr:
+        # names from every NHI programme list, in first-seen order
+        names = list(dict.fromkeys(n for p in ('BD', 'C6', 'CT', 'team') for n in dr.get('plans', {}).get(p, [])))
+        if names:
+            c['doctors'] = names
+            c['doctorPrograms'] = {p: v for p, v in dr['plans'].items() if v}
+    o = osm.get(c['code'])
+    if o:
+        for k in ('website', 'email', 'line', 'facebook', 'instagram'):
+            if o.get(k) and not c.get(k):
+                c[k] = o[k]
+        if 'OpenStreetMap' not in c.setdefault('sources', []):
+            c['sources'].append('OpenStreetMap')
+    w = web.get(c['code'])
+    if w:
+        for k in ('line', 'facebook', 'instagram', 'email', 'owner', 'taxId', 'schedulePage'):
+            if w.get(k) and not c.get(k):
+                c[k] = w[k]
+    for k, v in extra.get(c['code'], {}).items():
+        if k == 'code':
+            continue
+        c[k] = float(v) if k == 'googleRating' else int(v) if k == 'googleReviews' else v
+
+
+def refresh_previous():
+    """Government sources are down: re-apply the add-on sources to the previous database, so new
+    websites / LINE / Email / Google ratings still show up today."""
+    path = os.path.join(DATA, 'dental.json')
+    db = load_json('dental.json')
+    google, web, extra, dentists, osm = load_json('google.json'), load_json('web.json'), load_extra(), load_json('dentists.json'), load_json('osm.json')
+    for c in db['clinics']:
+        enrich(c, google, dentists, osm, web, extra)
+        for k in [k for k, v in c.items() if v in ('', None, [], {})]:
+            del c[k]
+    meta = db['meta']
+    meta['sources']['osm'] = {'name': OSM_SOURCE, 'url': 'https://www.openstreetmap.org/copyright', 'records': len(osm)}
+    clinics, meta = scrub(db['clinics']), scrub(meta)
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump({'meta': meta, 'clinics': clinics}, f, ensure_ascii=False, separators=(',', ':'))
+    write_csv(clinics)
+    print(f'refreshed add-on fields on {len(clinics)} previous clinics', file=sys.stderr)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--cache', action='store_true', help='reuse files already downloaded in --cache-dir')
@@ -233,6 +290,7 @@ def main():
     except SourceUnavailable as e:
         if os.path.exists(os.path.join(DATA, 'dental.json')):
             print(f'::warning::source unavailable, keeping previous data: {e}', file=sys.stderr)
+            refresh_previous()
             return
         raise
     print(f'NHI dental: {len(nhi)}  MOHW dental: {len(mohw)}  hospitals with dental dept: {len(hosp)}', file=sys.stderr)
@@ -284,36 +342,7 @@ def main():
         # carry forward fields that only later steps fill, so a run without --tax keeps last known 統編
         if code in prev and prev[code].get('taxId'):
             c['taxId'] = prev[code]['taxId']
-        g = google.get(code)
-        if g:
-            c.update({k: g[k] for k in ('googleRating', 'googleReviews', 'googlePlaceId', 'googleUrl') if g.get(k) not in (None, '')})
-            if g.get('website'):
-                c['website'] = g['website']
-            c['googleFetched'] = g.get('fetched', '')
-            if g.get('hours'):
-                c['googleHours'] = g['hours']
-        dr = dentists.get(code)
-        if dr:
-            # names from every NHI programme list, in first-seen order
-            names = list(dict.fromkeys(n for p in ('BD', 'C6', 'CT', 'team') for n in dr.get('plans', {}).get(p, [])))
-            if names:
-                c['doctors'] = names
-                c['doctorPrograms'] = {p: v for p, v in dr['plans'].items() if v}
-        o = osm.get(code)
-        if o:
-            for k in ('website', 'email', 'line', 'facebook', 'instagram'):
-                if o.get(k) and not c.get(k):
-                    c[k] = o[k]
-            c['sources'].append('OpenStreetMap')
-        w = web.get(code)
-        if w:
-            for k in ('line', 'facebook', 'instagram', 'email', 'owner', 'taxId', 'schedulePage'):
-                if w.get(k) and not c.get(k):
-                    c[k] = w[k]
-        for k, v in extra.get(code, {}).items():
-            if k == 'code':
-                continue
-            c[k] = float(v) if k == 'googleRating' else int(v) if k == 'googleReviews' else v
+        enrich(c, google, dentists, osm, web, extra)
         clinics.append(c)
 
     if a.tax:
@@ -357,7 +386,7 @@ def main():
     }
     meta['sources']['hospitals'] = {'name': '健保署 健保特約醫院（醫學中心、區域、地區）設牙科者', 'url': 'https://data.gov.tw/dataset/39280', 'records': len(hosp)}
     meta['sources']['tda'] = {'name': '臺北市牙醫師公會 診所查詢（負責醫師）', 'url': 'https://www.tda.org.tw/people/hospital/', 'records': len(tda)}
-    meta['sources']['osm'] = {'name': 'OpenStreetMap 牙醫診所的網站、Email、LINE、Facebook（© OpenStreetMap 貢獻者，ODbL 授權）', 'url': 'https://www.openstreetmap.org/copyright', 'records': len(osm)}
+    meta['sources']['osm'] = {'name': OSM_SOURCE, 'url': 'https://www.openstreetmap.org/copyright', 'records': len(osm)}
     meta['sources']['post'] = {'name': '中華郵政 郵遞區號前3碼、村里名稱', 'url': 'https://www.post.gov.tw/post/internet/Download/index.jsp?ID=220306'}
     meta['sources']['nhiDetail'] = {'name': '健保署 院所查詢（計畫、掛號費、無障礙、預防保健）', 'url': 'https://info.nhi.gov.tw/INAE1000/INAE1000S01', 'records': len(detail)}
     meta['sources']['nhiDoctors'] = {'name': '健保署 牙醫計畫院所查詢醫師名單與醫療團名單', 'url': 'https://info.nhi.gov.tw/INAE1000/INAE1020S01', 'records': len(dentists)}
