@@ -37,7 +37,7 @@ jobs:
       - name: Google rating and website (only if GOOGLE_MAPS_API_KEY secret is set)
         env:
           GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
-          GOOGLE_LIMIT: ${{ vars.GOOGLE_LIMIT || '30' }}   # ~900/month stays inside Places API free monthly usage
+          GOOGLE_LIMIT: ${{ vars.GOOGLE_LIMIT || '32' }}   # 32 x 31 days = 992, under the 1,000 free Text Search Enterprise calls a month (rating needs the Enterprise SKU)
         run: python scripts/enrich_google.py
       - name: Website, email, LINE, Facebook from OpenStreetMap (no key needed)
         continue-on-error: true
