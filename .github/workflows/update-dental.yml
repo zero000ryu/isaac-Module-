@@ -47,11 +47,13 @@ jobs:
       # NHI's site sometimes drops connections from GitHub's servers; keep yesterday's data and carry on
       - name: Dentist names from NHI programme lists (incremental, about 800 lookups a day)
         continue-on-error: true
+        timeout-minutes: 40
         run: |
           pip install --quiet pypdf
           python scripts/fetch_dentists.py --limit 800 --workers 2
       - name: NHI clinic details - programmes, fee, accessibility, current phone and address (incremental)
         continue-on-error: true
+        timeout-minutes: 40
         run: python scripts/fetch_nhi_detail.py --limit 800 --workers 2
       - name: Taipei Dental Association directory, 院長 (monthly, about 50 minutes)
         if: ${{ github.event_name == 'workflow_dispatch' || startsWith(steps.day.outputs.dom, '01') }}

@@ -43,15 +43,9 @@ def hours(code):
     return out
 
 
-def detail(code, tries=3):
-    for i in range(tries):
-        try:
-            rows = post(URL, code)
-            return rows[0] if rows else None
-        except Exception as e:
-            if i == tries - 1:
-                raise
-            time.sleep(5 * (i + 1))
+def detail(code):
+    rows = post(URL, code)
+    return rows[0] if rows else None
 
 
 def save(path, db):
@@ -71,6 +65,7 @@ def main():
     ap.add_argument('--max-age-days', type=int, default=30)
     ap.add_argument('--delay', type=float, default=0.4)
     ap.add_argument('--workers', type=int, default=1)
+    ap.add_argument('--max-fails', type=int, default=8)
     a = ap.parse_args()
     clinics = json.load(open(os.path.join(DATA, 'dental.json'), encoding='utf-8'))['clinics']
     path = os.path.join(DATA, 'nhi_detail.json')
@@ -81,15 +76,25 @@ def main():
     todo = [c['code'] for c in clinics if c['status'] == '健保特約'
             and (db.get(c['code'], {}).get('fetched', '') < cutoff or 'hoursFetched' not in db.get(c['code'], {}))]
     todo.sort(key=lambda k: db.get(k, {}).get('fetched', ''))
+    # NHI sometimes drops every connection from GitHub's servers; give up early instead of
+    # spending hours on timeouts, keeping whatever was already fetched.
+    fails = [0]
+
     def get(code):
+        if fails[0] >= a.max_fails:
+            return code, False, None
         time.sleep(a.delay)
         old = db.get(code, {})
         try:
             d = detail(code) if old.get('fetched', '') < cutoff else 'keep'
             h = hours(code)
+            fails[0] = 0
             return code, d, h
         except Exception as e:
+            fails[0] += 1
             print('  skip', code, repr(e)[:120], file=sys.stderr)
+            if fails[0] == a.max_fails:
+                print(f'  NHI unreachable ({a.max_fails} failures in a row), stopping', file=sys.stderr)
             return code, False, None
 
     done = 0
