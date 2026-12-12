@@ -71,6 +71,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--limit', type=int, default=int(os.environ.get('GOOGLE_LIMIT', 30)))
     ap.add_argument('--max-age-days', type=int, default=30)
+    # Text Search with rating / website is billed as "Text Search Enterprise": 1,000 free calls a
+    # month. Count every call we make and never pass this, however often the workflow runs.
+    ap.add_argument('--monthly-cap', type=int, default=int(os.environ.get('GOOGLE_MONTHLY_CAP', 950)))
     a = ap.parse_args()
     key = os.environ.get('GOOGLE_MAPS_API_KEY', '').strip()
     if not key:
@@ -83,8 +86,15 @@ def main():
     cutoff = (today - dt.timedelta(days=a.max_age_days)).isoformat()
     todo = [c for c in clinics if c['status'] != '已終止' and g.get(c['code'], {}).get('fetched', '') < cutoff]
     todo.sort(key=lambda c: g.get(c['code'], {}).get('fetched', ''))
+    upath = os.path.join(DATA, 'google_usage.json')
+    usage = json.load(open(upath, encoding='utf-8')) if os.path.exists(upath) else {}
+    month = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m')
+    allowed = max(0, min(a.limit, a.monthly_cap - usage.get(month, 0)))
+    if allowed < a.limit:
+        print(f'google: {usage.get(month, 0)} calls already this month, cap {a.monthly_cap}; doing {allowed}', file=sys.stderr)
     done = found = 0
-    for c in todo[:a.limit]:
+    for c in todo[:allowed]:
+        usage[month] = usage.get(month, 0) + 1
         try:
             places = search(key, f"{c['name']} {c.get('address', '')}")
         except urllib.error.HTTPError as e:
@@ -105,7 +115,9 @@ def main():
         time.sleep(0.1)
     with open(gpath, 'w', encoding='utf-8') as f:
         json.dump(g, f, ensure_ascii=False, indent=0, sort_keys=True)
-    print(f'google: checked {done}, matched {found}, remaining stale {max(0, len(todo) - done)}', file=sys.stderr)
+    with open(upath, 'w', encoding='utf-8') as f:
+        json.dump(usage, f, indent=0, sort_keys=True)
+    print(f'google: calls this month {usage.get(month, 0)}/{a.monthly_cap}; checked {done}, matched {found}, remaining stale {max(0, len(todo) - done)}', file=sys.stderr)
 
 
 if __name__ == '__main__':
