@@ -1,4 +1,131 @@
 {
+"0101090517": {
+"fetched": "2026-12-12",
+"schedulePage": "https://tpech.gov.taipei/mp109141/cp.aspx?n=E894BDE2C894AF8F",
+"site": "https://tpech.gov.taipei/mp109141/"
+},
+"0102020011": {
+"facebook": "https://www.facebook.com/profile.php",
+"fetched": "2026-12-12",
+"schedulePage": "https://www.kmuh.gov.tw/Advanced_Search.aspx?q=門診時刻",
+"site": "https://www.kmuh.gov.tw/"
+},
+"0102080017": {
+"facebook": "https://www.facebook.com/MinShengHospital",
+"fetched": "2026-12-12",
+"schedulePage": "https://kmsh.kcg.gov.tw/Content_List.aspx?n=8D1D15181D240D43",
+"site": "https://kmsh.kcg.gov.tw/"
+},
+"0107340027": {
+"error": "URLError",
+"fetched": "2026-12-12",
+"site": "https://www.kmtth.org.tw/branch/gtt"
+},
+"0111070010": {
+"fetched": "2026-12-12",
+"site": "https://www.kln.mohw.gov.tw/"
+},
+"0117030010": {
+"fetched": "2026-12-12",
+"site": "https://www.taic.mohw.gov.tw/"
+},
+"0121050011": {
+"fetched": "2026-12-12",
+"site": "https://www.tnhosp.mohw.gov.tw/"
+},
+"0122020517": {
+"fetched": "2026-12-12",
+"site": "https://www.chyi.mohw.gov.tw/Default.asp?src=p&"
+},
+"0131020016": {
+"fetched": "2026-12-12",
+"line": "@082zawma",
+"site": "https://www.ntch.ntpc.gov.tw/"
+},
+"0131060010": {
+"fetched": "2026-12-12",
+"site": "https://www.lslp.mohw.gov.tw/"
+},
+"0131060029": {
+"error": "URLError",
+"fetched": "2026-12-12",
+"site": "https://www.tph.mohw.gov.tw/"
+},
+"0132010014": {
+"fetched": "2026-12-12",
+"site": "https://www.tygh.mohw.gov.tw/"
+},
+"0135010016": {
+"fetched": "2026-12-12",
+"site": "https://www.mil.mohw.gov.tw/?aid=home"
+},
+"0136010010": {
+"fetched": "2026-12-12",
+"site": "https://www.fyh.mohw.gov.tw/"
+},
+"0137170515": {
+"fetched": "2026-12-12",
+"site": "https://www.chhw.mohw.gov.tw/guide.php"
+},
+"0138010027": {
+"fetched": "2026-12-12",
+"site": "https://www.nant.mohw.gov.tw/"
+},
+"0140010028": {
+"fetched": "2026-12-12",
+"site": "https://www.puzih.mohw.gov.tw/"
+},
+"0141010013": {
+"fetched": "2026-12-12",
+"site": "https://www.syh.mohw.gov.tw/"
+},
+"0142030019": {
+"fetched": "2026-12-12",
+"site": "https://www.chis.mohw.gov.tw/"
+},
+"0143010011": {
+"fetched": "2026-12-12",
+"site": "https://www.pntn.mohw.gov.tw/"
+},
+"0143040019": {
+"fetched": "2026-12-12",
+"site": "https://www.hcth.mohw.gov.tw/"
+},
+"0145010019": {
+"fetched": "2026-12-12",
+"site": "https://www.hwln.mohw.gov.tw/"
+},
+"0145030020": {
+"error": "URLError",
+"fetched": "2026-12-12",
+"site": "http://www.ttyl.mohw.gov.tw/"
+},
+"0145080011": {
+"fetched": "2026-12-12",
+"site": "https://www.hwln.mohw.gov.tw/?aid=52&pid=91"
+},
+"0146010013": {
+"fetched": "2026-12-12",
+"site": "https://www.tait.mohw.gov.tw/"
+},
+"0146020537": {
+"fetched": "2026-12-12",
+"site": "https://ck.tait.mohw.gov.tw/"
+},
+"0190030516": {
+"error": "URLError",
+"fetched": "2026-12-12",
+"site": "http://www.kmhp.mohw.gov.tw/"
+},
+"0291010010": {
+"email": "service@matsuh.gov.tw",
+"fetched": "2026-12-12",
+"site": "https://www.matsuh.gov.tw/"
+},
+"0401020013": {
+"fetched": "2026-12-12",
+"site": "https://www.ntucc.gov.tw/"
+},
 "3701028465": {
 "error": "UnicodeEncodeError",
 "facebook": "https://www.facebook.com/Dr.Cooperr",

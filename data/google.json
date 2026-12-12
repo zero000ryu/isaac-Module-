@@ -1,0 +1,1325 @@
+{
+"0101090517": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJKfilEBKpQjQRiqgmYP6pC2g",
+"googleRating": 3.7,
+"googleReviews": 1364,
+"googleUrl": "https://maps.google.com/?cid=7497272914688256138&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"matchedBy": "name",
+"website": "https://tpech.gov.taipei/mp109141/"
+},
+"0102020011": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJqVkiTlEEbjQRuqjh_6-ogiQ",
+"googleRating": 2.9,
+"googleReviews": 1087,
+"googleUrl": "https://maps.google.com/?cid=2630850606203513018&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0830",
+"1200"
+],
+[
+0,
+"1330",
+"1700"
+],
+[
+0,
+"1800",
+"2030"
+],
+[
+1,
+"0830",
+"1200"
+],
+[
+1,
+"1330",
+"1700"
+],
+[
+1,
+"1800",
+"2030"
+],
+[
+2,
+"0830",
+"1200"
+],
+[
+2,
+"1330",
+"1700"
+],
+[
+2,
+"1800",
+"2030"
+],
+[
+3,
+"0830",
+"1200"
+],
+[
+3,
+"1330",
+"1700"
+],
+[
+3,
+"1800",
+"2030"
+],
+[
+4,
+"0830",
+"1200"
+],
+[
+4,
+"1330",
+"1700"
+],
+[
+4,
+"1800",
+"2030"
+],
+[
+5,
+"0830",
+"1200"
+]
+],
+"text": [
+"星期一: 08:30 – 12:00, 13:30 – 17:00, 18:00 – 20:30",
+"星期二: 08:30 – 12:00, 13:30 – 17:00, 18:00 – 20:30",
+"星期三: 08:30 – 12:00, 13:30 – 17:00, 18:00 – 20:30",
+"星期四: 08:30 – 12:00, 13:30 – 17:00, 18:00 – 20:30",
+"星期五: 08:30 – 12:00, 13:30 – 17:00, 18:00 – 20:30",
+"星期六: 08:30 – 12:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.kmuh.gov.tw/"
+},
+"0102080017": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJt1tbMrwEbjQR9_uORnwXpTI",
+"googleRating": 2.7,
+"googleReviews": 1139,
+"googleUrl": "https://maps.google.com/?cid=3649348895580814327&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0830",
+"1130"
+],
+[
+0,
+"1330",
+"1700"
+],
+[
+0,
+"1800",
+"2030"
+],
+[
+1,
+"0830",
+"1130"
+],
+[
+1,
+"1330",
+"1700"
+],
+[
+1,
+"1800",
+"2030"
+],
+[
+2,
+"0830",
+"1130"
+],
+[
+2,
+"1330",
+"1700"
+],
+[
+2,
+"1800",
+"2030"
+],
+[
+3,
+"0830",
+"1130"
+],
+[
+3,
+"1330",
+"1700"
+],
+[
+3,
+"1800",
+"2030"
+],
+[
+4,
+"0830",
+"1130"
+],
+[
+4,
+"1330",
+"1700"
+],
+[
+4,
+"1800",
+"2030"
+],
+[
+5,
+"0830",
+"1130"
+]
+],
+"text": [
+"星期一: 08:30 – 11:30, 13:30 – 17:00, 18:00 – 20:30",
+"星期二: 08:30 – 11:30, 13:30 – 17:00, 18:00 – 20:30",
+"星期三: 08:30 – 11:30, 13:30 – 17:00, 18:00 – 20:30",
+"星期四: 08:30 – 11:30, 13:30 – 17:00, 18:00 – 20:30",
+"星期五: 08:30 – 11:30, 13:30 – 17:00, 18:00 – 20:30",
+"星期六: 08:30 – 11:30",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://kmsh.kcg.gov.tw/"
+},
+"0107340027": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJS0JYV30EbjQRFvm9tYksvlc",
+"googleRating": 3,
+"googleReviews": 1281,
+"googleUrl": "https://maps.google.com/?cid=6322539896846022934&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.kmtth.org.tw/branch/gtt"
+},
+"0111070010": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJp16DtDhOXTQR1Iwx6HBuoGw",
+"googleRating": 3.2,
+"googleReviews": 872,
+"googleUrl": "https://maps.google.com/?cid=7827377583580875988&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.kln.mohw.gov.tw/"
+},
+"0117030010": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJ19yOgg09aTQR8QRdu5A-Q6k",
+"googleRating": 2.8,
+"googleReviews": 1364,
+"googleUrl": "https://maps.google.com/?cid=12196661007189083377&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.taic.mohw.gov.tw/"
+},
+"0121050011": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJZ655uIt2bjQRfnwRGhDdz8Y",
+"googleRating": 3.1,
+"googleReviews": 614,
+"googleUrl": "https://maps.google.com/?cid=14325912000915405950&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.tnhosp.mohw.gov.tw/"
+},
+"0122020517": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJzX8NlISWbjQRcbSW0iqrWB4",
+"googleRating": 3.6,
+"googleReviews": 692,
+"googleUrl": "https://maps.google.com/?cid=2186685819498443889&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.chyi.mohw.gov.tw/Default.asp?src=p&"
+},
+"0131020016": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJHbpW3OGoQjQRl5fALyskKvc",
+"googleRating": 3.6,
+"googleReviews": 2711,
+"googleUrl": "https://maps.google.com/?cid=17810087444293392279&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0800",
+"1700"
+],
+[
+1,
+"0800",
+"1700"
+],
+[
+2,
+"0800",
+"1700"
+],
+[
+3,
+"0800",
+"1700"
+],
+[
+4,
+"0800",
+"1700"
+],
+[
+5,
+"0800",
+"1130"
+]
+],
+"text": [
+"星期一: 08:00 – 17:00",
+"星期二: 08:00 – 17:00",
+"星期三: 08:00 – 17:00",
+"星期四: 08:00 – 17:00",
+"星期五: 08:00 – 17:00",
+"星期六: 08:00 – 11:30",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.ntch.ntpc.gov.tw/"
+},
+"0131060010": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJpQ0LsIenQjQRmTIpI1t9xck",
+"googleRating": 3.6,
+"googleReviews": 805,
+"googleUrl": "https://maps.google.com/?cid=14539164802420912793&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.lslp.mohw.gov.tw/"
+},
+"0131060029": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJbfjyAWWoQjQRHzdFoJW2Qow",
+"googleRating": 3.6,
+"googleReviews": 2996,
+"googleUrl": "https://maps.google.com/?cid=10106841267528087327&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.tph.mohw.gov.tw/"
+},
+"0132010014": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJzSPIpFAfaDQRiuG0MhLibIE",
+"googleRating": 3.5,
+"googleReviews": 3262,
+"googleUrl": "https://maps.google.com/?cid=9326077496165458314&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0830",
+"1200"
+],
+[
+0,
+"1400",
+"1700"
+],
+[
+1,
+"0830",
+"1200"
+],
+[
+1,
+"1400",
+"1700"
+],
+[
+2,
+"0830",
+"1200"
+],
+[
+2,
+"1400",
+"1700"
+],
+[
+3,
+"0830",
+"1200"
+],
+[
+3,
+"1400",
+"1700"
+],
+[
+4,
+"0830",
+"1200"
+],
+[
+4,
+"1400",
+"1700"
+]
+],
+"text": [
+"星期一: 08:30 – 12:00, 14:00 – 17:00",
+"星期二: 08:30 – 12:00, 14:00 – 17:00",
+"星期三: 08:30 – 12:00, 14:00 – 17:00",
+"星期四: 08:30 – 12:00, 14:00 – 17:00",
+"星期五: 08:30 – 12:00, 14:00 – 17:00",
+"星期六: 休息",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.tygh.mohw.gov.tw/"
+},
+"0135010016": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJF_ryeGesaTQRrK712QFthpg",
+"googleRating": 2.9,
+"googleReviews": 406,
+"googleUrl": "https://maps.google.com/?cid=10990591795363425964&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0830",
+"1200"
+],
+[
+6,
+"1330",
+"1700"
+],
+[
+6,
+"1800",
+"2030"
+],
+[
+0,
+"0830",
+"1200"
+],
+[
+0,
+"1330",
+"1700"
+],
+[
+0,
+"1800",
+"2030"
+],
+[
+1,
+"0830",
+"1200"
+],
+[
+1,
+"1330",
+"1700"
+],
+[
+1,
+"1800",
+"2030"
+],
+[
+2,
+"0830",
+"1200"
+],
+[
+2,
+"1330",
+"1700"
+],
+[
+2,
+"1800",
+"2030"
+],
+[
+3,
+"0830",
+"1200"
+],
+[
+3,
+"1330",
+"1700"
+],
+[
+3,
+"1800",
+"2030"
+],
+[
+4,
+"0830",
+"1200"
+],
+[
+4,
+"1330",
+"1700"
+],
+[
+4,
+"1800",
+"2030"
+],
+[
+5,
+"0830",
+"1200"
+],
+[
+5,
+"1330",
+"1700"
+],
+[
+5,
+"1800",
+"2030"
+]
+],
+"text": [
+"星期一: 08:30 – 12:00, 13:30 – 17:00, 18:00 – 20:30",
+"星期二: 08:30 – 12:00, 13:30 – 17:00, 18:00 – 20:30",
+"星期三: 08:30 – 12:00, 13:30 – 17:00, 18:00 – 20:30",
+"星期四: 08:30 – 12:00, 13:30 – 17:00, 18:00 – 20:30",
+"星期五: 08:30 – 12:00, 13:30 – 17:00, 18:00 – 20:30",
+"星期六: 08:30 – 12:00, 13:30 – 17:00, 18:00 – 20:30",
+"星期日: 08:30 – 12:00, 13:30 – 17:00, 18:00 – 20:30"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.mil.mohw.gov.tw/?aid=home"
+},
+"0136010010": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJByZJjRwaaTQRT9uULdhMzTI",
+"googleRating": 3.9,
+"googleReviews": 2475,
+"googleUrl": "https://maps.google.com/?cid=3660666563483458383&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.fyh.mohw.gov.tw/"
+},
+"0137170515": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJ44JcreJJaTQRxTgtKCZ-dRA",
+"googleRating": 2.9,
+"googleReviews": 621,
+"googleUrl": "https://maps.google.com/?cid=1185992779229903045&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.chhw.mohw.gov.tw/guide.php"
+},
+"0138010027": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJnTR6zI0xaTQRPF_2zhaOIDc",
+"googleRating": 2.4,
+"googleReviews": 535,
+"googleUrl": "https://maps.google.com/?cid=3972331099953454908&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.nant.mohw.gov.tw/"
+},
+"0140010028": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJa78_TAucbjQRYLftZp_MPJY",
+"googleRating": 3.1,
+"googleReviews": 181,
+"googleUrl": "https://maps.google.com/?cid=10825752589290551136&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.puzih.mohw.gov.tw/"
+},
+"0141010013": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJibr4bduFbjQR_WQCsgkRRs8",
+"googleRating": 3.1,
+"googleReviews": 279,
+"googleUrl": "https://maps.google.com/?cid=14935643947559707901&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0830",
+"1130"
+],
+[
+0,
+"1400",
+"1700"
+],
+[
+0,
+"1800",
+"2030"
+],
+[
+1,
+"0830",
+"1130"
+],
+[
+1,
+"1400",
+"1700"
+],
+[
+1,
+"1800",
+"2030"
+],
+[
+2,
+"0830",
+"1130"
+],
+[
+2,
+"1400",
+"1700"
+],
+[
+2,
+"1800",
+"2030"
+],
+[
+3,
+"0830",
+"1130"
+],
+[
+3,
+"1400",
+"1700"
+],
+[
+3,
+"1800",
+"2030"
+],
+[
+4,
+"0830",
+"1130"
+],
+[
+4,
+"1400",
+"1700"
+],
+[
+4,
+"1800",
+"2030"
+],
+[
+5,
+"0830",
+"1130"
+]
+],
+"text": [
+"星期一: 08:30 – 11:30, 14:00 – 17:00, 18:00 – 20:30",
+"星期二: 08:30 – 11:30, 14:00 – 17:00, 18:00 – 20:30",
+"星期三: 08:30 – 11:30, 14:00 – 17:00, 18:00 – 20:30",
+"星期四: 08:30 – 11:30, 14:00 – 17:00, 18:00 – 20:30",
+"星期五: 08:30 – 11:30, 14:00 – 17:00, 18:00 – 20:30",
+"星期六: 08:30 – 11:30",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.syh.mohw.gov.tw/"
+},
+"0142030019": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJSewEIlVqbjQRN2d-NbJXTNg",
+"googleRating": 2.9,
+"googleReviews": 447,
+"googleUrl": "https://maps.google.com/?cid=15585928833335715639&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.chis.mohw.gov.tw/"
+},
+"0143010011": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJ5f1VrZEXbjQRiStajhi8Ymo",
+"googleRating": 2.8,
+"googleReviews": 608,
+"googleUrl": "https://maps.google.com/?cid=7665896329391516553&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.pntn.mohw.gov.tw/"
+},
+"0143040019": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJyeXvYsWwcTQRjFq9fIZZJ8Y",
+"googleRating": 3.4,
+"googleReviews": 267,
+"googleUrl": "https://maps.google.com/?cid=14278479577754720908&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.hcth.mohw.gov.tw/"
+},
+"0145010019": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJV-25WMGfaDQR9RP2CLeug_A",
+"googleRating": 2.7,
+"googleReviews": 217,
+"googleUrl": "https://maps.google.com/?cid=17330887892204393461&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0830",
+"1200"
+],
+[
+0,
+"1400",
+"1730"
+],
+[
+0,
+"1800",
+"2000"
+],
+[
+1,
+"0830",
+"1200"
+],
+[
+1,
+"1400",
+"1730"
+],
+[
+1,
+"1800",
+"2000"
+],
+[
+2,
+"0830",
+"1200"
+],
+[
+2,
+"1400",
+"1730"
+],
+[
+2,
+"1800",
+"2000"
+],
+[
+3,
+"0830",
+"1200"
+],
+[
+3,
+"1400",
+"1730"
+],
+[
+3,
+"1800",
+"2000"
+],
+[
+4,
+"0830",
+"1200"
+],
+[
+4,
+"1400",
+"1730"
+],
+[
+4,
+"1800",
+"2000"
+],
+[
+5,
+"0830",
+"1200"
+]
+],
+"text": [
+"星期一: 08:30 – 12:00, 14:00 – 17:30, 18:00 – 20:00",
+"星期二: 08:30 – 12:00, 14:00 – 17:30, 18:00 – 20:00",
+"星期三: 08:30 – 12:00, 14:00 – 17:30, 18:00 – 20:00",
+"星期四: 08:30 – 12:00, 14:00 – 17:30, 18:00 – 20:00",
+"星期五: 08:30 – 12:00, 14:00 – 17:30, 18:00 – 20:00",
+"星期六: 08:30 – 12:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.hwln.mohw.gov.tw/"
+},
+"0145030020": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJXw5Nk9pBbzQRClQOM_oLbdU",
+"googleRating": 4,
+"googleReviews": 24,
+"googleUrl": "https://maps.google.com/?cid=15378961471766418442&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0900",
+"1200"
+],
+[
+0,
+"1330",
+"1700"
+],
+[
+1,
+"0900",
+"1200"
+],
+[
+1,
+"1330",
+"1700"
+],
+[
+2,
+"0900",
+"1200"
+],
+[
+2,
+"1330",
+"1700"
+],
+[
+3,
+"0900",
+"1200"
+],
+[
+3,
+"1330",
+"1700"
+],
+[
+4,
+"0900",
+"1200"
+],
+[
+4,
+"1330",
+"1700"
+],
+[
+5,
+"0900",
+"1200"
+]
+],
+"text": [
+"星期一: 09:00 – 12:00, 13:30 – 17:00",
+"星期二: 09:00 – 12:00, 13:30 – 17:00",
+"星期三: 09:00 – 12:00, 13:30 – 17:00",
+"星期四: 09:00 – 12:00, 13:30 – 17:00",
+"星期五: 09:00 – 12:00, 13:30 – 17:00",
+"星期六: 09:00 – 12:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "http://www.ttyl.mohw.gov.tw/"
+},
+"0145080011": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJQeBN53FTbzQRRTC3WJ4dtOs",
+"googleRating": 4.7,
+"googleReviews": 44,
+"googleUrl": "https://maps.google.com/?cid=16984232660651421765&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.hwln.mohw.gov.tw/?aid=52&pid=91"
+},
+"0146010013": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJBYRTiT-5bzQRYXr0iUPTpZ8",
+"googleRating": 2.6,
+"googleReviews": 258,
+"googleUrl": "https://maps.google.com/?cid=11503833110218570337&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.tait.mohw.gov.tw/"
+},
+"0146020537": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJ5VEQJxNxbzQRsb04WKFmjOg",
+"googleRating": 2.4,
+"googleReviews": 52,
+"googleUrl": "https://maps.google.com/?cid=16756881156694654385&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "name",
+"website": "https://ck.tait.mohw.gov.tw/"
+},
+"0190030516": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJvYP2tJKkFDQRx1tRta8qE6c",
+"googleRating": 3.3,
+"googleReviews": 159,
+"googleUrl": "https://maps.google.com/?cid=12039013163041119175&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "http://www.kmhp.mohw.gov.tw/"
+},
+"0211070012": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJO31zXkpOXTQRoj3JNZwlAVI",
+"googleRating": 3.4,
+"googleReviews": 40,
+"googleUrl": "https://maps.google.com/?cid=5909045538934308258&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone"
+},
+"0291010010": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJRVHWbPNwQTQR5NtPdRKXh3I",
+"googleRating": 3.5,
+"googleReviews": 65,
+"googleUrl": "https://maps.google.com/?cid=8252730947713096676&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"matchedBy": "phone",
+"website": "https://www.matsuh.gov.tw/"
+},
+"0401020013": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-12",
+"googlePlaceId": "ChIJZyyiM6OrQjQRqLPi0GneZwI",
+"googleRating": 4.2,
+"googleReviews": 646,
+"googleUrl": "https://maps.google.com/?cid=173351656734503848&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.ntucc.gov.tw/"
+}
+}
