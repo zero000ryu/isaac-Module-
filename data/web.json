@@ -1,1 +1,125 @@
-{}
+{
+"3701028465": {
+"error": "UnicodeEncodeError",
+"facebook": "https://www.facebook.com/Dr.Cooperr",
+"fetched": "2026-12-12",
+"instagram": "https://www.instagram.com/drcooper168",
+"line": "https://lin.ee/bxw7FDR",
+"site": "https://www.drcooper.com.tw/"
+},
+"3701105403": {
+"error": "URLError",
+"fetched": "2026-12-12",
+"site": "https://www.ddc-implant.com"
+},
+"3701113245": {
+"facebook": "https://www.facebook.com/artisticDC",
+"fetched": "2026-12-12",
+"instagram": "https://www.instagram.com/artisticdc.taiwan",
+"line": "@410mnlrk",
+"site": "https://www.artisticdc.com"
+},
+"3701183425": {
+"error": "URLError",
+"fetched": "2026-12-12",
+"site": "https://www.fullysmile.com"
+},
+"3701200789": {
+"facebook": "https://www.facebook.com/3TeethDoctor",
+"fetched": "2026-12-12",
+"instagram": "https://www.instagram.com/wenshan_ldc",
+"site": "https://wenshanyayizhensuo.webnode.tw/"
+},
+"3701202407": {
+"email": "yuxiang.dentalclinic@gmail.com",
+"fetched": "2026-12-12",
+"schedulePage": "https://www.sites.google.com/site/yuxiangdentalclinic/time-schedule",
+"site": "https://www.sites.google.com/site/yuxiangdentalclinic"
+},
+"3701202756": {
+"error": "URLError",
+"fetched": "2026-12-12",
+"site": "https://www.auspicious.simplesite.com"
+},
+"3701202774": {
+"error": "URLError",
+"fetched": "2026-12-12",
+"site": "https://www.chenann-dental.com/"
+},
+"3703260167": {
+"facebook": "https://www.facebook.com/衍豪牙醫診所-156195605086769",
+"fetched": "2026-12-12",
+"site": "https://www.yenhao-dental.com/"
+},
+"3712041741": {
+"fetched": "2026-12-12",
+"site": "https://maps.app.goo.gl/n982UGgEVsBpPCZv6"
+},
+"3717060362": {
+"fetched": "2026-12-12",
+"site": "http://www.mrcare.com.tw/"
+},
+"3717062642": {
+"error": "URLError",
+"fetched": "2026-12-12",
+"site": "http://www.just-well.com.tw/BW.html"
+},
+"3731013614": {
+"fetched": "2026-12-12",
+"schedulePage": "http://elite-dental.com.tw/about.php",
+"site": "http://elite-dental.com.tw/"
+},
+"3731014808": {
+"fetched": "2026-12-12",
+"site": "https://www.identals.com.tw/map08.php"
+},
+"3731050868": {
+"error": "URLError",
+"fetched": "2026-12-12",
+"site": "https://group.dentway.com.tw/xd/"
+},
+"3731052371": {
+"fetched": "2026-12-12",
+"site": "https://drwells.com.tw/index.php?action=clinic&id=9"
+},
+"3731052399": {
+"fetched": "2026-12-12",
+"site": "http://www.tunlin.com.tw/"
+},
+"3731052817": {
+"facebook": "https://www.facebook.com/whitejade.dentistry",
+"fetched": "2026-12-12",
+"schedulePage": "https://www.3dlaserimplant.com/consulting-hours.html",
+"site": "https://www.3dlaserimplant.com/"
+},
+"3731062742": {
+"fetched": "2026-12-12",
+"site": "https://www.protrend-dental.com/"
+},
+"3731063445": {
+"error": "HTTPError",
+"fetched": "2026-12-12",
+"site": "https://angus51506dog.wixsite.com/unidental"
+},
+"3731101628": {
+"error": "URLError",
+"fetched": "2026-12-12",
+"site": "http://shine-dental.com.tw/"
+},
+"3736200368": {
+"fetched": "2026-12-12",
+"site": "https://www.nhi.gov.tw/Query/Query3_Detail.aspx?HospID=3736200368"
+},
+"3736201874": {
+"error": "HTTPError",
+"fetched": "2026-12-12",
+"site": "http://drwells-hsin-hsin.blogspot.tw/p/blog-page.html"
+},
+"3738040155": {
+"facebook": "https://www.facebook.com/ilovegracelife",
+"fetched": "2026-12-12",
+"instagram": "https://www.instagram.com/gracelife520",
+"line": "@dhh1667m",
+"site": "http://www.gracelife.com.tw/"
+}
+}
