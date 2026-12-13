@@ -208,6 +208,175 @@
 "fetched": "2026-12-13",
 "site": "http://www.pulivh.gov.tw/"
 },
+"0640140012": {
+"error": "URLError",
+"fetched": "2026-12-13",
+"site": "https://www.vhwc.gov.tw/"
+},
+"0641310018": {
+"fetched": "2026-12-13",
+"schedulePage": "https://www.vhyk.gov.tw/News.aspx?n=77196D4469ABAD63&sms=EC2768F2C6D8E709",
+"site": "https://www.vhyk.gov.tw/"
+},
+"0643010011": {
+"fetched": "2026-12-13",
+"site": "http://www.ptvgh.gov.tw/"
+},
+"0643130018": {
+"facebook": "https://www.facebook.com/profile.php",
+"fetched": "2026-12-13",
+"schedulePage": "https://www.vhlc.gov.tw/Common/HitCount.ashx?type=FB01D469347C76A7&s=02364E52FEEEDB8F&p=8AEDC818636FA6A84246F7A362870663CB912E9AC09554802E69CAFAF471DC411C57674DE7AD469F7B2B80644E8E4769E083B44C68AA5276",
+"site": "https://www.vhlc.gov.tw/"
+},
+"0645030011": {
+"error": "URLError",
+"fetched": "2026-12-13",
+"site": "http://www.vhyl.gov.tw/index.php"
+},
+"0701160518": {
+"error": "URLError",
+"fetched": "2026-12-13",
+"site": "https://www.gandau.gov.tw/"
+},
+"0901020013": {
+"email": "csh-a8019@umail.hinet.net",
+"fetched": "2026-12-13",
+"schedulePage": "https://www.csh.com.tw/health-edu_list.php?doc=1",
+"site": "https://www.csh.com.tw/"
+},
+"0901190010": {
+"facebook": "https://www.facebook.com/westgarden.hospital",
+"fetched": "2026-12-13",
+"schedulePage": "https://www.westgarden.com.tw/%e9%96%80%e8%a8%ba%e8%a1%a8%e4%b8%8b%e8%bc%89/",
+"site": "http://www.westgarden.com.tw/"
+},
+"0902080013": {
+"facebook": "https://www.facebook.com/yuanhosp",
+"fetched": "2026-12-13",
+"schedulePage": "http://www.yuanhosp.com.tw/OPC.php?PNo=30",
+"site": "http://www.yuanhosp.com.tw/"
+},
+"0903150014": {
+"error": "UnicodeEncodeError",
+"facebook": "https://www.facebook.com/WLSHOSP",
+"fetched": "2026-12-13",
+"line": "https://lin.ee/7l8oX4H",
+"schedulePage": "http://www.wlshosp.org.tw/門診時刻表/",
+"site": "http://www.wlshosp.org.tw/"
+},
+"0905320023": {
+"error": "URLError",
+"fetched": "2026-12-13",
+"site": "https://www.tmh.org.tw/TMH2016/"
+},
+"0917070029": {
+"error": "URLError",
+"fetched": "2026-12-13",
+"site": "http://www.lshosp.com.tw/"
+},
+"0931010016": {
+"facebook": "https://www.facebook.com/profile.php",
+"fetched": "2026-12-13",
+"schedulePage": "http://www.choninn.com.tw/schedule.aspx",
+"site": "http://www.choninn.com.tw/"
+},
+"0932020025": {
+"error": "URLError",
+"fetched": "2026-12-13",
+"site": "http://www.tcmg.com.tw/"
+},
+"0933050018": {
+"email": "service@tyh.com.tw",
+"facebook": "https://www.facebook.com/babysgarden.org",
+"fetched": "2026-12-13",
+"site": "https://www.tyh.com.tw/"
+},
+"0936050029": {
+"facebook": "https://www.facebook.com/KTGH.Since1913",
+"fetched": "2026-12-13",
+"site": "https://www.ktgh.com.tw/ktgh/Home"
+},
+"0936060016": {
+"error": "ConnectionResetError",
+"fetched": "2026-12-13",
+"site": "http://zh-tw.sltung.com.tw/#/?playlistId=0&videoId=0"
+},
+"0937010019": {
+"facebook": "https://www.facebook.com/ch.scm.hospital",
+"fetched": "2026-12-13",
+"instagram": "https://www.instagram.com/showchwan",
+"line": "https://lin.ee/ACV8xKu",
+"schedulePage": "https://www.scmh.org.tw/opd.aspx?Kind=2",
+"site": "https://www.scmh.org.tw/"
+},
+"0937030012": {
+"email": "farlin.hos@msa.hinet.net",
+"facebook": "https://www.facebook.com/5252dao",
+"fetched": "2026-12-13",
+"schedulePage": "https://www.farlinhospital.com/msg/message-門診時間異動-98.html",
+"site": "http://www.farlinhospital.com/"
+},
+"0937050014": {
+"email": "public@yuanrung.com.tw",
+"facebook": "https://www.facebook.com/YuanRungHospital",
+"fetched": "2026-12-13",
+"instagram": "https://www.instagram.com/yuanr.ung",
+"line": "@cze8988s",
+"site": "https://www.yuanrung.org.tw/"
+},
+"0937050032": {
+"fetched": "2026-12-13",
+"site": "http://www.yuankuo.com.tw/"
+},
+"0938030016": {
+"error": "URLError",
+"fetched": "2026-12-13",
+"site": "https://www.yumin.com.tw/"
+},
+"0938040012": {
+"error": "URLError",
+"fetched": "2026-12-13",
+"site": "http://www.csshow.org.tw/"
+},
+"0942020019": {
+"error": "URLError",
+"fetched": "2026-12-13",
+"site": "https://www.ks.org.tw/KS2017/"
+},
+"0943010017": {
+"fetched": "2026-12-13",
+"site": "http://www.paochien.com.tw/"
+},
+"0943030019": {
+"fetched": "2026-12-13",
+"site": "https://www.tsmh.org.tw/"
+},
+"1101010012": {
+"error": "URLError",
+"fetched": "2026-12-13",
+"site": "https://cghdpt.cgmh.org.tw/branch/tpe"
+},
+"1101010021": {
+"email": "services@tahsda.org.tw",
+"fetched": "2026-12-13",
+"schedulePage": "https://www.tahsda.org.tw/m/Schedule.php",
+"site": "https://www.tahsda.org.tw/Register/add_dept.php"
+},
+"1101020018": {
+"error": "URLError",
+"fetched": "2026-12-13",
+"site": "https://www.cgh.org.tw/"
+},
+"1101020027": {
+"facebook": "https://www.facebook.com/www.clinic.org.tw",
+"fetched": "2026-12-13",
+"schedulePage": "https://clinicr.org.tw/NetReg/KReg/DoctorList.aspx?Func=Reg&DivInfo=14",
+"site": "http://www.clinic.org.tw/"
+},
+"1101020036": {
+"fetched": "2026-12-13",
+"site": "https://pse.is/6vtm3g"
+},
 "3701028465": {
 "error": "UnicodeEncodeError",
 "facebook": "https://www.facebook.com/Dr.Cooperr",
