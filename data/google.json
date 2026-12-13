@@ -1321,5 +1321,1304 @@
 },
 "matchedBy": "phone",
 "website": "https://www.ntucc.gov.tw/"
+},
+"0401180014": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJa6ODh3OpQjQRS5S20fKaUTY",
+"googleRating": 3.8,
+"googleReviews": 777,
+"googleUrl": "https://maps.google.com/?cid=3914079918852838475&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0900",
+"1700"
+],
+[
+1,
+"0900",
+"1700"
+],
+[
+2,
+"0900",
+"1700"
+],
+[
+3,
+"0900",
+"1700"
+],
+[
+4,
+"0900",
+"1700"
+]
+],
+"text": [
+"星期一: 09:00 – 17:00",
+"星期二: 09:00 – 17:00",
+"星期三: 09:00 – 17:00",
+"星期四: 09:00 – 17:00",
+"星期五: 09:00 – 17:00",
+"星期六: 休息",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.ntuh.gov.tw/"
+},
+"0401180023": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJhwqIgD6pQjQRiO4oledfBKg",
+"googleRating": 3.4,
+"googleReviews": 310,
+"googleUrl": "https://maps.google.com/?cid=12106907146523307656&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0900",
+"1200"
+],
+[
+0,
+"1330",
+"1630"
+],
+[
+1,
+"0900",
+"1200"
+],
+[
+1,
+"1330",
+"1630"
+],
+[
+2,
+"0900",
+"1200"
+],
+[
+2,
+"1330",
+"1630"
+],
+[
+3,
+"0900",
+"1200"
+],
+[
+3,
+"1330",
+"1630"
+],
+[
+4,
+"0900",
+"1200"
+],
+[
+4,
+"1330",
+"1630"
+],
+[
+5,
+"0900",
+"1200"
+]
+],
+"text": [
+"星期一: 09:00 – 12:00, 13:30 – 16:30",
+"星期二: 09:00 – 12:00, 13:30 – 16:30",
+"星期三: 09:00 – 12:00, 13:30 – 16:30",
+"星期四: 09:00 – 12:00, 13:30 – 16:30",
+"星期五: 09:00 – 12:00, 13:30 – 16:30",
+"星期六: 09:00 – 12:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.ntuh.gov.tw/ntuh/"
+},
+"0401190010": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJbyLp4AepQjQRVTUd1x0aMMA",
+"googleRating": 3.8,
+"googleReviews": 364,
+"googleUrl": "https://maps.google.com/?cid=13848597569629664597&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0800",
+"2100"
+],
+[
+1,
+"0800",
+"2100"
+],
+[
+2,
+"0800",
+"2100"
+],
+[
+3,
+"0800",
+"2100"
+],
+[
+4,
+"0800",
+"2100"
+],
+[
+5,
+"0800",
+"1200"
+]
+],
+"text": [
+"星期一: 08:00 – 21:00",
+"星期二: 08:00 – 21:00",
+"星期三: 08:00 – 21:00",
+"星期四: 08:00 – 21:00",
+"星期五: 08:00 – 21:00",
+"星期六: 08:00 – 12:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.bh.ntuh.gov.tw/"
+},
+"0412040012": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJ6d3AZ9E1aDQRHuE5zAA14pI",
+"googleRating": 3,
+"googleReviews": 1328,
+"googleUrl": "https://maps.google.com/?cid=10584080351816704286&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone"
+},
+"0421040011": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJO9iPQ-x2bjQRDjD6qaQFCd4",
+"googleRating": 3,
+"googleReviews": 1616,
+"googleUrl": "https://maps.google.com/?cid=15999325355994918926&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.hosp.ncku.edu.tw/"
+},
+"0431270012": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJF7d8y1SzQjQRsCXSYL6EijQ",
+"googleRating": 3,
+"googleReviews": 156,
+"googleUrl": "https://maps.google.com/?cid=3785984389961360816&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.js.ntuh.gov.tw/"
+},
+"0433050018": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJdZK-Jag3aDQRruwuWq8sXI0",
+"googleRating": 3.2,
+"googleReviews": 850,
+"googleUrl": "https://maps.google.com/?cid=10186065588849142958&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone"
+},
+"0434010518": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJmZkfLtzkZzQR62Svok3gqLk",
+"googleRating": 4.1,
+"googleReviews": 1814,
+"googleUrl": "https://maps.google.com/?cid=13378189317150565611&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.hosp.nycu.edu.tw/component/regist/"
+},
+"0439010518": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJS6aPXaW3bjQRVuL4otsxjFc",
+"googleRating": 2.7,
+"googleReviews": 462,
+"googleUrl": "https://maps.google.com/?cid=6308471997441040982&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.ylh.gov.tw/"
+},
+"0439010527": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJFWWPfj7IbjQRc1nfw3hdQ4Y",
+"googleRating": 2.9,
+"googleReviews": 424,
+"googleUrl": "https://maps.google.com/?cid=9674679197785610611&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://d6www.hosp.ncku.edu.tw/"
+},
+"0501010019": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJNeA1feurQjQRV2LFgIT4sos",
+"googleRating": 3,
+"googleReviews": 789,
+"googleUrl": "https://maps.google.com/?cid=10066381365106270807&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0730",
+"2000"
+],
+[
+1,
+"0730",
+"1600"
+],
+[
+2,
+"0730",
+"1600"
+],
+[
+3,
+"0730",
+"2000"
+],
+[
+4,
+"0730",
+"1600"
+],
+[
+5,
+"0730",
+"1130"
+]
+],
+"text": [
+"星期一: 07:30 – 20:00",
+"星期二: 07:30 – 16:00",
+"星期三: 07:30 – 16:00",
+"星期四: 07:30 – 20:00",
+"星期五: 07:30 – 16:00",
+"星期六: 07:30 – 11:30",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
+},
+"0501110514": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJJyQGuYWsQjQRU9Vql-Aj8ZE",
+"googleRating": 3.3,
+"googleReviews": 2446,
+"googleUrl": "https://maps.google.com/?cid=10516226052406826323&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone"
+},
+"0501160014": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJ0YBdC0-uQjQRFuMCgrEA9Xg",
+"googleRating": 3.2,
+"googleReviews": 79,
+"googleUrl": "https://maps.google.com/?cid=8715873416235901718&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0900",
+"2100"
+],
+[
+1,
+"0900",
+"2100"
+],
+[
+2,
+"0900",
+"2100"
+],
+[
+3,
+"0900",
+"2100"
+],
+[
+4,
+"0900",
+"2100"
+],
+[
+5,
+"0900",
+"2100"
+]
+],
+"text": [
+"星期一: 09:00 – 21:00",
+"星期二: 09:00 – 21:00",
+"星期三: 09:00 – 21:00",
+"星期四: 09:00 – 21:00",
+"星期五: 09:00 – 21:00",
+"星期六: 09:00 – 21:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://wwwv.tsgh.ndmutsgh.edu.tw/unit/30000/16135"
+},
+"0502030015": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJe79934YFbjQRsiPlNrccUmE",
+"googleRating": 2.6,
+"googleReviews": 875,
+"googleUrl": "https://maps.google.com/?cid=7012699142994863026&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0800",
+"1200"
+],
+[
+0,
+"1330",
+"1700"
+],
+[
+1,
+"0800",
+"1200"
+],
+[
+1,
+"1330",
+"1700"
+],
+[
+2,
+"0800",
+"1200"
+],
+[
+2,
+"1330",
+"1700"
+],
+[
+3,
+"0800",
+"1200"
+],
+[
+3,
+"1330",
+"1700"
+],
+[
+4,
+"0800",
+"1200"
+],
+[
+4,
+"1330",
+"1700"
+],
+[
+5,
+"0800",
+"1200"
+]
+],
+"text": [
+"星期一: 08:00 – 12:00, 13:30 – 17:00",
+"星期二: 08:00 – 12:00, 13:30 – 17:00",
+"星期三: 08:00 – 12:00, 13:30 – 17:00",
+"星期四: 08:00 – 12:00, 13:30 – 17:00",
+"星期五: 08:00 – 12:00, 13:30 – 17:00",
+"星期六: 08:00 – 12:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
+},
+"0502080015": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJyaURQLUEbjQRR94fOWjLTOE",
+"googleRating": 4.7,
+"googleReviews": 6,
+"googleUrl": "https://maps.google.com/?cid=16234574405259222599&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0830",
+"1200"
+],
+[
+0,
+"1400",
+"1700"
+],
+[
+0,
+"1800",
+"2100"
+],
+[
+1,
+"0830",
+"1200"
+],
+[
+1,
+"1400",
+"1700"
+],
+[
+1,
+"1800",
+"2100"
+],
+[
+2,
+"0830",
+"1200"
+],
+[
+2,
+"1400",
+"1700"
+],
+[
+2,
+"1800",
+"2100"
+],
+[
+3,
+"0830",
+"1200"
+],
+[
+3,
+"1400",
+"1700"
+],
+[
+3,
+"1800",
+"2100"
+],
+[
+4,
+"0830",
+"1200"
+],
+[
+4,
+"1400",
+"1700"
+],
+[
+4,
+"1800",
+"2100"
+],
+[
+5,
+"0830",
+"1200"
+]
+],
+"text": [
+"星期一: 08:30 – 12:00, 14:00 – 17:00, 18:00 – 21:00",
+"星期二: 08:30 – 12:00, 14:00 – 17:00, 18:00 – 21:00",
+"星期三: 08:30 – 12:00, 14:00 – 17:00, 18:00 – 21:00",
+"星期四: 08:30 – 12:00, 14:00 – 17:00, 18:00 – 21:00",
+"星期五: 08:30 – 12:00, 14:00 – 17:00, 18:00 – 21:00",
+"星期六: 08:30 – 12:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
+},
+"0511040010": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJiY9iwVROXTQRug98MAuYPJ8",
+"googleRating": 3.6,
+"googleReviews": 265,
+"googleUrl": "https://maps.google.com/?cid=11474213124458680250&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone"
+},
+"0512040014": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJWX8onrc1aDQRwPSlbOGb--Y",
+"googleRating": 3,
+"googleReviews": 548,
+"googleUrl": "https://maps.google.com/?cid=16644068240370562240&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone"
+},
+"0517050010": {
+"fetched": "2026-12-13"
+},
+"0532090029": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJiZ_Xdjk9aDQRmi6k7AeQzqo",
+"googleRating": 3.5,
+"googleReviews": 31,
+"googleUrl": "https://maps.google.com/?cid=12307933195359497882&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 休息",
+"星期五: 休息",
+"星期六: 休息",
+"星期日: 休息"
+]
+},
+"matchedBy": "name"
+},
+"0536190011": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJkSOIyKAiaTQRO8RC8b_CIsg",
+"googleRating": 4,
+"googleReviews": 47,
+"googleUrl": "https://maps.google.com/?cid=14421303086435976251&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"matchedBy": "phone"
+},
+"0542020011": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJ1ZE7N50ObjQRjoToiIfNiRo",
+"googleRating": 2.6,
+"googleReviews": 516,
+"googleUrl": "https://maps.google.com/?cid=1912285498796704910&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0830",
+"1130"
+],
+[
+0,
+"1400",
+"1700"
+],
+[
+0,
+"1830",
+"2030"
+],
+[
+1,
+"0830",
+"1130"
+],
+[
+1,
+"1400",
+"1700"
+],
+[
+1,
+"1830",
+"2030"
+],
+[
+2,
+"0830",
+"1130"
+],
+[
+2,
+"1400",
+"1700"
+],
+[
+2,
+"1830",
+"2030"
+],
+[
+3,
+"0830",
+"1130"
+],
+[
+3,
+"1400",
+"1700"
+],
+[
+3,
+"1830",
+"2030"
+],
+[
+4,
+"0830",
+"1130"
+],
+[
+4,
+"1400",
+"1700"
+],
+[
+4,
+"1830",
+"2030"
+],
+[
+5,
+"0830",
+"1130"
+]
+],
+"text": [
+"星期一: 08:30 – 11:30, 14:00 – 17:00, 18:30 – 20:30",
+"星期二: 08:30 – 11:30, 14:00 – 17:00, 18:30 – 20:30",
+"星期三: 08:30 – 11:30, 14:00 – 17:00, 18:30 – 20:30",
+"星期四: 08:30 – 11:30, 14:00 – 17:00, 18:30 – 20:30",
+"星期五: 08:30 – 11:30, 14:00 – 17:00, 18:30 – 20:30",
+"星期六: 08:30 – 11:30",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
+},
+"0543010019": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJ06ZYKkwYbjQRcl4kC4jD5SY",
+"googleRating": 3.2,
+"googleReviews": 354,
+"googleUrl": "https://maps.google.com/?cid=2802861332177903218&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://802.mnd.gov.tw/ListDivisionChange.DoCommitState.do?StateEvent=DivisionChangeEvent&WebId=02"
+},
+"0544010031": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJP5_MFrxabDQRPJ4kle89SUs",
+"googleRating": 3.3,
+"googleReviews": 265,
+"googleUrl": "https://maps.google.com/?cid=5424935325353156156&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone"
+},
+"0545040515": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJIfkhRBOeaDQRAzQ7wonmItY",
+"googleRating": 4.2,
+"googleReviews": 14,
+"googleUrl": "https://maps.google.com/?cid=15430148752668308483&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "name"
+},
+"0601160016": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJq6q6AoquQjQRk27N2_Y8tWE",
+"googleRating": 3.9,
+"googleReviews": 3941,
+"googleUrl": "https://maps.google.com/?cid=7040600623410933395&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.vghtpe.gov.tw/"
+},
+"0602030026": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJaTsDXEAFbjQRApQiBLzUyHE",
+"googleRating": 3.9,
+"googleReviews": 1874,
+"googleUrl": "https://maps.google.com/?cid=8199037025616303106&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.vghks.gov.tw/"
+},
+"0617060018": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJzYhy9PQ9aTQRlISGc2YyE18",
+"googleRating": 3.5,
+"googleReviews": 2914,
+"googleUrl": "https://maps.google.com/?cid=6850874873766904980&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.vghtc.gov.tw/"
+},
+"0622020017": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJ_-3V3byWbjQRv7Icl_1GnF8",
+"googleRating": 2.9,
+"googleReviews": 414,
+"googleUrl": "https://maps.google.com/?cid=6889459584945926847&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.vhcy.gov.tw/"
+},
+"0632010014": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJNTMsC1weaDQRwvOOn6abKd8",
+"googleRating": 3,
+"googleReviews": 785,
+"googleUrl": "https://maps.google.com/?cid=16080555084446888898&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0830",
+"1200"
+],
+[
+0,
+"1330",
+"1700"
+],
+[
+0,
+"1800",
+"1930"
+],
+[
+1,
+"0830",
+"1200"
+],
+[
+1,
+"1330",
+"1700"
+],
+[
+1,
+"1800",
+"1930"
+],
+[
+2,
+"0830",
+"1200"
+],
+[
+2,
+"1330",
+"1700"
+],
+[
+2,
+"1800",
+"1930"
+],
+[
+3,
+"0830",
+"1200"
+],
+[
+3,
+"1330",
+"1700"
+],
+[
+3,
+"1800",
+"1930"
+],
+[
+4,
+"0830",
+"1200"
+],
+[
+4,
+"1330",
+"1700"
+],
+[
+4,
+"1800",
+"1930"
+]
+],
+"text": [
+"星期一: 08:30 – 12:00, 13:30 – 17:00, 18:00 – 19:30",
+"星期二: 08:30 – 12:00, 13:30 – 17:00, 18:00 – 19:30",
+"星期三: 08:30 – 12:00, 13:30 – 17:00, 18:00 – 19:30",
+"星期四: 08:30 – 12:00, 13:30 – 17:00, 18:00 – 19:30",
+"星期五: 08:30 – 12:00, 13:30 – 17:00, 18:00 – 19:30",
+"星期六: 休息",
+"星期日: 休息"
+]
+},
+"matchedBy": "name",
+"website": "https://webreg.tyvh.gov.tw/register/"
+},
+"0633030010": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJQV1SG8dHaDQRPN3QHIVojaA",
+"googleRating": 2.9,
+"googleReviews": 422,
+"googleUrl": "https://maps.google.com/?cid=11569017938708061500&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone"
+},
+"0634070018": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJq3ZGf7jjZzQRgJoB3WxiASc",
+"googleRating": 3.6,
+"googleReviews": 110,
+"googleUrl": "https://maps.google.com/?cid=2810635862159760000&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0830",
+"1200"
+],
+[
+0,
+"1400",
+"1700"
+],
+[
+1,
+"0830",
+"1200"
+],
+[
+1,
+"1400",
+"1700"
+],
+[
+2,
+"0830",
+"1200"
+],
+[
+2,
+"1400",
+"1700"
+],
+[
+3,
+"0830",
+"1200"
+],
+[
+3,
+"1400",
+"1700"
+],
+[
+4,
+"0830",
+"1200"
+],
+[
+4,
+"1400",
+"1700"
+]
+],
+"text": [
+"星期一: 08:30 – 12:00, 14:00 – 17:00",
+"星期二: 08:30 – 12:00, 14:00 – 17:00",
+"星期三: 08:30 – 12:00, 14:00 – 17:00",
+"星期四: 08:30 – 12:00, 14:00 – 17:00",
+"星期五: 08:30 – 12:00, 14:00 – 17:00",
+"星期六: 休息",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://org.vghtpe.gov.tw/ysvh/"
+},
+"0638020014": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-13",
+"googlePlaceId": "ChIJS88lf9DbaDQRGFJnVq3JrVQ",
+"googleRating": 3.4,
+"googleReviews": 228,
+"googleUrl": "https://maps.google.com/?cid=6101754816473027096&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "http://www.pulivh.gov.tw/"
 }
 }

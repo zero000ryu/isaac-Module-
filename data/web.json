@@ -126,6 +126,88 @@
 "fetched": "2026-12-12",
 "site": "https://www.ntucc.gov.tw/"
 },
+"0401180014": {
+"fetched": "2026-12-13",
+"site": "https://www.ntuh.gov.tw/"
+},
+"0401180023": {
+"fetched": "2026-12-13",
+"site": "https://www.ntuh.gov.tw/ntuh/"
+},
+"0401190010": {
+"error": "URLError",
+"fetched": "2026-12-13",
+"site": "https://www.bh.ntuh.gov.tw/"
+},
+"0421040011": {
+"error": "URLError",
+"fetched": "2026-12-13",
+"site": "https://www.hosp.ncku.edu.tw/"
+},
+"0431270012": {
+"error": "URLError",
+"fetched": "2026-12-13",
+"site": "https://www.js.ntuh.gov.tw/"
+},
+"0434010518": {
+"error": "URLError",
+"fetched": "2026-12-13",
+"site": "https://www.hosp.nycu.edu.tw/component/regist/"
+},
+"0439010518": {
+"error": "URLError",
+"fetched": "2026-12-13",
+"site": "https://www.ylh.gov.tw/"
+},
+"0439010527": {
+"email": "douliou@dou6.hosp.ncku.edu.tw",
+"fetched": "2026-12-13",
+"schedulePage": "https://d6www.hosp.ncku.edu.tw/p/412-1000-247.php",
+"site": "https://d6www.hosp.ncku.edu.tw/"
+},
+"0501160014": {
+"error": "HTTPError",
+"fetched": "2026-12-13",
+"site": "https://wwwv.tsgh.ndmutsgh.edu.tw/unit/30000/16135"
+},
+"0543010019": {
+"fetched": "2026-12-13",
+"site": "https://802.mnd.gov.tw/ListDivisionChange.DoCommitState.do?StateEvent=DivisionChangeEvent&WebId=02"
+},
+"0601160016": {
+"fetched": "2026-12-13",
+"site": "https://www.vghtpe.gov.tw/"
+},
+"0602030026": {
+"email": "service@vghks.gov.tw",
+"facebook": "https://www.facebook.com/vghks",
+"fetched": "2026-12-13",
+"schedulePage": "https://www.vghks.gov.tw/Common/HitCount.ashx?type=FB01D469347C76A7&s=98703C8266A7F22D&p=8AEDC818636FA6A8859F794D2138C93A017D03595BDD79C3274A1229DC6C93A4DF7D2A2BADB7835F85CF352699BB1E61E46A1389D77CDE0D",
+"site": "https://www.vghks.gov.tw/",
+"taxId": "08261077"
+},
+"0617060018": {
+"fetched": "2026-12-13",
+"site": "https://www.vghtc.gov.tw/"
+},
+"0622020017": {
+"error": "URLError",
+"fetched": "2026-12-13",
+"site": "https://www.vhcy.gov.tw/"
+},
+"0632010014": {
+"fetched": "2026-12-13",
+"site": "https://webreg.tyvh.gov.tw/register/"
+},
+"0634070018": {
+"fetched": "2026-12-13",
+"site": "https://org.vghtpe.gov.tw/ysvh/"
+},
+"0638020014": {
+"error": "URLError",
+"fetched": "2026-12-13",
+"site": "http://www.pulivh.gov.tw/"
+},
 "3701028465": {
 "error": "UnicodeEncodeError",
 "facebook": "https://www.facebook.com/Dr.Cooperr",
