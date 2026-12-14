@@ -377,6 +377,186 @@
 "fetched": "2026-12-13",
 "site": "https://pse.is/6vtm3g"
 },
+"1101100011": {
+"error": "UnicodeEncodeError",
+"facebook": "https://www.facebook.com/mmh.org.tw",
+"fetched": "2026-12-14",
+"instagram": "https://www.instagram.com/mackay_memorial_hospital",
+"schedulePage": "https://www.mmh.org.tw/downloadregdoc.php",
+"site": "https://www.mmh.org.tw/home.php?area=tp"
+},
+"1101100020": {
+"error": "UnicodeEncodeError",
+"facebook": "https://www.facebook.com/mmh.org.tw",
+"fetched": "2026-12-14",
+"instagram": "https://www.instagram.com/mackay_memorial_hospital",
+"schedulePage": "https://www.mmh.org.tw/downloadregdoc.php",
+"site": "https://www.mmh.org.tw/home.php?area=tp"
+},
+"1101110026": {
+"error": "URLError",
+"fetched": "2026-12-14",
+"site": "http://www.knh.org.tw/"
+},
+"1101150011": {
+"email": "G000@MS.SKH.ORG.TW",
+"fetched": "2026-12-14",
+"site": "https://www.skh.org.tw/skh/index.html"
+},
+"1101160017": {
+"fetched": "2026-12-14",
+"site": "https://www.chgh.org.tw/"
+},
+"1101160026": {
+"email": "patientservice@kfsyscc.org",
+"facebook": "https://www.facebook.com/KFSYSCC",
+"fetched": "2026-12-14",
+"line": "@231yipcq",
+"schedulePage": "http://www.kfsyscc.org/guide/outpatient-schedule",
+"site": "http://www.kfsyscc.org/"
+},
+"1102110011": {
+"error": "URLError",
+"fetched": "2026-12-14",
+"site": "https://www.kmsh.org.tw/Web/wwwKMHK/dept/8300/2024KMSH/index.asp"
+},
+"1103280012": {
+"email": "service@bch.org.tw",
+"facebook": "https://www.facebook.com/chengte1201",
+"fetched": "2026-12-14",
+"line": "@iDSKBt9KhJ",
+"schedulePage": "https://www.bch.org.tw/service/門診時刻表_c228.html",
+"site": "https://www.bch.org.tw/"
+},
+"1105040016": {
+"error": "URLError",
+"fetched": "2026-12-14",
+"site": "http://www.sinlau.org.tw/"
+},
+"1105050012": {
+"fetched": "2026-12-14",
+"site": "http://www.chimei.org.tw/"
+},
+"1107320017": {
+"facebook": "https://www.facebook.com/eda.health",
+"fetched": "2026-12-14",
+"site": "https://edhg.edah.org.tw/Index"
+},
+"1107350015": {
+"fetched": "2026-12-14",
+"schedulePage": "javascript:void(0);",
+"site": "http://www.joseph.org.tw/"
+},
+"1111060015": {
+"error": "URLError",
+"fetched": "2026-12-14",
+"site": "https://cghdpt.cgmh.org.tw/branch/kel"
+},
+"1112010519": {
+"facebook": "https://www.facebook.com/hcmmh",
+"fetched": "2026-12-14",
+"schedulePage": "http://www.hc.mmh.org.tw/downloadregdoc.php",
+"site": "http://www.hc.mmh.org.tw/"
+},
+"1112010528": {
+"facebook": "https://www.facebook.com/Cathaylife",
+"fetched": "2026-12-14",
+"line": "@cathaylife",
+"schedulePage": "https://hsinchu.cgh.org.tw/rwd103/store/f4/11512-門診表時間表(印製版).pdf",
+"site": "https://hsinchu.cgh.org.tw/"
+},
+"1112010537": {
+"facebook": "https://www.facebook.com/hsinchumunicipalmakaychildrenshospital",
+"fetched": "2026-12-14",
+"schedulePage": "https://www.hc.mmh.org.tw/child/downloadregdoc.php",
+"site": "https://www.hc.mmh.org.tw/child/index.php"
+},
+"1121010018": {
+"error": "URLError",
+"fetched": "2026-12-14",
+"site": "http://www.sinlau.org.tw/"
+},
+"1122010012": {
+"error": "RemoteDisconnected",
+"fetched": "2026-12-14",
+"site": "https://www.cych.org.tw/"
+},
+"1122010021": {
+"fetched": "2026-12-14",
+"site": "http://www.stm.org.tw/"
+},
+"1131010011": {
+"error": "TimeoutError",
+"fetched": "2026-12-14",
+"site": "https://www.femh.org.tw/webregs/start.aspx"
+},
+"1131050515": {
+"facebook": "https://www.facebook.com/taipei.tzuchi.hospital",
+"fetched": "2026-12-14",
+"site": "https://taipei.tzuchi.com.tw/"
+},
+"1131090019": {
+"fetched": "2026-12-14",
+"site": "http://www.eck.org.tw/"
+},
+"1131100010": {
+"error": "UnicodeEncodeError",
+"facebook": "https://www.facebook.com/mmh.org.tw",
+"fetched": "2026-12-14",
+"instagram": "https://www.instagram.com/mackay_memorial_hospital",
+"schedulePage": "https://www.mmh.org.tw/downloadregdoc.php",
+"site": "https://www.mmh.org.tw/home.php?area=ts"
+},
+"1131110516": {
+"facebook": "https://www.facebook.com/Cathaylife",
+"fetched": "2026-12-14",
+"line": "@cathaylife",
+"schedulePage": "https://sijhih.cgh.org.tw/news.asp?newsno=1506",
+"site": "https://sijhih.cgh.org.tw/"
+},
+"1131130018": {
+"error": "URLError",
+"fetched": "2026-12-14",
+"site": "https://cghdpt.cgmh.org.tw/branch/cht"
+},
+"1132010024": {
+"fetched": "2026-12-14",
+"schedulePage": "https://www.sph.org.tw/wp-content/uploads/2026/11/2026-11-12門診表-P02-P03-1022定稿版.pdf",
+"site": "https://www.sph.org.tw/"
+},
+"1132070011": {
+"error": "URLError",
+"fetched": "2026-12-14",
+"site": "https://cghdpt.cgmh.org.tw/branch/lnk"
+},
+"1132071036": {
+"fetched": "2026-12-14",
+"site": "https://www.cgmh.org.tw/tw/Systems/AreaInfo/6"
+},
+"1134020019": {
+"error": "URLError",
+"fetched": "2026-12-14",
+"site": "http://www.pohai.org.tw/"
+},
+"1134020028": {
+"facebook": "https://www.facebook.com/smhtw",
+"fetched": "2026-12-14",
+"line": "https://lin.ee/r8XqUFZ",
+"schedulePage": "http://www.smh.org.tw/?aid=134",
+"site": "http://www.smh.org.tw/"
+},
+"1135050020": {
+"error": "URLError",
+"fetched": "2026-12-14",
+"site": "https://cmu.weigong.org.tw/"
+},
+"1136090519": {
+"facebook": "https://www.facebook.com/InSanTin",
+"fetched": "2026-12-14",
+"instagram": "https://www.instagram.com/taichung_tzu_chi_hospital",
+"schedulePage": "https://taichung.tzuchi.com.tw/index.php/jiu-yi-fu-wu/2023-02-08-02-58-29",
+"site": "https://taichung.tzuchi.com.tw/"
+},
 "3701028465": {
 "error": "UnicodeEncodeError",
 "facebook": "https://www.facebook.com/Dr.Cooperr",
