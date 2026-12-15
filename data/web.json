@@ -557,6 +557,169 @@
 "schedulePage": "https://taichung.tzuchi.com.tw/index.php/jiu-yi-fu-wu/2023-02-08-02-58-29",
 "site": "https://taichung.tzuchi.com.tw/"
 },
+"1136200015": {
+"error": "URLError",
+"fetched": "2026-12-15",
+"site": "https://www.jah.org.tw/"
+},
+"1137010024": {
+"fetched": "2026-12-15",
+"site": "https://www.cch.org.tw/"
+},
+"1137010042": {
+"error": "URLError",
+"fetched": "2026-12-15",
+"site": "http://www2.cch.org.tw/cmh/"
+},
+"1137020511": {
+"facebook": "https://www.facebook.com/cb.scm.hospital",
+"fetched": "2026-12-15",
+"instagram": "https://www.instagram.com/cbshowchwan",
+"line": "https://lin.ee/exSgrLG",
+"schedulePage": "https://www.cbshow.org.tw/changbin/opd.aspx?Kind=2",
+"site": "https://www.cbshow.org.tw/changbin/"
+},
+"1137020520": {
+"error": "URLError",
+"fetched": "2026-12-15",
+"site": "http://www.rc.cch.org.tw/"
+},
+"1137020566": {
+"error": "URLError",
+"fetched": "2026-12-15",
+"site": "https://rj.cch.org.tw/about_2.aspx"
+},
+"1137050019": {
+"error": "URLError",
+"fetched": "2026-12-15",
+"site": "http://www.bc.cch.org.tw/"
+},
+"1137080017": {
+"error": "URLError",
+"fetched": "2026-12-15",
+"site": "http://www.erhlin.cch.org.tw/"
+},
+"1138020015": {
+"facebook": "https://www.facebook.com/1948.pch",
+"fetched": "2026-12-15",
+"schedulePage": "http://www.pch.org.tw/upload/doc/fixed/11.12月門診表1021.pdf",
+"site": "http://www.pch.org.tw/"
+},
+"1139030015": {
+"email": "hrm@mail.stjoho.org.tw",
+"facebook": "https://www.facebook.com/stjoho",
+"fetched": "2026-12-15",
+"line": "@979zkwhc",
+"schedulePage": "https://newweb01.stjoho.org.tw/apps/regv2/schedule",
+"site": "http://www.stjoho.org.tw/"
+},
+"1139040011": {
+"error": "URLError",
+"fetched": "2026-12-15",
+"site": "https://web2yl.cch.org.tw/"
+},
+"1139130010": {
+"error": "URLError",
+"fetched": "2026-12-15",
+"site": "https://cghdpt.cgmh.org.tw/branch/mil"
+},
+"1140010510": {
+"error": "URLError",
+"fetched": "2026-12-15",
+"site": "https://cghdpt.cgmh.org.tw/branch/jia"
+},
+"1140030012": {
+"error": "BadStatusLine",
+"fetched": "2026-12-15",
+"site": "https://dalin.tzuchi-healthcare.org.tw/"
+},
+"1141090512": {
+"fetched": "2026-12-15",
+"site": "http://www.chimei.org.tw/"
+},
+"1141310019": {
+"fetched": "2026-12-15",
+"site": "https://www.chimei.org.tw/"
+},
+"1142010518": {
+"error": "URLError",
+"fetched": "2026-12-15",
+"site": "https://cghdpt.cgmh.org.tw/branch/fsn"
+},
+"1142100017": {
+"error": "URLError",
+"fetched": "2026-12-15",
+"site": "https://cghdpt.cgmh.org.tw/branch/shk"
+},
+"1142120001": {
+"facebook": "https://www.facebook.com/eda.health",
+"fetched": "2026-12-15",
+"site": "https://edhg.edah.org.tw/Index"
+},
+"1143010012": {
+"facebook": "https://www.facebook.com/ptch.org.tw",
+"fetched": "2026-12-15",
+"instagram": "https://www.instagram.com/1953ptch",
+"schedulePage": "https://www.ptch.org.tw/ebooks/",
+"site": "https://www.ptch.org.tw/"
+},
+"1143040010": {
+"error": "URLError",
+"fetched": "2026-12-15",
+"site": "https://www.hcch.org.tw/home"
+},
+"1145010038": {
+"facebook": "https://www.facebook.com/mch1948",
+"fetched": "2026-12-15",
+"instagram": "https://www.instagram.com/love_mch1948",
+"line": "@ivs2712c",
+"site": "https://blog.mch.org.tw/"
+},
+"1145030012": {
+"error": "URLError",
+"fetched": "2026-12-15",
+"site": "http://yuli.tzuchi.com.tw/"
+},
+"1146010014": {
+"fetched": "2026-12-15",
+"schedulePage": "http://ttw3.mmh.org.tw/downloadregdoc.php",
+"site": "http://ttw3.mmh.org.tw/"
+},
+"1146010032": {
+"facebook": "https://www.facebook.com/tch1964",
+"fetched": "2026-12-15",
+"site": "https://www.tch.org.tw/"
+},
+"1231030015": {
+"error": "URLError",
+"fetched": "2026-12-15",
+"site": "http://www.cthyh.org.tw/"
+},
+"1231050017": {
+"error": "RemoteDisconnected",
+"fetched": "2026-12-15",
+"site": "https://www.cth.org.tw/"
+},
+"1301170017": {
+"fetched": "2026-12-15",
+"schedulePage": "https://www.tmuh.org.tw/epaper/epaper",
+"site": "https://www.tmuh.org.tw/"
+},
+"1301200010": {
+"error": "TimeoutError",
+"fetched": "2026-12-15",
+"site": "http://www.wanfang.gov.tw/"
+},
+"1302050014": {
+"error": "URLError",
+"fetched": "2026-12-15",
+"site": "https://www.kmuh.org.tw/KMUHInterWeb/InterWeb/Home"
+},
+"1303180011": {
+"error": "URLError",
+"fetched": "2026-12-15",
+"site": "http://www.auh.org.tw/"
+},
 "3701028465": {
 "error": "UnicodeEncodeError",
 "facebook": "https://www.facebook.com/Dr.Cooperr",

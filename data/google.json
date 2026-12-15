@@ -5364,5 +5364,1372 @@
 },
 "matchedBy": "phone",
 "website": "https://taichung.tzuchi.com.tw/"
+},
+"1136200015": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJL1AMeO88aTQROoDE5Uwfb2k",
+"googleRating": 2.8,
+"googleReviews": 1219,
+"googleUrl": "https://maps.google.com/?cid=7597325511530151994&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.jah.org.tw/"
+},
+"1137010024": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJcc1npI44aTQRn_NIie8zkyY",
+"googleRating": 3,
+"googleReviews": 1014,
+"googleUrl": "https://maps.google.com/?cid=2779622498911187871&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.cch.org.tw/"
+},
+"1137010042": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJW3gmxo44aTQRLwlG_9S2Zi8",
+"googleRating": 3.5,
+"googleReviews": 312,
+"googleUrl": "https://maps.google.com/?cid=3415618393339201839&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"matchedBy": "phone",
+"website": "http://www2.cch.org.tw/cmh/"
+},
+"1137020511": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJFXSOSr9FaTQRjfHvf3aOKZs",
+"googleRating": 4,
+"googleReviews": 1187,
+"googleUrl": "https://maps.google.com/?cid=11180624189527683469&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.cbshow.org.tw/changbin/"
+},
+"1137020520": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJbS6SmAlGaTQRZ5ERcPLfdFs",
+"googleRating": 3.3,
+"googleReviews": 402,
+"googleUrl": "https://maps.google.com/?cid=6590138387105157479&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "http://www.rc.cch.org.tw/"
+},
+"1137020566": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJP77ljjlGaTQRPwVXGwNKeug",
+"googleRating": 3.7,
+"googleReviews": 76,
+"googleUrl": "https://maps.google.com/?cid=16751783141162026303&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0800",
+"1700"
+],
+[
+0,
+"0800",
+"1700"
+],
+[
+1,
+"0800",
+"1700"
+],
+[
+2,
+"0800",
+"1700"
+],
+[
+3,
+"0800",
+"1700"
+],
+[
+4,
+"0800",
+"1700"
+],
+[
+5,
+"0800",
+"1700"
+]
+],
+"text": [
+"星期一: 08:00 – 17:00",
+"星期二: 08:00 – 17:00",
+"星期三: 08:00 – 17:00",
+"星期四: 08:00 – 17:00",
+"星期五: 08:00 – 17:00",
+"星期六: 08:00 – 17:00",
+"星期日: 08:00 – 17:00"
+]
+},
+"matchedBy": "phone",
+"website": "https://rj.cch.org.tw/about_2.aspx"
+},
+"1137050019": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJj8F1E1o2aTQRLBO1ue5WCXk",
+"googleRating": 2.5,
+"googleReviews": 1301,
+"googleUrl": "https://maps.google.com/?cid=8721597736697533228&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "http://www.bc.cch.org.tw/"
+},
+"1137080017": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJQ6sDsktNaTQRPzmNj2rblII",
+"googleRating": 2.7,
+"googleReviews": 326,
+"googleUrl": "https://maps.google.com/?cid=9409386772205222207&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "http://www.erhlin.cch.org.tw/"
+},
+"1138020015": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJV5pKCqzZaDQRg4OCbw-GGow",
+"googleRating": 3.5,
+"googleReviews": 586,
+"googleUrl": "https://maps.google.com/?cid=10095528915557843843&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "http://www.pch.org.tw/"
+},
+"1139030015": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJl9dZe1O3bjQRHXj46D8wL5s",
+"googleRating": 2.7,
+"googleReviews": 645,
+"googleUrl": "https://maps.google.com/?cid=11182209450833901597&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "http://www.stjoho.org.tw/"
+},
+"1139040011": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJ5-iOHqy2bjQRDKl0awSV5cM",
+"googleRating": 2.7,
+"googleReviews": 344,
+"googleUrl": "https://maps.google.com/?cid=14115852453277903116&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://web2yl.cch.org.tw/"
+},
+"1139130010": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJKQGz0wKpbjQR0-SZnfIZjTQ",
+"googleRating": 3.9,
+"googleReviews": 407,
+"googleUrl": "https://maps.google.com/?cid=3786711391505343699&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://cghdpt.cgmh.org.tw/branch/mil"
+},
+"1140010510": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJ193hCsWbbjQRyYLQZ6LDiqI",
+"googleRating": 3.2,
+"googleReviews": 1141,
+"googleUrl": "https://maps.google.com/?cid=11712388883224232649&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://cghdpt.cgmh.org.tw/branch/jia"
+},
+"1140030012": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJmdfGyri-bjQRuiMWpblkYII",
+"googleRating": 3.2,
+"googleReviews": 1001,
+"googleUrl": "https://maps.google.com/?cid=9394619571196273594&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0830",
+"1730"
+],
+[
+1,
+"0830",
+"1730"
+],
+[
+2,
+"0830",
+"1730"
+],
+[
+3,
+"0830",
+"1730"
+],
+[
+4,
+"0830",
+"1730"
+],
+[
+5,
+"0830",
+"1200"
+]
+],
+"text": [
+"星期一: 08:30 – 17:30",
+"星期二: 08:30 – 17:30",
+"星期三: 08:30 – 17:30",
+"星期四: 08:30 – 17:30",
+"星期五: 08:30 – 17:30",
+"星期六: 08:30 – 12:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://dalin.tzuchi-healthcare.org.tw/"
+},
+"1141090512": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJK9Dzsw2GbjQRGsOYizXhOSY",
+"googleRating": 3.2,
+"googleReviews": 634,
+"googleUrl": "https://maps.google.com/?cid=2754480267205329690&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0900",
+"2100"
+],
+[
+1,
+"0900",
+"2100"
+],
+[
+2,
+"0900",
+"2100"
+],
+[
+3,
+"0900",
+"2100"
+],
+[
+4,
+"0900",
+"2100"
+],
+[
+5,
+"0900",
+"1200"
+]
+],
+"text": [
+"星期一: 09:00 – 21:00",
+"星期二: 09:00 – 21:00",
+"星期三: 09:00 – 21:00",
+"星期四: 09:00 – 21:00",
+"星期五: 09:00 – 21:00",
+"星期六: 09:00 – 12:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "http://www.chimei.org.tw/"
+},
+"1141310019": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJt8MHid52bjQRQBAsnjbOpZg",
+"googleRating": 2.8,
+"googleReviews": 1345,
+"googleUrl": "https://maps.google.com/?cid=10999424398899548224&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0900",
+"2100"
+],
+[
+1,
+"0900",
+"2100"
+],
+[
+2,
+"0900",
+"2100"
+],
+[
+3,
+"0900",
+"2100"
+],
+[
+4,
+"0900",
+"2100"
+],
+[
+5,
+"0900",
+"1200"
+]
+],
+"text": [
+"星期一: 09:00 – 21:00",
+"星期二: 09:00 – 21:00",
+"星期三: 09:00 – 21:00",
+"星期四: 09:00 – 21:00",
+"星期五: 09:00 – 21:00",
+"星期六: 09:00 – 12:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.chimei.org.tw/"
+},
+"1142010518": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJB7Ub7j4bbjQRNd1G3rOUtQE",
+"googleRating": 3.1,
+"googleReviews": 825,
+"googleUrl": "https://maps.google.com/?cid=123168065071799605&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://cghdpt.cgmh.org.tw/branch/fsn"
+},
+"1142100017": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJ02Bai9cabjQRCUg3pkBvTrM",
+"googleRating": 3.2,
+"googleReviews": 2622,
+"googleUrl": "https://maps.google.com/?cid=12920386704429762569&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0830",
+"1630"
+],
+[
+1,
+"0830",
+"1630"
+],
+[
+2,
+"0830",
+"1630"
+],
+[
+3,
+"0830",
+"1630"
+],
+[
+4,
+"0830",
+"1630"
+],
+[
+5,
+"0830",
+"1130"
+]
+],
+"text": [
+"星期一: 08:30 – 16:30",
+"星期二: 08:30 – 16:30",
+"星期三: 08:30 – 16:30",
+"星期四: 08:30 – 16:30",
+"星期五: 08:30 – 16:30",
+"星期六: 08:30 – 11:30",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://cghdpt.cgmh.org.tw/branch/shk"
+},
+"1142120001": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJc3Lq-vIRbjQRYQecilWfKOI",
+"googleRating": 2.9,
+"googleReviews": 1470,
+"googleUrl": "https://maps.google.com/?cid=16296450441386657633&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://edhg.edah.org.tw/Index"
+},
+"1143010012": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJy_o4rLgXbjQRxZiVW-VqlG0",
+"googleRating": 3,
+"googleReviews": 602,
+"googleUrl": "https://maps.google.com/?cid=7896053580003907781&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.ptch.org.tw/"
+},
+"1143040010": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJg0WJJs-wcTQRj4cBlmPJnsE",
+"googleRating": 3.4,
+"googleReviews": 238,
+"googleUrl": "https://maps.google.com/?cid=13951810125196003215&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.hcch.org.tw/home"
+},
+"1145010010": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJ-_r6ca6faDQRV5DB2-pO23U",
+"googleRating": 3.1,
+"googleReviews": 901,
+"googleUrl": "https://maps.google.com/?cid=8492468292953411671&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone"
+},
+"1145010038": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJ_47u6dWfaDQRGtAhLNs9O_k",
+"googleRating": 3.8,
+"googleReviews": 462,
+"googleUrl": "https://maps.google.com/?cid=17959015950617530394&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0900",
+"1200"
+],
+[
+0,
+"1400",
+"1700"
+],
+[
+0,
+"1730",
+"2000"
+],
+[
+1,
+"0900",
+"1200"
+],
+[
+1,
+"1400",
+"1700"
+],
+[
+2,
+"0900",
+"1200"
+],
+[
+2,
+"1400",
+"1700"
+],
+[
+2,
+"1730",
+"2000"
+],
+[
+3,
+"0900",
+"1200"
+],
+[
+3,
+"1400",
+"1700"
+],
+[
+4,
+"0900",
+"1200"
+],
+[
+4,
+"1400",
+"1700"
+],
+[
+5,
+"0900",
+"1200"
+]
+],
+"text": [
+"星期一: 09:00 – 12:00, 14:00 – 17:00, 17:30 – 20:00",
+"星期二: 09:00 – 12:00, 14:00 – 17:00",
+"星期三: 09:00 – 12:00, 14:00 – 17:00, 17:30 – 20:00",
+"星期四: 09:00 – 12:00, 14:00 – 17:00",
+"星期五: 09:00 – 12:00, 14:00 – 17:00",
+"星期六: 09:00 – 12:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://blog.mch.org.tw/"
+},
+"1145030012": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJEdLUwXlqbzQRE06gYtoRsM0",
+"googleRating": 2.7,
+"googleReviews": 140,
+"googleUrl": "https://maps.google.com/?cid=14821366003331517971&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "http://yuli.tzuchi.com.tw/"
+},
+"1146010014": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJv68j-RC5bzQR0MxfTapQ3nI",
+"googleRating": 3.1,
+"googleReviews": 534,
+"googleUrl": "https://maps.google.com/?cid=8277141857526336720&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "http://ttw3.mmh.org.tw/"
+},
+"1146010032": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJ6-46K2q5bzQRY5-hd7IPgGA",
+"googleRating": 3.3,
+"googleReviews": 310,
+"googleUrl": "https://maps.google.com/?cid=6953575083845721955&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "name",
+"website": "https://www.tch.org.tw/"
+},
+"1231030015": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJDx9WxuupQjQRbx22IOIRsFg",
+"googleRating": 3.2,
+"googleReviews": 1466,
+"googleUrl": "https://maps.google.com/?cid=6390627534147820911&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0900",
+"1130"
+],
+[
+0,
+"1400",
+"1630"
+],
+[
+0,
+"1800",
+"2030"
+],
+[
+1,
+"0900",
+"1130"
+],
+[
+1,
+"1400",
+"1630"
+],
+[
+1,
+"1800",
+"2030"
+],
+[
+2,
+"0900",
+"1130"
+],
+[
+2,
+"1400",
+"1630"
+],
+[
+2,
+"1800",
+"2030"
+],
+[
+3,
+"0900",
+"1130"
+],
+[
+3,
+"1400",
+"1630"
+],
+[
+3,
+"1800",
+"2030"
+],
+[
+4,
+"0900",
+"1130"
+],
+[
+4,
+"1400",
+"1630"
+],
+[
+4,
+"1800",
+"2030"
+],
+[
+5,
+"0800",
+"1130"
+]
+],
+"text": [
+"星期一: 09:00 – 11:30, 14:00 – 16:30, 18:00 – 20:30",
+"星期二: 09:00 – 11:30, 14:00 – 16:30, 18:00 – 20:30",
+"星期三: 09:00 – 11:30, 14:00 – 16:30, 18:00 – 20:30",
+"星期四: 09:00 – 11:30, 14:00 – 16:30, 18:00 – 20:30",
+"星期五: 09:00 – 11:30, 14:00 – 16:30, 18:00 – 20:30",
+"星期六: 08:00 – 11:30",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "http://www.cthyh.org.tw/"
+},
+"1231050017": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJi3VnwB0CaDQRM-ufXn_vj8M",
+"googleRating": 2.9,
+"googleReviews": 1437,
+"googleUrl": "https://maps.google.com/?cid=14091745089392995123&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0900",
+"1200"
+],
+[
+0,
+"1400",
+"1700"
+],
+[
+0,
+"1830",
+"2100"
+],
+[
+1,
+"0900",
+"1200"
+],
+[
+1,
+"1400",
+"1700"
+],
+[
+1,
+"1830",
+"2100"
+],
+[
+2,
+"0900",
+"1200"
+],
+[
+2,
+"1400",
+"1700"
+],
+[
+2,
+"1830",
+"2100"
+],
+[
+3,
+"0900",
+"1200"
+],
+[
+3,
+"1400",
+"1700"
+],
+[
+3,
+"1830",
+"2100"
+],
+[
+4,
+"0900",
+"1200"
+],
+[
+4,
+"1400",
+"1700"
+],
+[
+4,
+"1830",
+"2100"
+],
+[
+5,
+"0900",
+"1200"
+]
+],
+"text": [
+"星期一: 09:00 – 12:00, 14:00 – 17:00, 18:30 – 21:00",
+"星期二: 09:00 – 12:00, 14:00 – 17:00, 18:30 – 21:00",
+"星期三: 09:00 – 12:00, 14:00 – 17:00, 18:30 – 21:00",
+"星期四: 09:00 – 12:00, 14:00 – 17:00, 18:30 – 21:00",
+"星期五: 09:00 – 12:00, 14:00 – 17:00, 18:30 – 21:00",
+"星期六: 09:00 – 12:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.cth.org.tw/"
+},
+"1301170017": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJe5BE0bSrQjQRkQDwF-Tv5Lc",
+"googleRating": 3.7,
+"googleReviews": 1816,
+"googleUrl": "https://maps.google.com/?cid=13250979766564028561&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.tmuh.org.tw/"
+},
+"1301200010": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJwbaoahOqQjQR0zgeIPKg22o",
+"googleRating": 3.4,
+"googleReviews": 2688,
+"googleUrl": "https://maps.google.com/?cid=7699924949701376211&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0830",
+"1200"
+],
+[
+0,
+"1330",
+"1700"
+],
+[
+0,
+"1800",
+"2100"
+],
+[
+1,
+"0830",
+"1200"
+],
+[
+1,
+"1330",
+"1700"
+],
+[
+1,
+"1800",
+"2100"
+],
+[
+2,
+"0830",
+"1200"
+],
+[
+2,
+"1330",
+"1700"
+],
+[
+2,
+"1800",
+"2100"
+],
+[
+3,
+"0830",
+"1200"
+],
+[
+3,
+"1330",
+"1700"
+],
+[
+3,
+"1800",
+"2100"
+],
+[
+4,
+"0830",
+"1200"
+],
+[
+4,
+"1330",
+"1700"
+],
+[
+4,
+"1800",
+"2100"
+],
+[
+5,
+"0830",
+"1200"
+]
+],
+"text": [
+"星期一: 08:30 – 12:00, 13:30 – 17:00, 18:00 – 21:00",
+"星期二: 08:30 – 12:00, 13:30 – 17:00, 18:00 – 21:00",
+"星期三: 08:30 – 12:00, 13:30 – 17:00, 18:00 – 21:00",
+"星期四: 08:30 – 12:00, 13:30 – 17:00, 18:00 – 21:00",
+"星期五: 08:30 – 12:00, 13:30 – 17:00, 18:00 – 21:00",
+"星期六: 08:30 – 12:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "http://www.wanfang.gov.tw/"
+},
+"1302050014": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJIxxC-u8EbjQRnVu1-iQbXds",
+"googleRating": 3.2,
+"googleReviews": 1504,
+"googleUrl": "https://maps.google.com/?cid=15806820112779271069&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0830",
+"1200"
+],
+[
+0,
+"1330",
+"1700"
+],
+[
+0,
+"1800",
+"2100"
+],
+[
+1,
+"0830",
+"1200"
+],
+[
+1,
+"1330",
+"1700"
+],
+[
+1,
+"1800",
+"2100"
+],
+[
+2,
+"0830",
+"1200"
+],
+[
+2,
+"1330",
+"1700"
+],
+[
+2,
+"1800",
+"2100"
+],
+[
+3,
+"0830",
+"1200"
+],
+[
+3,
+"1330",
+"1700"
+],
+[
+3,
+"1800",
+"2100"
+],
+[
+4,
+"0830",
+"1200"
+],
+[
+4,
+"1330",
+"1700"
+],
+[
+4,
+"1800",
+"2100"
+],
+[
+5,
+"0830",
+"1200"
+]
+],
+"text": [
+"星期一: 08:30 – 12:00, 13:30 – 17:00, 18:00 – 21:00",
+"星期二: 08:30 – 12:00, 13:30 – 17:00, 18:00 – 21:00",
+"星期三: 08:30 – 12:00, 13:30 – 17:00, 18:00 – 21:00",
+"星期四: 08:30 – 12:00, 13:30 – 17:00, 18:00 – 21:00",
+"星期五: 08:30 – 12:00, 13:30 – 17:00, 18:00 – 21:00",
+"星期六: 08:30 – 12:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.kmuh.org.tw/KMUHInterWeb/InterWeb/Home"
+},
+"1303180011": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-15",
+"googlePlaceId": "ChIJw8g7OxU7aTQRhEQxZGNRTb8",
+"googleRating": 2.8,
+"googleReviews": 1447,
+"googleUrl": "https://maps.google.com/?cid=13784763521775518852&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+6,
+"0000",
+"2359"
+]
+],
+"text": [
+"星期一: 24 小時營業",
+"星期二: 24 小時營業",
+"星期三: 24 小時營業",
+"星期四: 24 小時營業",
+"星期五: 24 小時營業",
+"星期六: 24 小時營業",
+"星期日: 24 小時營業"
+]
+},
+"matchedBy": "name",
+"website": "http://www.auh.org.tw/"
 }
 }
