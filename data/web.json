@@ -720,6 +720,166 @@
 "fetched": "2026-12-15",
 "site": "http://www.auh.org.tw/"
 },
+"1303290012": {
+"facebook": "https://www.facebook.com/ChinaMedicalUniversityHospital",
+"fetched": "2026-12-16",
+"schedulePage": "https://www.tmgrgh.org.tw/CMUHPagesDetail/OnlineAppointment/OPD%20schedule",
+"site": "https://www.tmgrgh.org.tw/"
+},
+"1305370013": {
+"fetched": "2026-12-16",
+"site": "http://www.tmanh.org.tw/"
+},
+"1307020025": {
+"error": "URLError",
+"fetched": "2026-12-16",
+"site": "https://www.kmugh.org.tw/"
+},
+"1307370011": {
+"error": "HTTPError",
+"fetched": "2026-12-16",
+"site": "http://www.kmch.org.tw/"
+},
+"1317040011": {
+"fetched": "2026-12-16",
+"site": "http://www.csh.org.tw/"
+},
+"1317050017": {
+"fetched": "2026-12-16",
+"site": "https://www.cmuh.cmu.edu.tw/"
+},
+"1331040513": {
+"facebook": "https://www.facebook.com/tmushhhospital",
+"fetched": "2026-12-16",
+"instagram": "https://www.instagram.com/shh_hospital",
+"line": "@zoa9053p",
+"owner": "我想借此",
+"site": "https://www.shh.org.tw/index.aspx"
+},
+"1331160010": {
+"error": "URLError",
+"fetched": "2026-12-16",
+"site": "http://www.hospital.fju.edu.tw/"
+},
+"1333050017": {
+"email": "cmuhch.answer@tool.caaumed.org.tw",
+"facebook": "https://www.facebook.com/CMU.HCH",
+"fetched": "2026-12-16",
+"site": "https://www.cmu-hch.cmu.edu.tw/"
+},
+"1339060017": {
+"error": "URLError",
+"fetched": "2026-12-16",
+"site": "http://www2.bh.cmu.edu.tw/"
+},
+"1401190011": {
+"facebook": "https://www.facebook.com/tjciorg",
+"fetched": "2026-12-16",
+"schedulePage": "http://www.tjci-tp.org.tw/dispPageBox/TPCP.aspx?ddsPageID=TJCISERVICEC&",
+"site": "http://www.tjci-tp.org.tw/dispPageBox/TPMain.aspx?ddsPageID=TJCIHP"
+},
+"1411030013": {
+"email": "twmgh@twmgh.com",
+"fetched": "2026-12-16",
+"schedulePage": "https://thcloudsrv.these.com.tw/opdregweb/Menu.aspx?hospitalID=3511010480",
+"site": "http://twmgh.com/"
+},
+"1501010010": {
+"fetched": "2026-12-16",
+"site": "http://www.pojengh.com.tw/"
+},
+"1502031095": {
+"facebook": "https://www.facebook.com/SingWish",
+"fetched": "2026-12-16",
+"schedulePage": "http://www.shs-h.com.tw/page.php?mid=35&pid=41",
+"site": "http://www.shs-h.com.tw/"
+},
+"1502041117": {
+"facebook": "https://www.facebook.com/youchanghospital",
+"fetched": "2026-12-16",
+"line": "@xat.0000131768.tow",
+"schedulePage": "http://www.ycuh.com.tw/medical_serv_list.php?article_id=2",
+"site": "http://www.ycuh.com.tw/"
+},
+"1512011185": {
+"email": "secret@nanmen.com.tw",
+"facebook": "https://www.facebook.com/profile.php",
+"fetched": "2026-12-16",
+"line": "@834bculu",
+"site": "https://www.nanmen.com.tw/"
+},
+"1517011112": {
+"fetched": "2026-12-16",
+"site": "http://pt.ccgh.com.tw/"
+},
+"1517020040": {
+"fetched": "2026-12-16",
+"site": "https://www.ts-h.com.tw/"
+},
+"1517021074": {
+"email": "taian2410@yahoo.com.tw",
+"facebook": "https://www.facebook.com/Taian1993",
+"fetched": "2026-12-16",
+"line": "https://lin.ee/v518aVt",
+"schedulePage": "https://reg.tai-an.com.tw/tw/clinic/index.aspx",
+"site": "https://www.tai-an.tw/index.html"
+},
+"1517061032": {
+"fetched": "2026-12-16",
+"site": "http://www.ccgh.com.tw/"
+},
+"1522011115": {
+"email": "ym106.ms52@msa.hinet.net",
+"fetched": "2026-12-16",
+"schedulePage": "https://www.ymhospital.com.tw/nym/web_midmenu.php?id=2",
+"site": "https://www.ymhospital.com.tw/nym/"
+},
+"1532020215": {
+"fetched": "2026-12-16",
+"site": "https://yowmin.tw/"
+},
+"1532021338": {
+"facebook": "http://www.facebook.com/eghcom",
+"fetched": "2026-12-16",
+"site": "http://www.egh.com.tw/"
+},
+"1532040039": {
+"error": "URLError",
+"fetched": "2026-12-16",
+"site": "https://www.tcmg.com.tw/ym/index.php/main/index"
+},
+"1532040066": {
+"facebook": "https://www.facebook.com/yeezenchc",
+"fetched": "2026-12-16",
+"schedulePage": "http://www.yeezen.com.tw/outpatient-schedule.html",
+"site": "http://www.yeezen.com.tw/"
+},
+"1532100049": {
+"facebook": "https://www.facebook.com/LandseedInternationalHospital",
+"fetched": "2026-12-16",
+"schedulePage": "javascript:;",
+"site": "https://www.landseedhospital.com.tw/tw"
+},
+"1535010051": {
+"error": "URLError",
+"fetched": "2026-12-16",
+"site": "https://www.dachien.com.tw/"
+},
+"1535081078": {
+"error": "URLError",
+"fetched": "2026-12-16",
+"site": "http://www.dashuen.com.tw/"
+},
+"1542050056": {
+"error": "HTTPError",
+"fetched": "2026-12-16",
+"site": "http://www.chien-yu.com.tw/"
+},
+"1701110019": {
+"error": "URLError",
+"fetched": "2026-12-16",
+"site": "https://group.dentway.com.tw/nhgc/"
+},
 "3701028465": {
 "error": "UnicodeEncodeError",
 "facebook": "https://www.facebook.com/Dr.Cooperr",
