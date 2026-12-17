@@ -8657,5 +8657,1707 @@
 },
 "matchedBy": "phone",
 "website": "https://group.dentway.com.tw/nhgc/"
+},
+"2501100029": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJeUpjaxCtQjQRgpO9HSuaRs8",
+"googleRating": 5,
+"googleReviews": 8,
+"googleUrl": "https://maps.google.com/?cid=14935794724194063234&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0830",
+"1120"
+],
+[
+0,
+"1330",
+"1620"
+],
+[
+1,
+"0830",
+"1120"
+],
+[
+1,
+"1330",
+"1620"
+],
+[
+2,
+"0830",
+"1120"
+],
+[
+2,
+"1330",
+"1620"
+],
+[
+3,
+"0830",
+"1120"
+],
+[
+3,
+"1330",
+"1620"
+],
+[
+4,
+"0830",
+"1120"
+],
+[
+4,
+"1330",
+"1620"
+]
+],
+"text": [
+"星期一: 08:30 – 11:20, 13:30 – 16:20",
+"星期二: 08:30 – 11:20, 13:30 – 16:20",
+"星期三: 08:30 – 11:20, 13:30 – 16:20",
+"星期四: 08:30 – 11:20, 13:30 – 16:20",
+"星期五: 08:30 – 11:20, 13:30 – 16:20",
+"星期六: 休息",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
+},
+"3701010034": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJkzj5MuarQjQRpA4pY1tVy6c",
+"googleRating": 5,
+"googleReviews": 2,
+"googleUrl": "https://maps.google.com/?cid=12090851475600248484&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"matchedBy": "phone"
+},
+"3701010043": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJpbqwNMCrQjQRtvdoEf8wVHY",
+"googleRating": 4.6,
+"googleReviews": 5,
+"googleUrl": "https://maps.google.com/?cid=8526493866586077110&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"1500",
+"2100"
+],
+[
+1,
+"1500",
+"2100"
+],
+[
+2,
+"1500",
+"2100"
+],
+[
+3,
+"1500",
+"2100"
+],
+[
+4,
+"1500",
+"2100"
+]
+],
+"text": [
+"星期一: 15:00 – 21:00",
+"星期二: 15:00 – 21:00",
+"星期三: 15:00 – 21:00",
+"星期四: 15:00 – 21:00",
+"星期五: 15:00 – 21:00",
+"星期六: 休息",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
+},
+"3701010061": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJtyorUI6rQjQR1Km6J6lssJI",
+"googleRating": 5,
+"googleReviews": 10,
+"googleUrl": "https://maps.google.com/?cid=10570067799210371540&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"1430",
+"1700"
+],
+[
+0,
+"1930",
+"2100"
+],
+[
+1,
+"1000",
+"1200"
+],
+[
+1,
+"1430",
+"1700"
+],
+[
+1,
+"1930",
+"2100"
+],
+[
+2,
+"1000",
+"1200"
+],
+[
+2,
+"1430",
+"1700"
+],
+[
+2,
+"1930",
+"2100"
+],
+[
+3,
+"1000",
+"1200"
+],
+[
+3,
+"1430",
+"1700"
+],
+[
+3,
+"1930",
+"2100"
+],
+[
+4,
+"1000",
+"1200"
+],
+[
+4,
+"1430",
+"1700"
+],
+[
+4,
+"1930",
+"2100"
+],
+[
+5,
+"1000",
+"1200"
+],
+[
+5,
+"1430",
+"1700"
+],
+[
+5,
+"1930",
+"2100"
+]
+],
+"text": [
+"星期一: 14:30 – 17:00, 19:30 – 21:00",
+"星期二: 10:00 – 12:00, 14:30 – 17:00, 19:30 – 21:00",
+"星期三: 10:00 – 12:00, 14:30 – 17:00, 19:30 – 21:00",
+"星期四: 10:00 – 12:00, 14:30 – 17:00, 19:30 – 21:00",
+"星期五: 10:00 – 12:00, 14:30 – 17:00, 19:30 – 21:00",
+"星期六: 10:00 – 12:00, 14:30 – 17:00, 19:30 – 21:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
+},
+"3701010070": {
+"businessStatus": "CLOSED_PERMANENTLY",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJh6R0P42rQjQRB6Wm4xznwPE",
+"googleRating": 4.5,
+"googleReviews": 13,
+"googleUrl": "https://maps.google.com/?cid=17420177469933528327&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"matchedBy": "name"
+},
+"3701010105": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJU1VIfcGrQjQRdCDmfB7X1EE",
+"googleRating": 4.7,
+"googleReviews": 16,
+"googleUrl": "https://maps.google.com/?cid=4743652833472422004&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0900",
+"2000"
+],
+[
+1,
+"0900",
+"2000"
+],
+[
+2,
+"0900",
+"2000"
+],
+[
+3,
+"0900",
+"2000"
+],
+[
+4,
+"0900",
+"2000"
+]
+],
+"text": [
+"星期一: 09:00 – 20:00",
+"星期二: 09:00 – 20:00",
+"星期三: 09:00 – 20:00",
+"星期四: 09:00 – 20:00",
+"星期五: 09:00 – 20:00",
+"星期六: 休息",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
+},
+"3701010114": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJn2cLG2KpQjQR1kMses5E_9M",
+"googleRating": 4.5,
+"googleReviews": 4,
+"googleUrl": "https://maps.google.com/?cid=15276004114667684822&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"matchedBy": "phone"
+},
+"3701010123": {
+"businessStatus": "CLOSED_PERMANENTLY",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJa_WS9Y6rQjQRPORUqTZBCRU",
+"googleRating": 4.5,
+"googleReviews": 20,
+"googleUrl": "https://maps.google.com/?cid=1515814452611834940&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"matchedBy": "phone"
+},
+"3701010169": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJUfOs7I2rQjQRg3Y8e61fsVI",
+"googleRating": 4.2,
+"googleReviews": 12,
+"googleUrl": "https://maps.google.com/?cid=5958648980689417859&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"1500",
+"2200"
+],
+[
+1,
+"1500",
+"2200"
+],
+[
+2,
+"1500",
+"2200"
+],
+[
+3,
+"1500",
+"2200"
+],
+[
+4,
+"1500",
+"2200"
+]
+],
+"text": [
+"星期一: 15:00 – 22:00",
+"星期二: 15:00 – 22:00",
+"星期三: 15:00 – 22:00",
+"星期四: 15:00 – 22:00",
+"星期五: 15:00 – 22:00",
+"星期六: 休息",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
+},
+"3701010178": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJbwjQ3MOrQjQRk22VjQX4e2U",
+"googleRating": 3.5,
+"googleReviews": 37,
+"googleUrl": "https://maps.google.com/?cid=7312711122700037523&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"1400",
+"1800"
+],
+[
+0,
+"1900",
+"2200"
+],
+[
+1,
+"1400",
+"1800"
+],
+[
+1,
+"1900",
+"2200"
+],
+[
+2,
+"1400",
+"1800"
+],
+[
+2,
+"1900",
+"2200"
+],
+[
+3,
+"1400",
+"1800"
+],
+[
+3,
+"1900",
+"2200"
+],
+[
+4,
+"1400",
+"1800"
+],
+[
+4,
+"1900",
+"2200"
+],
+[
+5,
+"0900",
+"1200"
+],
+[
+5,
+"1400",
+"1800"
+]
+],
+"text": [
+"星期一: 14:00 – 18:00, 19:00 – 22:00",
+"星期二: 14:00 – 18:00, 19:00 – 22:00",
+"星期三: 14:00 – 18:00, 19:00 – 22:00",
+"星期四: 14:00 – 18:00, 19:00 – 22:00",
+"星期五: 14:00 – 18:00, 19:00 – 22:00",
+"星期六: 09:00 – 12:00, 14:00 – 18:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
+},
+"3701010196": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJuXj59ZSrQjQRUG1x7y2IAuo",
+"googleUrl": "https://maps.google.com/?cid=16862189685700652368&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"matchedBy": "phone"
+},
+"3701010203": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJk-pIW8CrQjQRD48gtBS1Xys",
+"googleRating": 4.9,
+"googleReviews": 16,
+"googleUrl": "https://maps.google.com/?cid=3125415766944419599&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0900",
+"1200"
+],
+[
+0,
+"1400",
+"1800"
+],
+[
+1,
+"0900",
+"1200"
+],
+[
+1,
+"1400",
+"1800"
+],
+[
+2,
+"0900",
+"1200"
+],
+[
+2,
+"1400",
+"1800"
+],
+[
+4,
+"0900",
+"1200"
+],
+[
+4,
+"1400",
+"1800"
+]
+],
+"text": [
+"星期一: 09:00 – 12:00, 14:00 – 18:00",
+"星期二: 09:00 – 12:00, 14:00 – 18:00",
+"星期三: 09:00 – 12:00, 14:00 – 18:00",
+"星期四: 休息",
+"星期五: 09:00 – 12:00, 14:00 – 18:00",
+"星期六: 休息",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
+},
+"3701010212": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJKR4chOmrQjQRyR7AMaXAUs0",
+"googleRating": 4.2,
+"googleReviews": 24,
+"googleUrl": "https://maps.google.com/?cid=14795099541602311881&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0900",
+"1200"
+],
+[
+0,
+"1500",
+"2100"
+],
+[
+1,
+"0900",
+"1200"
+],
+[
+1,
+"1500",
+"2100"
+],
+[
+2,
+"0900",
+"1200"
+],
+[
+2,
+"1500",
+"2100"
+],
+[
+3,
+"0900",
+"1200"
+],
+[
+3,
+"1500",
+"2100"
+],
+[
+4,
+"0900",
+"1200"
+],
+[
+4,
+"1500",
+"2100"
+],
+[
+5,
+"0900",
+"1200"
+]
+],
+"text": [
+"星期一: 09:00 – 12:00, 15:00 – 21:00",
+"星期二: 09:00 – 12:00, 15:00 – 21:00",
+"星期三: 09:00 – 12:00, 15:00 – 21:00",
+"星期四: 09:00 – 12:00, 15:00 – 21:00",
+"星期五: 09:00 – 12:00, 15:00 – 21:00",
+"星期六: 09:00 – 12:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
+},
+"3701010230": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJa-d4IeqrQjQRExReWBslfmw",
+"googleRating": 4.3,
+"googleReviews": 13,
+"googleUrl": "https://maps.google.com/?cid=7817726802538664979&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0930",
+"1200"
+],
+[
+0,
+"1430",
+"1930"
+],
+[
+1,
+"0930",
+"1200"
+],
+[
+1,
+"1430",
+"1930"
+],
+[
+2,
+"0930",
+"1200"
+],
+[
+2,
+"1430",
+"1930"
+],
+[
+3,
+"0930",
+"1200"
+],
+[
+3,
+"1430",
+"1930"
+],
+[
+4,
+"0930",
+"1200"
+],
+[
+4,
+"1430",
+"1930"
+]
+],
+"text": [
+"星期一: 09:30 – 12:00, 14:30 – 19:30",
+"星期二: 09:30 – 12:00, 14:30 – 19:30",
+"星期三: 09:30 – 12:00, 14:30 – 19:30",
+"星期四: 09:30 – 12:00, 14:30 – 19:30",
+"星期五: 09:30 – 12:00, 14:30 – 19:30",
+"星期六: 休息",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
+},
+"3701010276": {
+"businessStatus": "CLOSED_PERMANENTLY",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJlS7Oro2rQjQRaDy1pDrx5Zg",
+"googleRating": 4.4,
+"googleReviews": 21,
+"googleUrl": "https://maps.google.com/?cid=11017477297605524584&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"matchedBy": "phone"
+},
+"3701010285": {
+"businessStatus": "CLOSED_PERMANENTLY",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJTb47WOqrQjQR_KwknnnEPi0",
+"googleRating": 5,
+"googleReviews": 4,
+"googleUrl": "https://maps.google.com/?cid=3260259206886108412&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"matchedBy": "phone"
+},
+"3701010294": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJ3QkAt42rQjQRggaVJBOlP1Y",
+"googleRating": 3.9,
+"googleReviews": 7,
+"googleUrl": "https://maps.google.com/?cid=6214867512431281794&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+2,
+"1500",
+"2200"
+],
+[
+4,
+"1500",
+"2200"
+],
+[
+5,
+"1500",
+"2200"
+]
+],
+"text": [
+"星期一: 休息",
+"星期二: 休息",
+"星期三: 15:00 – 22:00",
+"星期四: 休息",
+"星期五: 15:00 – 22:00",
+"星期六: 15:00 – 22:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
+},
+"3701010374": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJy7lSO8CrQjQRqJgkq1OqhIY",
+"googleRating": 4.8,
+"googleReviews": 51,
+"googleUrl": "https://maps.google.com/?cid=9693059574338459816&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0930",
+"1200"
+],
+[
+0,
+"1500",
+"2100"
+],
+[
+1,
+"0930",
+"1200"
+],
+[
+1,
+"1500",
+"2100"
+],
+[
+2,
+"0930",
+"1200"
+],
+[
+2,
+"1500",
+"2100"
+],
+[
+3,
+"0930",
+"1200"
+],
+[
+3,
+"1500",
+"2100"
+],
+[
+4,
+"0930",
+"1200"
+],
+[
+4,
+"1500",
+"2100"
+]
+],
+"text": [
+"星期一: 09:30 – 12:00, 15:00 – 21:00",
+"星期二: 09:30 – 12:00, 15:00 – 21:00",
+"星期三: 09:30 – 12:00, 15:00 – 21:00",
+"星期四: 09:30 – 12:00, 15:00 – 21:00",
+"星期五: 09:30 – 12:00, 15:00 – 21:00",
+"星期六: 休息",
+"星期日: 休息"
+]
+},
+"matchedBy": "name"
+},
+"3701010383": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJxcTh1ZSrQjQRtWJl7nQekVo",
+"googleRating": 4.7,
+"googleReviews": 19,
+"googleUrl": "https://maps.google.com/?cid=6526030822601220789&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"1400",
+"2000"
+],
+[
+1,
+"1400",
+"2000"
+],
+[
+2,
+"1400",
+"2000"
+],
+[
+3,
+"1400",
+"2000"
+],
+[
+4,
+"1400",
+"2000"
+]
+],
+"text": [
+"星期一: 14:00 – 20:00",
+"星期二: 14:00 – 20:00",
+"星期三: 14:00 – 20:00",
+"星期四: 14:00 – 20:00",
+"星期五: 14:00 – 20:00",
+"星期六: 休息",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
+},
+"3701010436": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJcY6OiO6rQjQR0g2xVFOl5KI",
+"googleRating": 4.8,
+"googleReviews": 142,
+"googleUrl": "https://maps.google.com/?cid=11737688306156113362&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"1400",
+"1800"
+],
+[
+0,
+"1900",
+"2130"
+],
+[
+1,
+"0900",
+"1200"
+],
+[
+1,
+"1400",
+"1800"
+],
+[
+1,
+"1900",
+"2130"
+],
+[
+2,
+"0900",
+"1200"
+],
+[
+2,
+"1400",
+"1800"
+],
+[
+2,
+"1900",
+"2130"
+],
+[
+3,
+"0900",
+"1200"
+],
+[
+3,
+"1400",
+"1800"
+],
+[
+3,
+"1900",
+"2130"
+],
+[
+4,
+"0900",
+"1200"
+],
+[
+4,
+"1400",
+"1800"
+],
+[
+4,
+"1900",
+"2130"
+],
+[
+5,
+"0900",
+"1200"
+],
+[
+5,
+"1400",
+"1800"
+]
+],
+"text": [
+"星期一: 14:00 – 18:00, 19:00 – 21:30",
+"星期二: 09:00 – 12:00, 14:00 – 18:00, 19:00 – 21:30",
+"星期三: 09:00 – 12:00, 14:00 – 18:00, 19:00 – 21:30",
+"星期四: 09:00 – 12:00, 14:00 – 18:00, 19:00 – 21:30",
+"星期五: 09:00 – 12:00, 14:00 – 18:00, 19:00 – 21:30",
+"星期六: 09:00 – 12:00, 14:00 – 18:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
+},
+"3701010472": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJ-cZrSACrQjQRFKvGAteew38",
+"googleUrl": "https://maps.google.com/?cid=9206376709577157396&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"matchedBy": "name"
+},
+"3701010507": {
+"businessStatus": "CLOSED_TEMPORARILY",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJxQhbvZarQjQRuhhPmVdjCeM",
+"googleRating": 3.4,
+"googleReviews": 19,
+"googleUrl": "https://maps.google.com/?cid=16359716349285439674&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"matchedBy": "name"
+},
+"3701010534": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJoRSU65WrQjQRwIgSh3xo3xg",
+"googleRating": 4.5,
+"googleReviews": 44,
+"googleUrl": "https://maps.google.com/?cid=1792266060768118976&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0900",
+"1200"
+],
+[
+0,
+"1400",
+"1800"
+],
+[
+1,
+"0900",
+"1200"
+],
+[
+1,
+"1400",
+"1800"
+],
+[
+2,
+"0900",
+"1200"
+],
+[
+2,
+"1400",
+"1800"
+],
+[
+3,
+"0900",
+"1200"
+],
+[
+3,
+"1400",
+"1800"
+],
+[
+4,
+"0900",
+"1200"
+],
+[
+4,
+"1400",
+"1800"
+]
+],
+"text": [
+"星期一: 09:00 – 12:00, 14:00 – 18:00",
+"星期二: 09:00 – 12:00, 14:00 – 18:00",
+"星期三: 09:00 – 12:00, 14:00 – 18:00",
+"星期四: 09:00 – 12:00, 14:00 – 18:00",
+"星期五: 09:00 – 12:00, 14:00 – 18:00",
+"星期六: 休息",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
+},
+"3701010543": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJgyRdpJarQjQRToeD_vndiqM",
+"googleRating": 4.3,
+"googleReviews": 36,
+"googleUrl": "https://maps.google.com/?cid=11784475440754952014&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0900",
+"1200"
+],
+[
+0,
+"1500",
+"1800"
+],
+[
+0,
+"1900",
+"2100"
+],
+[
+1,
+"0900",
+"1200"
+],
+[
+1,
+"1500",
+"1800"
+],
+[
+1,
+"1900",
+"2100"
+],
+[
+2,
+"0900",
+"1200"
+],
+[
+2,
+"1500",
+"1800"
+],
+[
+2,
+"1900",
+"2100"
+],
+[
+3,
+"0900",
+"1200"
+],
+[
+3,
+"1500",
+"1800"
+],
+[
+3,
+"1900",
+"2100"
+],
+[
+4,
+"0900",
+"1200"
+],
+[
+4,
+"1500",
+"1800"
+],
+[
+4,
+"1900",
+"2100"
+],
+[
+5,
+"0900",
+"1200"
+]
+],
+"text": [
+"星期一: 09:00 – 12:00, 15:00 – 18:00, 19:00 – 21:00",
+"星期二: 09:00 – 12:00, 15:00 – 18:00, 19:00 – 21:00",
+"星期三: 09:00 – 12:00, 15:00 – 18:00, 19:00 – 21:00",
+"星期四: 09:00 – 12:00, 15:00 – 18:00, 19:00 – 21:00",
+"星期五: 09:00 – 12:00, 15:00 – 18:00, 19:00 – 21:00",
+"星期六: 09:00 – 12:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
+},
+"3701010605": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJkbIx4o2rQjQRXed8OxWJHo0",
+"googleRating": 4.4,
+"googleReviews": 28,
+"googleUrl": "https://maps.google.com/?cid=10168715732934518621&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"1000",
+"1200"
+],
+[
+0,
+"1400",
+"1800"
+],
+[
+0,
+"1900",
+"2200"
+],
+[
+1,
+"1000",
+"1200"
+],
+[
+1,
+"1400",
+"1800"
+],
+[
+1,
+"1900",
+"2200"
+],
+[
+2,
+"1000",
+"1200"
+],
+[
+2,
+"1400",
+"1800"
+],
+[
+2,
+"1900",
+"2200"
+],
+[
+3,
+"1000",
+"1200"
+],
+[
+3,
+"1400",
+"1800"
+],
+[
+3,
+"1900",
+"2200"
+],
+[
+4,
+"1000",
+"1200"
+],
+[
+4,
+"1400",
+"1800"
+],
+[
+4,
+"1900",
+"2200"
+],
+[
+5,
+"1000",
+"1200"
+],
+[
+5,
+"1400",
+"1800"
+]
+],
+"text": [
+"星期一: 10:00 – 12:00, 14:00 – 18:00, 19:00 – 22:00",
+"星期二: 10:00 – 12:00, 14:00 – 18:00, 19:00 – 22:00",
+"星期三: 10:00 – 12:00, 14:00 – 18:00, 19:00 – 22:00",
+"星期四: 10:00 – 12:00, 14:00 – 18:00, 19:00 – 22:00",
+"星期五: 10:00 – 12:00, 14:00 – 18:00, 19:00 – 22:00",
+"星期六: 10:00 – 12:00, 14:00 – 18:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://twypage.com/sd-24474-H-%E5%8F%B0%E5%8C%97-%E4%B8%98%E7%89%99%E9%86%AB%E8%A8%BA%E6%89%80.html"
+},
+"3701010776": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJj2_fz8OrQjQRY0IkAAbT_yo",
+"googleRating": 4.3,
+"googleReviews": 34,
+"googleUrl": "https://maps.google.com/?cid=3098427091379831395&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0900",
+"1200"
+],
+[
+0,
+"1400",
+"2130"
+],
+[
+1,
+"0900",
+"1200"
+],
+[
+1,
+"1400",
+"2130"
+],
+[
+2,
+"0900",
+"1200"
+],
+[
+2,
+"1400",
+"2130"
+],
+[
+3,
+"0900",
+"1200"
+],
+[
+3,
+"1400",
+"2130"
+],
+[
+4,
+"0900",
+"1200"
+],
+[
+4,
+"1400",
+"2130"
+]
+],
+"text": [
+"星期一: 09:00 – 12:00, 14:00 – 21:30",
+"星期二: 09:00 – 12:00, 14:00 – 21:30",
+"星期三: 09:00 – 12:00, 14:00 – 21:30",
+"星期四: 09:00 – 12:00, 14:00 – 21:30",
+"星期五: 09:00 – 12:00, 14:00 – 21:30",
+"星期六: 休息",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
+},
+"3701010810": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJgZXBpuerQjQRmanqd7HiVAU",
+"googleRating": 4.1,
+"googleReviews": 21,
+"googleUrl": "https://maps.google.com/?cid=384181120082291097&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"1000",
+"1200"
+],
+[
+0,
+"1400",
+"1800"
+],
+[
+1,
+"1000",
+"1200"
+],
+[
+1,
+"1400",
+"1800"
+],
+[
+2,
+"1000",
+"1200"
+],
+[
+2,
+"1400",
+"1800"
+],
+[
+3,
+"1000",
+"1200"
+],
+[
+3,
+"1400",
+"1800"
+],
+[
+4,
+"1000",
+"1200"
+],
+[
+4,
+"1400",
+"1800"
+],
+[
+5,
+"1000",
+"1200"
+],
+[
+5,
+"1400",
+"1800"
+]
+],
+"text": [
+"星期一: 10:00 – 12:00, 14:00 – 18:00",
+"星期二: 10:00 – 12:00, 14:00 – 18:00",
+"星期三: 10:00 – 12:00, 14:00 – 18:00",
+"星期四: 10:00 – 12:00, 14:00 – 18:00",
+"星期五: 10:00 – 12:00, 14:00 – 18:00",
+"星期六: 10:00 – 12:00, 14:00 – 18:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
+},
+"3701010829": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJKZ614JSrQjQRLwEKY2cfXJQ",
+"googleRating": 4.3,
+"googleReviews": 27,
+"googleUrl": "https://maps.google.com/?cid=10690454144374407471&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0900",
+"1200"
+],
+[
+0,
+"1300",
+"1600"
+],
+[
+1,
+"1100",
+"1600"
+],
+[
+1,
+"1700",
+"1800"
+],
+[
+2,
+"0900",
+"1800"
+],
+[
+3,
+"1100",
+"1600"
+],
+[
+3,
+"1700",
+"1800"
+],
+[
+4,
+"0900",
+"1200"
+],
+[
+4,
+"1300",
+"1600"
+]
+],
+"text": [
+"星期一: 09:00 – 12:00, 13:00 – 16:00",
+"星期二: 11:00 – 16:00, 17:00 – 18:00",
+"星期三: 09:00 – 18:00",
+"星期四: 11:00 – 16:00, 17:00 – 18:00",
+"星期五: 09:00 – 12:00, 13:00 – 16:00",
+"星期六: 休息",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://m.facebook.com/profile.php?id=140069972811509"
+},
+"3701010883": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJsZHvh92rQjQR9nYUvClZgFg",
+"googleRating": 3.4,
+"googleReviews": 18,
+"googleUrl": "https://maps.google.com/?cid=6377195108140611318&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"1400",
+"2130"
+],
+[
+1,
+"1400",
+"2130"
+],
+[
+2,
+"1400",
+"2130"
+],
+[
+3,
+"1400",
+"2130"
+],
+[
+4,
+"0900",
+"1730"
+],
+[
+5,
+"0900",
+"1230"
+]
+],
+"text": [
+"星期一: 14:00 – 21:30",
+"星期二: 14:00 – 21:30",
+"星期三: 14:00 – 21:30",
+"星期四: 14:00 – 21:30",
+"星期五: 09:00 – 17:30",
+"星期六: 09:00 – 12:30",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "http://www.tw-bestdentists.com/"
+},
+"3701010945": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJF5YHKuWrQjQRVl7wKu66rXQ",
+"googleRating": 4,
+"googleReviews": 32,
+"googleUrl": "https://maps.google.com/?cid=8407581611455962710&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"1400",
+"1700"
+],
+[
+0,
+"1830",
+"2100"
+],
+[
+1,
+"0930",
+"1200"
+],
+[
+1,
+"1400",
+"1700"
+],
+[
+2,
+"0930",
+"1200"
+],
+[
+2,
+"1400",
+"1700"
+],
+[
+3,
+"0930",
+"1200"
+],
+[
+4,
+"1400",
+"1700"
+],
+[
+4,
+"1830",
+"2100"
+]
+],
+"text": [
+"星期一: 14:00 – 17:00, 18:30 – 21:00",
+"星期二: 09:30 – 12:00, 14:00 – 17:00",
+"星期三: 09:30 – 12:00, 14:00 – 17:00",
+"星期四: 09:30 – 12:00",
+"星期五: 14:00 – 17:00, 18:30 – 21:00",
+"星期六: 休息",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
+},
+"3701010963": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJOXgSPfCrQjQR1ia9BYGe50s",
+"googleRating": 4.4,
+"googleReviews": 26,
+"googleUrl": "https://maps.google.com/?cid=5469514549449008854&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"1000",
+"2100"
+],
+[
+1,
+"1000",
+"2100"
+],
+[
+2,
+"1000",
+"2100"
+],
+[
+3,
+"1000",
+"2100"
+],
+[
+4,
+"1000",
+"2100"
+],
+[
+5,
+"1000",
+"1800"
+]
+],
+"text": [
+"星期一: 10:00 – 21:00",
+"星期二: 10:00 – 21:00",
+"星期三: 10:00 – 21:00",
+"星期四: 10:00 – 21:00",
+"星期五: 10:00 – 21:00",
+"星期六: 10:00 – 18:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://m.facebook.com/%E5%90%91%E8%99%B9%E7%89%99%E9%86%AB%E8%A8%BA%E6%89%80-2665367583690318/"
+},
+"3701010990": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-17",
+"googlePlaceId": "ChIJQ9zwk-arQjQRqMDaKsJFU1s",
+"googleRating": 3.8,
+"googleReviews": 24,
+"googleUrl": "https://maps.google.com/?cid=6580680180763377832&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0930",
+"1230"
+],
+[
+0,
+"1430",
+"2100"
+],
+[
+1,
+"0930",
+"1230"
+],
+[
+1,
+"1430",
+"2100"
+],
+[
+2,
+"0930",
+"1230"
+],
+[
+2,
+"1430",
+"2100"
+],
+[
+3,
+"0930",
+"1230"
+],
+[
+3,
+"1430",
+"2100"
+],
+[
+4,
+"0930",
+"1230"
+],
+[
+4,
+"1430",
+"2100"
+],
+[
+5,
+"0930",
+"1630"
+]
+],
+"text": [
+"星期一: 09:30 – 12:30, 14:30 – 21:00",
+"星期二: 09:30 – 12:30, 14:30 – 21:00",
+"星期三: 09:30 – 12:30, 14:30 – 21:00",
+"星期四: 09:30 – 12:30, 14:30 – 21:00",
+"星期五: 09:30 – 12:30, 14:30 – 21:00",
+"星期六: 09:30 – 16:30",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
 }
 }
