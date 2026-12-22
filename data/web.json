@@ -1151,6 +1151,17 @@
 "fetched": "2026-12-20",
 "site": "http://www.drsu.com.tw/"
 },
+"3701021055": {
+"email": "hwa_ren@gmail.com",
+"facebook": "https://www.facebook.com/pages",
+"fetched": "2026-12-22",
+"schedulePage": "https://www.hwa-ren.com.tw/%e9%96%80%e8%a8%ba%e8%b3%87%e8%a8%8a/",
+"site": "http://www.hwa-ren.com.tw/"
+},
+"3701021484": {
+"fetched": "2026-12-22",
+"site": "http://27045858.com/"
+},
 "3701028465": {
 "error": "UnicodeEncodeError",
 "facebook": "https://www.facebook.com/Dr.Cooperr",
