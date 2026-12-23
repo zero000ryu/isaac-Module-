@@ -1134,6 +1134,13 @@
 "fetched": "2026-12-20",
 "site": "https://lin.ee/6J3vSsz"
 },
+"3701014452": {
+"facebook": "https://www.facebook.com/61569345620777",
+"fetched": "2026-12-22",
+"instagram": "https://www.instagram.com/8ddentalclinic",
+"line": "https://lin.ee/NKPuEos",
+"site": "http://www.8ddental.com.tw/"
+},
 "3701020067": {
 "fetched": "2026-12-20",
 "site": "https://www.facebook.com/p/%E8%94%A1%E7%89%99%E9%86%AB%E8%A8%BA%E6%89%80-61562553496230/"
@@ -1161,6 +1168,26 @@
 "3701021484": {
 "fetched": "2026-12-22",
 "site": "http://27045858.com/"
+},
+"3701022338": {
+"fetched": "2026-12-22",
+"site": "http://www.identals.com.tw/"
+},
+"3701022383": {
+"error": "URLError",
+"fetched": "2026-12-22",
+"site": "https://haitang-dental.com/"
+},
+"3701022409": {
+"facebook": "https://facebook.com/edc27331306",
+"fetched": "2026-12-22",
+"instagram": "https://www.instagram.com/enochdentalclinic",
+"line": "@836cuijr",
+"site": "https://lin.ee/PegoDHF?utm_source=googlemap_2025Novcampaign"
+},
+"3701022963": {
+"fetched": "2026-12-22",
+"site": "https://tw.ysm.emarketing.yahoo.com/soeasy/client/aom20160929003.html"
 },
 "3701028465": {
 "error": "UnicodeEncodeError",
