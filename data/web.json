@@ -1215,6 +1215,68 @@
 "line": "@70TkIWo740",
 "site": "http://www.goodbeauty.com.tw/"
 },
+"3701024412": {
+"error": "URLError",
+"fetched": "2026-12-24",
+"site": "https://www.top-ortho.tw/"
+},
+"3701025633": {
+"email": "calvinhue@yahoo.com.tw",
+"fetched": "2026-12-24",
+"site": "http://www.dentwell.com.tw/"
+},
+"3701025697": {
+"email": "pdsmile152@gmail.com",
+"facebook": "https://www.facebook.com/pdsmile",
+"fetched": "2026-12-24",
+"line": "https://lin.ee/S3hOwJN",
+"site": "https://pdsmile.com.tw/"
+},
+"3701025928": {
+"facebook": "https://www.facebook.com/prof.ortho",
+"fetched": "2026-12-24",
+"site": "https://prof-ortho.com/smile-case/"
+},
+"3701026014": {
+"facebook": "https://www.facebook.com/comeshine.dental",
+"fetched": "2026-12-24",
+"instagram": "https://www.instagram.com/comeshine_dental",
+"site": "https://comeshine-dental.com/"
+},
+"3701026096": {
+"fetched": "2026-12-24",
+"site": "http://www.okdc.com.tw/"
+},
+"3701026112": {
+"fetched": "2026-12-24",
+"schedulePage": "https://www.coaching.tw/contact",
+"site": "http://www.coaching.tw/"
+},
+"3701026130": {
+"fetched": "2026-12-24",
+"site": "https://www.facebook.com/sunshinedentalclinictaipei"
+},
+"3701026167": {
+"fetched": "2026-12-24",
+"site": "http://www.myteeth.com.tw/"
+},
+"3701026194": {
+"email": "talent.dental.office@gmail.com",
+"fetched": "2026-12-24",
+"site": "http://www.talent-dental.com.tw/"
+},
+"3701026283": {
+"fetched": "2026-12-24",
+"site": "https://www.facebook.com/profile.php?id=100094103480985&locale=ms_MY"
+},
+"3701026292": {
+"fetched": "2026-12-24",
+"site": "https://www.facebook.com/%E5%B0%8F%E7%8E%8B%E5%AD%90%E7%89%99%E9%86%AB%E8%A8%BA%E6%89%80-146995835364088/"
+},
+"3701026327": {
+"fetched": "2026-12-24",
+"site": "https://rightdc.tw/"
+},
 "3701028465": {
 "error": "UnicodeEncodeError",
 "facebook": "https://www.facebook.com/Dr.Cooperr",
@@ -1279,6 +1341,11 @@
 "error": "URLError",
 "fetched": "2026-12-12",
 "site": "http://www.just-well.com.tw/BW.html"
+},
+"3721080041": {
+"fetched": "2026-12-24",
+"schedulePage": "https://www.ydctaiwan.com/opening.html",
+"site": "https://www.ydctaiwan.com"
 },
 "3731013614": {
 "fetched": "2026-12-12",
