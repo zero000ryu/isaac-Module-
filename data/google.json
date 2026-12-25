@@ -24724,5 +24724,1831 @@
 },
 "matchedBy": "phone",
 "website": "https://rightdc.tw/"
+},
+"3701026336": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJGXO1j5qpQjQR6zkRHe82m7A",
+"googleRating": 4.5,
+"googleReviews": 52,
+"googleUrl": "https://maps.google.com/?cid=12725825572678220267&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"1330",
+"1700"
+],
+[
+0,
+"1800",
+"2100"
+],
+[
+1,
+"1330",
+"1700"
+],
+[
+1,
+"1800",
+"2100"
+],
+[
+2,
+"1330",
+"1700"
+],
+[
+2,
+"1800",
+"2100"
+],
+[
+4,
+"1330",
+"1700"
+],
+[
+4,
+"1800",
+"2100"
+],
+[
+5,
+"0930",
+"1230"
+],
+[
+5,
+"1330",
+"1700"
+]
+],
+"text": [
+"星期一: 13:30 – 17:00, 18:00 – 21:00",
+"星期二: 13:30 – 17:00, 18:00 – 21:00",
+"星期三: 13:30 – 17:00, 18:00 – 21:00",
+"星期四: 休息",
+"星期五: 13:30 – 17:00, 18:00 – 21:00",
+"星期六: 09:30 – 12:30, 13:30 – 17:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.facebook.com/%E6%83%A0%E7%BE%A4%E7%89%99%E9%86%AB%E5%85%92%E7%AB%A5%E7%89%99%E7%A7%91-108796917569398/"
+},
+"3701026354": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJb4yc9yyqQjQRlJimcKI8wpQ",
+"googleRating": 4.5,
+"googleReviews": 16,
+"googleUrl": "https://maps.google.com/?cid=10719196731467536532&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0930",
+"1230"
+],
+[
+0,
+"1430",
+"1730"
+],
+[
+0,
+"1830",
+"2030"
+],
+[
+1,
+"1430",
+"1730"
+],
+[
+1,
+"1830",
+"2030"
+],
+[
+2,
+"1430",
+"1730"
+],
+[
+3,
+"0900",
+"1130"
+],
+[
+4,
+"0900",
+"1230"
+]
+],
+"text": [
+"星期一: 09:30 – 12:30, 14:30 – 17:30, 18:30 – 20:30",
+"星期二: 14:30 – 17:30, 18:30 – 20:30",
+"星期三: 14:30 – 17:30",
+"星期四: 09:00 – 11:30",
+"星期五: 09:00 – 12:30",
+"星期六: 休息",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
+},
+"3701026363": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJhX43kcirQjQRWJZH2-4vyxU",
+"googleRating": 4.7,
+"googleReviews": 159,
+"googleUrl": "https://maps.google.com/?cid=1570401597996373592&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"1100",
+"1800"
+],
+[
+1,
+"0930",
+"1800"
+],
+[
+2,
+"0930",
+"1800"
+],
+[
+4,
+"1100",
+"1800"
+],
+[
+5,
+"0930",
+"1800"
+]
+],
+"text": [
+"星期一: 11:00 – 18:00",
+"星期二: 09:30 – 18:00",
+"星期三: 09:30 – 18:00",
+"星期四: 休息",
+"星期五: 11:00 – 18:00",
+"星期六: 09:30 – 18:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "http://syl-dentist.com/"
+},
+"3701026372": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJDyVHodqrQjQReLKw2RLAmFY",
+"googleRating": 4.8,
+"googleReviews": 46,
+"googleUrl": "https://maps.google.com/?cid=6239948470916002424&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"1000",
+"1700"
+],
+[
+1,
+"1000",
+"1700"
+],
+[
+2,
+"1400",
+"2100"
+],
+[
+3,
+"1400",
+"2100"
+],
+[
+4,
+"1400",
+"2100"
+]
+],
+"text": [
+"星期一: 10:00 – 17:00",
+"星期二: 10:00 – 17:00",
+"星期三: 14:00 – 21:00",
+"星期四: 14:00 – 21:00",
+"星期五: 14:00 – 21:00",
+"星期六: 休息",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "http://www.dentalclinic-implant.com.tw/"
+},
+"3701026381": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJ_UFGwsWrQjQRbT0vlHU4gPI",
+"googleRating": 4.9,
+"googleReviews": 333,
+"googleUrl": "https://maps.google.com/?cid=17474028631845977453&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+1,
+"1430",
+"1700"
+],
+[
+1,
+"1815",
+"2030"
+],
+[
+2,
+"1430",
+"1700"
+],
+[
+2,
+"1815",
+"2030"
+],
+[
+3,
+"1430",
+"1700"
+],
+[
+3,
+"1815",
+"2030"
+],
+[
+4,
+"1430",
+"1700"
+],
+[
+4,
+"1815",
+"2030"
+]
+],
+"text": [
+"星期一: 休息",
+"星期二: 14:30 – 17:00, 18:15 – 20:30",
+"星期三: 14:30 – 17:00, 18:15 – 20:30",
+"星期四: 14:30 – 17:00, 18:15 – 20:30",
+"星期五: 14:30 – 17:00, 18:15 – 20:30",
+"星期六: 休息",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.bearortho.com.tw/index.php?fn=web/about_bear"
+},
+"3701026416": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJsSUgbMWrQjQRn4YGx-Q_0Js",
+"googleRating": 3.9,
+"googleReviews": 48,
+"googleUrl": "https://maps.google.com/?cid=11227544122858833567&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"1400",
+"1700"
+],
+[
+0,
+"1900",
+"2100"
+],
+[
+1,
+"1400",
+"1700"
+],
+[
+1,
+"1900",
+"2100"
+],
+[
+2,
+"1400",
+"1700"
+],
+[
+2,
+"1900",
+"2100"
+],
+[
+3,
+"1400",
+"1700"
+],
+[
+3,
+"1900",
+"2100"
+],
+[
+4,
+"1400",
+"1700"
+],
+[
+4,
+"1900",
+"2100"
+],
+[
+5,
+"1000",
+"1200"
+],
+[
+5,
+"1400",
+"1700"
+]
+],
+"text": [
+"星期一: 14:00 – 17:00, 19:00 – 21:00",
+"星期二: 14:00 – 17:00, 19:00 – 21:00",
+"星期三: 14:00 – 17:00, 19:00 – 21:00",
+"星期四: 14:00 – 17:00, 19:00 – 21:00",
+"星期五: 14:00 – 17:00, 19:00 – 21:00",
+"星期六: 10:00 – 12:00, 14:00 – 17:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://idealist-dental-booking.idealist-dental-clock.workers.dev/clinic"
+},
+"3701026443": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJ2RMG1imqQjQR-Ism3RX-P1I",
+"googleRating": 4.4,
+"googleReviews": 60,
+"googleUrl": "https://maps.google.com/?cid=5926735004500921336&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0900",
+"1200"
+],
+[
+0,
+"1400",
+"2100"
+],
+[
+1,
+"0900",
+"1200"
+],
+[
+1,
+"1400",
+"2100"
+],
+[
+2,
+"0900",
+"1200"
+],
+[
+2,
+"1400",
+"2100"
+],
+[
+3,
+"0900",
+"1200"
+],
+[
+3,
+"1400",
+"2100"
+],
+[
+4,
+"0900",
+"1200"
+],
+[
+4,
+"1400",
+"2100"
+]
+],
+"text": [
+"星期一: 09:00 – 12:00, 14:00 – 21:00",
+"星期二: 09:00 – 12:00, 14:00 – 21:00",
+"星期三: 09:00 – 12:00, 14:00 – 21:00",
+"星期四: 09:00 – 12:00, 14:00 – 21:00",
+"星期五: 09:00 – 12:00, 14:00 – 21:00",
+"星期六: 休息",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.charmingdent.com.tw/"
+},
+"3701026452": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJ8-LqLOmpQjQRJkLRAEgxLRE",
+"googleRating": 4.9,
+"googleReviews": 407,
+"googleUrl": "https://maps.google.com/?cid=1237699657917874726&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0930",
+"1230"
+],
+[
+0,
+"1400",
+"2130"
+],
+[
+1,
+"0930",
+"1230"
+],
+[
+1,
+"1400",
+"2130"
+],
+[
+2,
+"0930",
+"1230"
+],
+[
+2,
+"1400",
+"2130"
+],
+[
+3,
+"0930",
+"1230"
+],
+[
+3,
+"1400",
+"2130"
+],
+[
+4,
+"0930",
+"1230"
+],
+[
+4,
+"1400",
+"2130"
+],
+[
+5,
+"0930",
+"1700"
+]
+],
+"text": [
+"星期一: 09:30 – 12:30, 14:00 – 21:30",
+"星期二: 09:30 – 12:30, 14:00 – 21:30",
+"星期三: 09:30 – 12:30, 14:00 – 21:30",
+"星期四: 09:30 – 12:30, 14:00 – 21:30",
+"星期五: 09:30 – 12:30, 14:00 – 21:30",
+"星期六: 09:30 – 17:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.sunrisedentalteeth.com/"
+},
+"3701026461": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJxbyTls2rQjQRr7eU0xs5Xp4",
+"googleRating": 4.9,
+"googleReviews": 38,
+"googleUrl": "https://maps.google.com/?cid=11411621297480054703&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0930",
+"1200"
+],
+[
+0,
+"1330",
+"2030"
+],
+[
+1,
+"0930",
+"1200"
+],
+[
+1,
+"1330",
+"2030"
+],
+[
+2,
+"0930",
+"1200"
+],
+[
+2,
+"1330",
+"1800"
+],
+[
+3,
+"0930",
+"1200"
+],
+[
+3,
+"1330",
+"2030"
+],
+[
+4,
+"0930",
+"1200"
+]
+],
+"text": [
+"星期一: 09:30 – 12:00, 13:30 – 20:30",
+"星期二: 09:30 – 12:00, 13:30 – 20:30",
+"星期三: 09:30 – 12:00, 13:30 – 18:00",
+"星期四: 09:30 – 12:00, 13:30 – 20:30",
+"星期五: 09:30 – 12:00",
+"星期六: 休息",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "http://mwlin1965.pixnet.net/blog/post/4158621-%E6%9E%97%E5%AD%9F%E6%96%87%E7%89%99%E9%86%AB%E8%A8%BA%E6%89%80%E8%B3%87%E8%A8%8A"
+},
+"3701026489": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJ_zEhKtirQjQRsos4A0ZlH3Q",
+"googleRating": 4.8,
+"googleReviews": 648,
+"googleUrl": "https://maps.google.com/?cid=8367517984053824434&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0900",
+"1200"
+],
+[
+0,
+"1330",
+"1700"
+],
+[
+0,
+"1800",
+"2100"
+],
+[
+1,
+"0900",
+"1200"
+],
+[
+1,
+"1330",
+"1700"
+],
+[
+1,
+"1800",
+"2100"
+],
+[
+2,
+"0900",
+"1200"
+],
+[
+2,
+"1330",
+"1700"
+],
+[
+2,
+"1800",
+"2100"
+],
+[
+3,
+"0900",
+"1200"
+],
+[
+3,
+"1330",
+"1700"
+],
+[
+3,
+"1800",
+"2100"
+],
+[
+4,
+"0900",
+"1200"
+],
+[
+4,
+"1330",
+"1700"
+],
+[
+5,
+"0900",
+"1200"
+],
+[
+5,
+"1330",
+"1700"
+]
+],
+"text": [
+"星期一: 09:00 – 12:00, 13:30 – 17:00, 18:00 – 21:00",
+"星期二: 09:00 – 12:00, 13:30 – 17:00, 18:00 – 21:00",
+"星期三: 09:00 – 12:00, 13:30 – 17:00, 18:00 – 21:00",
+"星期四: 09:00 – 12:00, 13:30 – 17:00, 18:00 – 21:00",
+"星期五: 09:00 – 12:00, 13:30 – 17:00",
+"星期六: 09:00 – 12:00, 13:30 – 17:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://zh-tw.facebook.com/pages/category/Hospital/%E6%97%A5%E7%A6%BE%E7%89%99%E9%86%AB%E8%A8%BA%E6%89%80-118134084928483/"
+},
+"3701026498": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJ47uT0NCrQjQRnsQ29djQzkk",
+"googleRating": 3.7,
+"googleReviews": 19,
+"googleUrl": "https://maps.google.com/?cid=5318417840216655006&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"matchedBy": "phone",
+"website": "https://www.mydrlin.com/"
+},
+"3701026523": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJHTKXtH2pQjQRX8npOC8-n8c",
+"googleRating": 3.4,
+"googleReviews": 48,
+"googleUrl": "https://maps.google.com/?cid=14384284107383884127&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"1000",
+"1300"
+],
+[
+0,
+"1430",
+"1730"
+],
+[
+0,
+"1800",
+"2130"
+],
+[
+1,
+"1000",
+"1300"
+],
+[
+1,
+"1430",
+"1730"
+],
+[
+1,
+"1800",
+"2130"
+],
+[
+2,
+"1000",
+"1300"
+],
+[
+2,
+"1430",
+"1730"
+],
+[
+2,
+"1800",
+"2130"
+],
+[
+3,
+"1000",
+"1300"
+],
+[
+3,
+"1430",
+"1730"
+],
+[
+3,
+"1800",
+"2130"
+],
+[
+4,
+"1000",
+"1300"
+],
+[
+4,
+"1430",
+"1730"
+],
+[
+4,
+"1800",
+"2130"
+],
+[
+5,
+"1000",
+"1300"
+],
+[
+5,
+"1430",
+"1730"
+]
+],
+"text": [
+"星期一: 10:00 – 13:00, 14:30 – 17:30, 18:00 – 21:30",
+"星期二: 10:00 – 13:00, 14:30 – 17:30, 18:00 – 21:30",
+"星期三: 10:00 – 13:00, 14:30 – 17:30, 18:00 – 21:30",
+"星期四: 10:00 – 13:00, 14:30 – 17:30, 18:00 – 21:30",
+"星期五: 10:00 – 13:00, 14:30 – 17:30, 18:00 – 21:30",
+"星期六: 10:00 – 13:00, 14:30 – 17:30",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
+},
+"3701026550": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJGRYXkcirQjQRk7TD7U-8xbM",
+"googleRating": 4.7,
+"googleReviews": 15,
+"googleUrl": "https://maps.google.com/?cid=12953966954678563987&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0930",
+"1800"
+],
+[
+1,
+"1330",
+"2130"
+],
+[
+2,
+"1330",
+"2130"
+],
+[
+3,
+"1330",
+"2130"
+],
+[
+4,
+"0930",
+"1800"
+],
+[
+5,
+"0930",
+"1200"
+]
+],
+"text": [
+"星期一: 09:30 – 18:00",
+"星期二: 13:30 – 21:30",
+"星期三: 13:30 – 21:30",
+"星期四: 13:30 – 21:30",
+"星期五: 09:30 – 18:00",
+"星期六: 09:30 – 12:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "http://penhua-dental.com/"
+},
+"3701026569": {
+"fetched": "2026-12-25"
+},
+"3701026578": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJpf5Ic8arQjQRNX4DW4WHCfM",
+"googleRating": 4.9,
+"googleReviews": 137,
+"googleUrl": "https://maps.google.com/?cid=17512677632834240053&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"1200",
+"2000"
+],
+[
+1,
+"1000",
+"1700"
+],
+[
+2,
+"1200",
+"2000"
+],
+[
+3,
+"1000",
+"1700"
+]
+],
+"text": [
+"星期一: 12:00 – 20:00",
+"星期二: 10:00 – 17:00",
+"星期三: 12:00 – 20:00",
+"星期四: 10:00 – 17:00",
+"星期五: 休息",
+"星期六: 休息",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "http://www.jialinshih.com/"
+},
+"3701026587": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJAUbIEX6pQjQR6fHuVF4XOl4",
+"googleRating": 4.9,
+"googleReviews": 367,
+"googleUrl": "https://maps.google.com/?cid=6789765082133754345&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0900",
+"1200"
+],
+[
+0,
+"1400",
+"1700"
+],
+[
+1,
+"0900",
+"1200"
+],
+[
+1,
+"1400",
+"1700"
+],
+[
+2,
+"0900",
+"1200"
+],
+[
+2,
+"1400",
+"1700"
+],
+[
+3,
+"0900",
+"1200"
+],
+[
+3,
+"1400",
+"1700"
+],
+[
+4,
+"0900",
+"1200"
+],
+[
+4,
+"1400",
+"1700"
+],
+[
+5,
+"0900",
+"1200"
+],
+[
+5,
+"1400",
+"1700"
+]
+],
+"text": [
+"星期一: 09:00 – 12:00, 14:00 – 17:00",
+"星期二: 09:00 – 12:00, 14:00 – 17:00",
+"星期三: 09:00 – 12:00, 14:00 – 17:00",
+"星期四: 09:00 – 12:00, 14:00 – 17:00",
+"星期五: 09:00 – 12:00, 14:00 – 17:00",
+"星期六: 09:00 – 12:00, 14:00 – 17:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://pinmed.co/clinic/wul4jhuu"
+},
+"3701026612": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJ_RAhiMurQjQR4Wob3ytQuzQ",
+"googleRating": 3.9,
+"googleReviews": 54,
+"googleUrl": "https://maps.google.com/?cid=3799718859974077153&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"1000",
+"2200"
+],
+[
+1,
+"1000",
+"2200"
+],
+[
+2,
+"1000",
+"2200"
+],
+[
+3,
+"1400",
+"2200"
+],
+[
+4,
+"1000",
+"2200"
+],
+[
+5,
+"1000",
+"1800"
+]
+],
+"text": [
+"星期一: 10:00 – 22:00",
+"星期二: 10:00 – 22:00",
+"星期三: 10:00 – 22:00",
+"星期四: 14:00 – 22:00",
+"星期五: 10:00 – 22:00",
+"星期六: 10:00 – 18:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "http://www.taipeiortho8.com/"
+},
+"3701026649": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJU7wxodqrQjQRnEEm3IwGwcg",
+"googleRating": 3.7,
+"googleReviews": 34,
+"googleUrl": "https://maps.google.com/?cid=14465850680149426588&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"1400",
+"2030"
+],
+[
+1,
+"1400",
+"2030"
+],
+[
+2,
+"1400",
+"2030"
+],
+[
+3,
+"1400",
+"2030"
+],
+[
+4,
+"1400",
+"2030"
+],
+[
+5,
+"1000",
+"1630"
+]
+],
+"text": [
+"星期一: 14:00 – 20:30",
+"星期二: 14:00 – 20:30",
+"星期三: 14:00 – 20:30",
+"星期四: 14:00 – 20:30",
+"星期五: 14:00 – 20:30",
+"星期六: 10:00 – 16:30",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
+},
+"3701026676": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJ09R6qtOrQjQRIZD5oraVaaQ",
+"googleRating": 4.7,
+"googleReviews": 23,
+"googleUrl": "https://maps.google.com/?cid=11847164906425651233&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0900",
+"1800"
+],
+[
+1,
+"0900",
+"1800"
+],
+[
+2,
+"0900",
+"1200"
+],
+[
+3,
+"0900",
+"1800"
+],
+[
+4,
+"0900",
+"1800"
+],
+[
+5,
+"0900",
+"1700"
+]
+],
+"text": [
+"星期一: 09:00 – 18:00",
+"星期二: 09:00 – 18:00",
+"星期三: 09:00 – 12:00",
+"星期四: 09:00 – 18:00",
+"星期五: 09:00 – 18:00",
+"星期六: 09:00 – 17:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
+},
+"3701026701": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJ7ZIj25qpQjQR18hmtSCPCJ0",
+"googleRating": 4.6,
+"googleReviews": 161,
+"googleUrl": "https://maps.google.com/?cid=11315451434413508823&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"1400",
+"2000"
+],
+[
+1,
+"1400",
+"2000"
+],
+[
+2,
+"1400",
+"2000"
+],
+[
+3,
+"1400",
+"2000"
+],
+[
+4,
+"1400",
+"2000"
+]
+],
+"text": [
+"星期一: 14:00 – 20:00",
+"星期二: 14:00 – 20:00",
+"星期三: 14:00 – 20:00",
+"星期四: 14:00 – 20:00",
+"星期五: 14:00 – 20:00",
+"星期六: 休息",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.facebook.com/perfection.dental.Heping"
+},
+"3701026729": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJy3kHhYapQjQRDncigGoIMfM",
+"googleRating": 4.7,
+"googleReviews": 77,
+"googleUrl": "https://maps.google.com/?cid=17523796878584608526&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0930",
+"1630"
+],
+[
+1,
+"0930",
+"1730"
+],
+[
+2,
+"0930",
+"1730"
+],
+[
+3,
+"0930",
+"1730"
+],
+[
+5,
+"0930",
+"1730"
+]
+],
+"text": [
+"星期一: 09:30 – 16:30",
+"星期二: 09:30 – 17:30",
+"星期三: 09:30 – 17:30",
+"星期四: 09:30 – 17:30",
+"星期五: 休息",
+"星期六: 09:30 – 17:30",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.dentco.tw/appointment/start/?type=clinic&clinicCode=3701026729&channel=GoogleMap&utm_source=GoogleMap&utm_medium=booking_GoogleMap&utm_campaign=GoogleMap"
+},
+"3701026738": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJt2PZZNOrQjQR6lUt9Uilxq4",
+"googleRating": 4.9,
+"googleReviews": 1932,
+"googleUrl": "https://maps.google.com/?cid=12593935140757788138&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0930",
+"1230"
+],
+[
+0,
+"1330",
+"1700"
+],
+[
+0,
+"1800",
+"2130"
+],
+[
+1,
+"0930",
+"1230"
+],
+[
+1,
+"1330",
+"1700"
+],
+[
+1,
+"1800",
+"2130"
+],
+[
+2,
+"0930",
+"1230"
+],
+[
+2,
+"1330",
+"1700"
+],
+[
+2,
+"1800",
+"2130"
+],
+[
+3,
+"0930",
+"1230"
+],
+[
+3,
+"1330",
+"1700"
+],
+[
+3,
+"1800",
+"2130"
+],
+[
+4,
+"0930",
+"2359"
+],
+[
+5,
+"0900",
+"1700"
+]
+],
+"text": [
+"星期一: 09:30 – 12:30, 13:30 – 17:00, 18:00 – 21:30",
+"星期二: 09:30 – 12:30, 13:30 – 17:00, 18:00 – 21:30",
+"星期三: 09:30 – 12:30, 13:30 – 17:00, 18:00 – 21:30",
+"星期四: 09:30 – 12:30, 13:30 – 17:00, 18:00 – 21:30",
+"星期五: 09:30 – 00:30",
+"星期六: 09:00 – 17:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.nutcracker-dent.com/"
+},
+"3701026756": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJr-Eb8IOpQjQRDxbsezJ7rtw",
+"googleRating": 4,
+"googleReviews": 67,
+"googleUrl": "https://maps.google.com/?cid=15901782791049451023&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"1000",
+"1230"
+],
+[
+0,
+"1400",
+"2130"
+],
+[
+1,
+"1000",
+"1230"
+],
+[
+1,
+"1400",
+"2130"
+],
+[
+2,
+"1000",
+"1230"
+],
+[
+2,
+"1400",
+"2130"
+],
+[
+3,
+"1000",
+"1230"
+],
+[
+3,
+"1400",
+"2130"
+],
+[
+4,
+"1000",
+"1230"
+],
+[
+4,
+"1400",
+"2130"
+],
+[
+5,
+"1000",
+"1230"
+],
+[
+5,
+"1400",
+"1730"
+]
+],
+"text": [
+"星期一: 10:00 – 12:30, 14:00 – 21:30",
+"星期二: 10:00 – 12:30, 14:00 – 21:30",
+"星期三: 10:00 – 12:30, 14:00 – 21:30",
+"星期四: 10:00 – 12:30, 14:00 – 21:30",
+"星期五: 10:00 – 12:30, 14:00 – 21:30",
+"星期六: 10:00 – 12:30, 14:00 – 17:30",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://m.facebook.com/%E7%BE%8E%E7%99%BB%E7%89%99%E9%86%AB%E8%A8%BA%E6%89%80-MetDent-Dental-Clinic-94295862701/?locale2=zh_TW"
+},
+"3701026783": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJRckZCYepQjQROMnRytrFHTA",
+"googleRating": 4.5,
+"googleReviews": 85,
+"googleUrl": "https://maps.google.com/?cid=3467144831641438520&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"1430",
+"1730"
+],
+[
+0,
+"1900",
+"2130"
+],
+[
+1,
+"1430",
+"1730"
+],
+[
+1,
+"1900",
+"2130"
+],
+[
+2,
+"1430",
+"1730"
+],
+[
+2,
+"1900",
+"2130"
+],
+[
+3,
+"1430",
+"1730"
+],
+[
+3,
+"1900",
+"2130"
+],
+[
+4,
+"1430",
+"1730"
+],
+[
+4,
+"1900",
+"2130"
+]
+],
+"text": [
+"星期一: 14:30 – 17:30, 19:00 – 21:30",
+"星期二: 14:30 – 17:30, 19:00 – 21:30",
+"星期三: 14:30 – 17:30, 19:00 – 21:30",
+"星期四: 14:30 – 17:30, 19:00 – 21:30",
+"星期五: 14:30 – 17:30, 19:00 – 21:30",
+"星期六: 休息",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
+},
+"3701026809": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJS-oCAdKrQjQR1ebcrL3hgnc",
+"googleRating": 4.7,
+"googleReviews": 7,
+"googleUrl": "https://maps.google.com/?cid=8611693642251036373&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"matchedBy": "phone"
+},
+"3701026812": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJxWxp7surQjQRIp22GKaunB4",
+"googleRating": 4,
+"googleReviews": 69,
+"googleUrl": "https://maps.google.com/?cid=2205829945907125538&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"1000",
+"2100"
+],
+[
+1,
+"1000",
+"2100"
+],
+[
+2,
+"1000",
+"2100"
+],
+[
+3,
+"1000",
+"2100"
+],
+[
+4,
+"1000",
+"2100"
+],
+[
+5,
+"1000",
+"1700"
+]
+],
+"text": [
+"星期一: 10:00 – 21:00",
+"星期二: 10:00 – 21:00",
+"星期三: 10:00 – 21:00",
+"星期四: 10:00 – 21:00",
+"星期五: 10:00 – 21:00",
+"星期六: 10:00 – 17:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
+},
+"3701026845": {
+"businessStatus": "CLOSED_PERMANENTLY",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJf8KhkCuqQjQRKmEpfWsJ264",
+"googleRating": 4.2,
+"googleReviews": 109,
+"googleUrl": "https://maps.google.com/?cid=12599674739765109034&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"matchedBy": "phone"
+},
+"3701026863": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJ4bv3otCrQjQRRAF95HemsVY",
+"googleUrl": "https://maps.google.com/?cid=6246957192004305220&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"matchedBy": "phone"
+},
+"3701026872": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJW8eVltOrQjQRv3TVtgr4Rs4",
+"googleRating": 4.6,
+"googleReviews": 138,
+"googleUrl": "https://maps.google.com/?cid=14863840345083704511&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"1400",
+"2030"
+],
+[
+1,
+"1030",
+"1730"
+],
+[
+2,
+"1400",
+"2030"
+],
+[
+3,
+"1400",
+"2030"
+],
+[
+4,
+"1030",
+"1730"
+],
+[
+5,
+"1400",
+"1730"
+]
+],
+"text": [
+"星期一: 14:00 – 20:30",
+"星期二: 10:30 – 17:30",
+"星期三: 14:00 – 20:30",
+"星期四: 14:00 – 20:30",
+"星期五: 10:30 – 17:30",
+"星期六: 14:00 – 17:30",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "https://www.facebook.com/artsmiledental"
+},
+"3701026881": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJ95iXiiyqQjQRoHkVAUx2oxY",
+"googleRating": 4.5,
+"googleReviews": 13,
+"googleUrl": "https://maps.google.com/?cid=1631277558846028192&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0900",
+"2100"
+],
+[
+1,
+"1300",
+"2100"
+],
+[
+2,
+"0900",
+"1700"
+],
+[
+3,
+"1300",
+"2100"
+],
+[
+4,
+"0900",
+"2100"
+],
+[
+5,
+"0900",
+"1700"
+]
+],
+"text": [
+"星期一: 09:00 – 21:00",
+"星期二: 13:00 – 21:00",
+"星期三: 09:00 – 17:00",
+"星期四: 13:00 – 21:00",
+"星期五: 09:00 – 21:00",
+"星期六: 09:00 – 17:00",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
+},
+"3701026916": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJORxJtDaqQjQRo2XoMf9la1c",
+"googleRating": 3.8,
+"googleReviews": 42,
+"googleUrl": "https://maps.google.com/?cid=6299240650536150435&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0900",
+"1200"
+],
+[
+0,
+"1400",
+"1700"
+],
+[
+0,
+"1800",
+"2100"
+],
+[
+1,
+"0900",
+"1200"
+],
+[
+1,
+"1400",
+"1700"
+],
+[
+1,
+"1800",
+"2100"
+],
+[
+2,
+"0900",
+"1200"
+],
+[
+2,
+"1400",
+"1700"
+],
+[
+2,
+"1800",
+"2100"
+],
+[
+3,
+"0900",
+"1200"
+],
+[
+3,
+"1400",
+"1700"
+],
+[
+3,
+"1800",
+"2100"
+],
+[
+4,
+"0900",
+"1200"
+],
+[
+4,
+"1400",
+"1700"
+],
+[
+4,
+"1800",
+"2100"
+]
+],
+"text": [
+"星期一: 09:00 – 12:00, 14:00 – 17:00, 18:00 – 21:00",
+"星期二: 09:00 – 12:00, 14:00 – 17:00, 18:00 – 21:00",
+"星期三: 09:00 – 12:00, 14:00 – 17:00, 18:00 – 21:00",
+"星期四: 09:00 – 12:00, 14:00 – 17:00, 18:00 – 21:00",
+"星期五: 09:00 – 12:00, 14:00 – 17:00, 18:00 – 21:00",
+"星期六: 休息",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone"
+},
+"3701026943": {
+"businessStatus": "OPERATIONAL",
+"fetched": "2026-12-25",
+"googlePlaceId": "ChIJS34HCdOrQjQRyp-3T-Z1PDA",
+"googleRating": 4.2,
+"googleReviews": 139,
+"googleUrl": "https://maps.google.com/?cid=3475782644463542218&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+"hours": {
+"periods": [
+[
+0,
+"0900",
+"1700"
+],
+[
+1,
+"0900",
+"1700"
+],
+[
+2,
+"0900",
+"1700"
+],
+[
+3,
+"0900",
+"1700"
+],
+[
+4,
+"0900",
+"1700"
+]
+],
+"text": [
+"星期一: 09:00 – 17:00",
+"星期二: 09:00 – 17:00",
+"星期三: 09:00 – 17:00",
+"星期四: 09:00 – 17:00",
+"星期五: 09:00 – 17:00",
+"星期六: 休息",
+"星期日: 休息"
+]
+},
+"matchedBy": "phone",
+"website": "http://www.fullarch.com.tw/"
 }
 }
