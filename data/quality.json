@@ -1,40 +1,40 @@
 {
  "summary": {
-  "openClinics": 7791,
+  "openClinics": 7793,
   "fieldCoverage": {
-   "phone": 7788,
-   "address": 7791,
-   "zip": 7791,
-   "hours": 7367,
+   "phone": 7790,
+   "address": 7793,
+   "zip": 7793,
+   "hours": 7368,
    "dentists": 7048,
-   "doctors": 5661,
-   "programs": 7200,
+   "doctors": 5660,
+   "programs": 7202,
    "regFee": 6791,
-   "website": 332,
-   "line": 39,
-   "email": 33,
-   "taxId": 75,
+   "website": 359,
+   "line": 46,
+   "email": 38,
+   "taxId": 76,
    "owner": 814,
-   "googleRating": 558
+   "googleRating": 589
   },
   "phoneConflicts": 592,
   "nameDiffs": 96,
   "addressDiffs": 284,
   "relocations": 123,
   "sharedAddress": 445,
-  "namedDentists": 13265,
-  "dentistsAtSeveralClinics": 1375,
-  "clinicsWithDoctors": 5661,
+  "namedDentists": 13261,
+  "dentistsAtSeveralClinics": 1376,
+  "clinicsWithDoctors": 5660,
   "avgCompleteness": 54,
-  "hoursCompared": 470,
-  "hoursDiffer": 286,
-  "withZip": 7791,
-  "withVillage": 1782,
+  "hoursCompared": 498,
+  "hoursDiffer": 303,
+  "withZip": 7793,
+  "withVillage": 1783,
   "tdaMatched": 1342,
   "ownersResolved": 813,
   "byCategory": {
    "健保特約診所": 6994,
-   "自費診所": 607,
+   "自費診所": 609,
    "醫院牙科": 190,
    "已歇業／終止": 285
   }
@@ -12020,6 +12020,192 @@
     "週四上午：健保署看診、Google休息",
     "週五上午：健保署看診、Google休息"
    ]
+  },
+  {
+   "code": "3701028250",
+   "name": "安居牙醫診所",
+   "type": "看診時段與 Google 不一致",
+   "values": [
+    "週一上午：健保署休診、Google營業",
+    "週一下午：健保署休診、Google營業",
+    "週一晚上：健保署休診、Google營業"
+   ]
+  },
+  {
+   "code": "3701028303",
+   "name": "晨光牙醫診所",
+   "type": "看診時段與 Google 不一致",
+   "values": [
+    "週一晚上：健保署休診、Google營業",
+    "週三晚上：健保署休診、Google營業",
+    "週四晚上：健保署休診、Google營業"
+   ]
+  },
+  {
+   "code": "3701028349",
+   "name": "怡登唯美牙醫診所",
+   "type": "看診時段與 Google 不一致",
+   "values": [
+    "週一上午：健保署休診、Google營業",
+    "週二上午：健保署休診、Google營業",
+    "週三上午：健保署休診、Google營業",
+    "週四上午：健保署休診、Google營業",
+    "週五上午：健保署休診、Google營業",
+    "週六上午：健保署休診、Google營業"
+   ]
+  },
+  {
+   "code": "3701028367",
+   "name": "芽苑牙醫診所",
+   "type": "看診時段與 Google 不一致",
+   "values": [
+    "週一上午：健保署看診、Google休息",
+    "週二上午：健保署看診、Google休息",
+    "週三上午：健保署看診、Google休息",
+    "週四上午：健保署看診、Google休息",
+    "週五上午：健保署看診、Google休息",
+    "週六上午：健保署看診、Google休息"
+   ]
+  },
+  {
+   "code": "3701028394",
+   "name": "怡登敦南牙醫診所",
+   "type": "看診時段與 Google 不一致",
+   "values": [
+    "週一晚上：健保署休診、Google營業",
+    "週三晚上：健保署休診、Google營業",
+    "週六上午：健保署看診、Google休息",
+    "週六下午：健保署看診、Google休息"
+   ]
+  },
+  {
+   "code": "3701028401",
+   "name": "美德美學牙醫診所",
+   "type": "看診時段與 Google 不一致",
+   "values": [
+    "週一上午：健保署看診、Google休息",
+    "週二上午：健保署看診、Google休息",
+    "週三上午：健保署看診、Google休息",
+    "週四上午：健保署看診、Google休息",
+    "週五上午：健保署看診、Google休息"
+   ]
+  },
+  {
+   "code": "3701028410",
+   "name": "吳岳龍牙醫診所",
+   "type": "看診時段與 Google 不一致",
+   "values": [
+    "週二上午：健保署休診、Google營業",
+    "週二下午：健保署休診、Google營業",
+    "週二晚上：健保署休診、Google營業",
+    "週三上午：健保署休診、Google營業",
+    "週三下午：健保署休診、Google營業",
+    "週四上午：健保署休診、Google營業"
+   ]
+  },
+  {
+   "code": "3701028447",
+   "name": "晶喜美牙醫診所",
+   "type": "看診時段與 Google 不一致",
+   "values": [
+    "週一下午：健保署休診、Google營業",
+    "週二上午：健保署休診、Google營業",
+    "週二下午：健保署休診、Google營業",
+    "週二晚上：健保署休診、Google營業",
+    "週三上午：健保署休診、Google營業",
+    "週三下午：健保署休診、Google營業"
+   ]
+  },
+  {
+   "code": "3701028456",
+   "name": "瑞佛牙醫診所",
+   "type": "看診時段與 Google 不一致",
+   "values": [
+    "週二上午：健保署看診、Google休息",
+    "週二下午：健保署看診、Google休息",
+    "週二晚上：健保署看診、Google休息",
+    "週四上午：健保署看診、Google休息",
+    "週四下午：健保署看診、Google休息",
+    "週四晚上：健保署看診、Google休息"
+   ]
+  },
+  {
+   "code": "3701028474",
+   "name": "台北亞緻牙醫診所",
+   "type": "看診時段與 Google 不一致",
+   "values": [
+    "週六下午：健保署休診、Google營業"
+   ]
+  },
+  {
+   "code": "3701028509",
+   "name": "生活家牙醫診所",
+   "type": "看診時段與 Google 不一致",
+   "values": [
+    "週五上午：健保署看診、Google休息"
+   ]
+  },
+  {
+   "code": "3701028527",
+   "name": "大安丰采美學牙醫診所",
+   "type": "看診時段與 Google 不一致",
+   "values": [
+    "週四晚上：健保署看診、Google休息",
+    "週二晚上時間：健保署 18:30-21:30、Google 18:30-20:30",
+    "週五晚上時間：健保署 18:30-21:30、Google 18:30-20:30"
+   ]
+  },
+  {
+   "code": "3701028563",
+   "name": "康禾牙醫診所",
+   "type": "看診時段與 Google 不一致",
+   "values": [
+    "週四晚上：健保署休診、Google營業"
+   ]
+  },
+  {
+   "code": "3701028625",
+   "name": "璽恩牙醫診所",
+   "type": "看診時段與 Google 不一致",
+   "values": [
+    "週五晚上：健保署看診、Google休息"
+   ]
+  },
+  {
+   "code": "3701028634",
+   "name": "臥和彩日牙醫診所",
+   "type": "看診時段與 Google 不一致",
+   "values": [
+    "週一晚上：健保署休診、Google營業",
+    "週二晚上：健保署休診、Google營業",
+    "週三晚上：健保署休診、Google營業",
+    "週四晚上：健保署休診、Google營業",
+    "週五晚上：健保署休診、Google營業"
+   ]
+  },
+  {
+   "code": "3701028652",
+   "name": "敦南麗緻牙醫診所",
+   "type": "看診時段與 Google 不一致",
+   "values": [
+    "週二晚上：健保署看診、Google休息",
+    "週四晚上：健保署看診、Google休息",
+    "週五上午：健保署看診、Google休息",
+    "週五下午：健保署看診、Google休息",
+    "週五晚上：健保署看診、Google休息",
+    "週六上午：健保署看診、Google休息"
+   ]
+  },
+  {
+   "code": "3701028670",
+   "name": "祐民牙醫診所",
+   "type": "看診時段與 Google 不一致",
+   "values": [
+    "週二上午：健保署休診、Google營業",
+    "週二晚上：健保署看診、Google休息",
+    "週五上午：健保署休診、Google營業",
+    "週五晚上：健保署看診、Google休息"
+   ]
   }
  ],
  "dentistsAtSeveralClinics": {
@@ -12895,12 +13081,6 @@
    "3722022034",
    "3731043836",
    "3731161295"
-  ],
-  "陳建勳": [
-   "3701200539",
-   "3702030058",
-   "3703270396",
-   "3731043210"
   ],
   "李易臻": [
    "3701202667",
@@ -13780,6 +13960,11 @@
    "3701184002",
    "3731063392",
    "3732051814"
+  ],
+  "陳建勳": [
+   "3701200539",
+   "3703270396",
+   "3731043210"
   ],
   "陳立軒": [
    "3701202550",
