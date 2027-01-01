@@ -62,7 +62,7 @@ CATS = {"implant": "Osstem 植體", "hiossen": "Hiossen 植體", "healing": "Hea
 PRICES = {"implant": 9500, "hiossen": 10000, "healing": 1100, "coping": 1400, "analog": 400, "abutment": 2000, "screw": 900, "danalog": 1200, "locator": 3000,
           "scan": 2500}
 # 沒有分類單價的依品名定價（牌價）；對不到的留白
-ITEM_PRICES = [(r"MERR300", 350), (r"MHCR100|MSR[12]00", 1000), (r"Bone profiler", 3500),
+ITEM_PRICES = [(r"MERR300", 350), (r"MHCR100|MSR[12]00", 1000), (r"Bone profiler|Fixture driver", 3500),
                (r"PTCMC|PTCMK", 1200), (r"PTCIC|MTR100", 1400), (r"PTCLA40", 500), (r"GSTTA|TSMA", 1600),
                (r"GS(?:17|30)MA[SM]", 3000), (r"TSQTA[45]550", 1600), (r"TSPL45(?:42C|64R)", 2300),
                (r"PTC(?:PMS|EM06S|EM12S)", 500), (r"Sidecut 2\.0", 3500), (r"Lance drill", 3000),
