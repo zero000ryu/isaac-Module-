@@ -68,7 +68,7 @@
 ## 叫貨內容轉訂單（`tools/text_to_order/text_to_order.py`）
 `python tools/text_to_order/text_to_order.py LINE聊天記錄.txt -o 訂單.xlsx`（需要 openpyxl）
 - 從 LINE 匯出的聊天記錄挑出「150萬扣」「個人扣」的叫貨，列出叫貨日期、品名、數量、單價、金額，兩個帳戶各一張明細，另有依分類和月份的總表
-- 預設單價：Osstem 植體 9500、Hiossen 植體 10000、healing 1400、impression／coping 1100、analog 400；用 `--price screw=900` 之類的參數修改或增加。沒有單價的品項留白並另外列表
+- 預設單價：Osstem 植體 9500、Hiossen 植體 10000、healing 1400、impression／coping 1100、analog 400、abutment 2000（不含 abutment screw）；用 `--price screw=900` 之類的參數修改或增加。沒有單價的品項留白並另外列表
 - 7 天內重貼的同一張單只算一次；沒算進去的、沒寫帳戶的叫貨都有列出來
 - 缺貨、退貨、改單等要看對話才知道的情況，用 `--fix 修正.json` 指定（格式見程式開頭說明）。聊天記錄和修正檔含客戶資料，不要放進這個 repo
 

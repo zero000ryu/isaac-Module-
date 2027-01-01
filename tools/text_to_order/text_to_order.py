@@ -3,7 +3,7 @@
 
 用法
   python text_to_order.py 聊天記錄.txt [-o 訂單.xlsx] [--fix 修正.json]
-      [--price implant=9500 --price hiossen=10000 --price healing=1400 --price coping=1100 --price analog=400]
+      [--price implant=9500 --price hiossen=10000 --price healing=1400 --price coping=1100 --price analog=400 --price abutment=2000]
 
 處理方式
   - 一則訊息裡「150萬扣／扣個人」之後的品項都算那個帳戶，直到下一個標記或訊息結束
@@ -35,7 +35,7 @@ ACCOUNTS = ("150萬扣", "個人扣")
 CATS = {"implant": "Osstem 植體", "hiossen": "Hiossen 植體", "healing": "Healing", "coping": "Impression coping",
         "analog": "Analog", "danalog": "數位 Analog", "abutment": "Abutment", "screw": "Abutment screw",
         "scan": "Scan body", "other": "其他"}
-PRICES = {"implant": 9500, "hiossen": 10000, "healing": 1400, "coping": 1100, "analog": 400}
+PRICES = {"implant": 9500, "hiossen": 10000, "healing": 1400, "coping": 1100, "analog": 400, "abutment": 2000}
 
 DATE_RE = re.compile(r"^(\d{4})/(\d\d)/(\d\d)（.）$")
 MSG_RE = re.compile(r"^(\d\d:\d\d)\t([^\t]*)\t(.*)$")
