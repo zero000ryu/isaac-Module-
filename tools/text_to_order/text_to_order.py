@@ -18,10 +18,10 @@
   - 沒寫數量以 1 計，和其他不確定的地方一起寫在「檢查」欄並標黃
 
 修正檔（JSON，鍵是聊天記錄的行號；人工看過對話後的判斷寫在這裡）
-  skip    {"行號": "原因"}            標記行 → 整張不算；品項行 → 那一行不算；沒寫帳戶的行 → 不列出
+  skip    {"行號": "原因"}            標記行 → 整張不算；品項行 → 那一行不算；沒寫帳戶的行 → 不算也不列出
   keep    [行號]                      自動判為重貼、但其實要算的單
   replace {"行號": [[分類, 品名, 數量], ...]}   用指定品項取代那一行
-  add     {"行號": "150萬扣"}         沒寫標記、但要算進某帳戶的行（從那一行開始）
+  add     {"行號": "150萬扣"}         沒寫標記、但要算進某帳戶的行（從那一行開始）；沒指定的自動算個人扣
   lines   {"行號": "日期|文字"}       那一行原本的內容；重新匯出後行號移動時用來重新對位，對不到就不套用並提醒
   note    {"行號": "說明"}            加到「檢查」欄（標記行 → 整張；品項行 → 那一行）
 """
@@ -266,7 +266,10 @@ def extract(chat, fix):
     skip, note = fix.get("skip", {}), fix.get("note", {})
     replace, add = fix.get("replace", {}), fix.get("add", {})
     orders, unknown, cur, cur_msg = [], [], None, None
-    loose, loose_msg = Parser(), None
+    loose, loose_msg, auto = Parser(), None, None
+    chat_by_msg = {}
+    for row in chat:
+        chat_by_msg.setdefault(row[2], []).append(row)
     for n, date, msg, who, text in chat:
         if msg != cur_msg:
             cur, cur_msg = None, msg
@@ -286,14 +289,26 @@ def extract(chat, fix):
             if orders and who and msg != loose_msg:
                 loose, loose_msg = Parser(), msg
             if orders and who == orders[0]["who"] and k not in skip:
-                items, _ = loose.line(text)
-                # 有完整料號就算；只有尺寸又沒寫數量的，要同一則訊息前面已經有叫貨才算
-                more = bool(unknown) and unknown[-1][2] == "沒寫" and unknown[-1][5] == msg
+                found, _ = loose.line(text)
+                # 有完整料號或寫了數量的尺寸就算；其餘要同一則訊息前面已經有叫貨才算
+                more = auto is not None and auto["msg"] == msg
+                nq = lambda i: "沒寫數量，以 1 計" in i[3]
                 ask = re.search(r"牌價|多少|沒錯|有貨", text)
-                items = [i for i in items if not ask and (re.search(CODE, text, re.I) or i[0] != "other" and (
-                    more or "沒寫數量，以 1 計" not in i[3]))]
+                items = [i for i in found if not ask and (re.search(CODE, text, re.I) or (not nq(i) if i[0] == "other" and more
+                                                                                          else i[0] != "other" and (more or not nq(i))))]
                 if items:
-                    unknown.append((n, date, "沒寫", text, "像叫貨，但沒寫是 150萬 還是個人", msg))
+                    if not more:
+                        pick = PICK_RE.search(" ".join(t for _, _, g, _, t in chat_by_msg[msg]))
+                        auto = {"line": n, "who": who, "date": date, "acct": ACCOUNTS[1], "items": [], "place": [], "auto": True,
+                                "msg": msg, "pick": pick[0] if pick else "", "why": "", "note": note.get(k, "")}
+                        orders.append(auto)
+                    auto["place"] += [p for p in PLACE_RE.findall(text) if p not in auto["place"]]
+                    extra = ["沒寫帳戶，自動算個人扣"] + (["原文是問句，請確認有沒有出貨"] if re.search(r"嗎|[?？]", text) else [])
+                    for c, nm, q, chk in items:
+                        auto["items"].append({"cat": c, "name": nm, "qty": q, "checks": chk + extra, "line": n, "raw": text, "why": ""})
+                    unknown.append((n, date, "沒寫", text, "沒寫帳戶，已算個人扣"))
+                elif found and not ask and any(not nq(i) for i in found):
+                    unknown.append((n, date, "沒寫", text, "可能是叫貨，沒有計入，請確認"))
             continue
         cur["place"] += [p for p in PLACE_RE.findall(text) if p not in cur["place"]]
         if k in replace:
@@ -303,12 +318,12 @@ def extract(chat, fix):
         else:
             items, ok = cur["parser"].line(text)
         if not ok and not cur["why"]:
-            unknown.append((n, date, cur["acct"], text, "看不懂，沒有計入", msg))
+            unknown.append((n, date, cur["acct"], text, "看不懂，沒有計入"))
         for c, nm, q, chk in items:
             own = skip.get(k, "") if n != cur["line"] else ""
             extra = [note[k]] if k in note and n != cur["line"] else []
             cur["items"].append({"cat": c, "name": nm, "qty": q, "checks": chk + extra, "line": n, "raw": text, "why": own})
-    return orders, [u[:5] for u in unknown]
+    return orders, unknown
 
 
 def bag(o):
@@ -321,13 +336,20 @@ def bag(o):
 
 def drop_resends(orders, keep):
     """後面的訊息完整包含前面那張單 → 前面那張不算"""
+    for i, b in enumerate(orders):  # 寫了帳戶的單，同一天又貼一次但沒寫帳戶 → 後面那張不算
+        for a in orders[:i] if b.get("auto") and b["line"] not in keep else ():
+            if a["date"] == b["date"] and not a["why"] and not a.get("auto") and not bag(b) - bag(a):
+                b["why"] = f"重貼：和同一天的單（第 {a['line']} 行）重複"
+                break
     for i, a in enumerate(orders):
         if a["why"] or a["line"] in keep or not a["items"]:
             continue
         for b in orders[i + 1:]:
             if (b["date"] - a["date"]).days > 7:
                 break
-            if b["acct"] == a["acct"] and not b["why"] and not bag(a) - bag(b):
+            # 沒寫帳戶的單，隔天以內補寫帳戶重發也算重貼
+            near = a.get("auto") and (b["date"] - a["date"]).days <= 1
+            if (b["acct"] == a["acct"] or near) and not b["why"] and not bag(a) - bag(b):
                 a["why"] = f"重貼：和 {b['date']:%Y/%m/%d} 的單（第 {b['line']} 行）重複"
                 break
 
@@ -587,7 +609,8 @@ def main(argv=None):
         print(f"{acct}：{sum(o['acct'] == acct for o in good)} 張單、{len(its)} 筆、{sum(i['qty'] for i in its)} 個；"
               f"已定價金額 {sum(i['qty'] * (price_of(i, prices) or 0) for i in its):,}；"
               f"未定價 {sum(i['qty'] for i in its if price_of(i, prices) is None)} 個")
-    print(f"沒有計入：{len(orders) - len(good)} 張；沒寫帳戶：{sum(u[2] == '沒寫' for u in unknown)} 行；"
+    print(f"沒有計入：{len(orders) - len(good)} 張；沒寫帳戶：{sum('已算' in u[4] for u in unknown)} 行（已算個人扣）；"
+          f"可能是叫貨但沒算：{sum('可能是' in u[4] for u in unknown)} 行；"
           f"看不懂：{sum(u[2] != '沒寫' for u in unknown)} 行")
     print(f"已輸出：{out}")
     if not a.chat and hasattr(os, "startfile"):
