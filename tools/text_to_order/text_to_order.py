@@ -4,7 +4,7 @@
 用法
   雙擊（exe 或 .py）→ 選 LINE 匯出的聊天記錄 → 同一個資料夾會產生「叫貨訂單_日期.xlsx」
   程式旁邊（或聊天記錄旁邊）有這兩個檔就會自動使用：
-    單價表.csv   兩欄「名稱,單價」；名稱是總表的分類（如 Healing）或型號開頭（如 TSQTA5550），型號優先
+    單價表.csv   兩欄「名稱,單價」；名稱是總表的分類（如 Healing）或型號開頭（如 PTCMK），型號優先
     修正.json    人工修正，格式見下面
   也可以用指令：
   python text_to_order.py 聊天記錄.txt [-o 訂單.xlsx] [--fix 修正.json]
@@ -64,7 +64,7 @@ PRICES = {"implant": 9500, "hiossen": 10000, "healing": 1100, "coping": 1400, "a
 # 沒有分類單價的依品名定價（牌價）；對不到的留白
 ITEM_PRICES = [(r"MERR300", 350), (r"MHCR100|MSR[12]00", 1000), (r"Bone profiler", 3500),
                (r"PTCMC|PTCMK", 1200), (r"PTCIC|MTR100", 1400), (r"PTCLA40", 500), (r"GSTTA|TSMA", 1600),
-               (r"GS(?:17|30)MA[SM]", 3000), (r"TSQTA4550", 1600), (r"TSPL45(?:42C|64R)", 2300),
+               (r"GS(?:17|30)MA[SM]", 3000), (r"TSQTA[45]550", 1600), (r"TSPL45(?:42C|64R)", 2300),
                (r"PTC(?:PMS|EM06S|EM12S)", 500), (r"Sidecut 2\.0", 3500), (r"Lance drill", 3000),
                (r"drill 2\.2\*", 3000), (r"OBT3|Bone tack 3mm", 850), (r"GSCS40L-G", 500), (r"Guide pin", 1500),
                (r"GSBP\d\d", 3500), (r"SB3H107F", 5000), (r"SBS2008I", 3500), (r"SBCC4000", 1500),
