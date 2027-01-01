@@ -66,7 +66,7 @@ ITEM_PRICES = [(r"MERR300", 350), (r"MHCR100|MSR[12]00", 1000), (r"Bone profiler
                (r"PTCMC|PTCMK", 1200), (r"PTCIC|MTR100", 1400), (r"PTCLA40", 500), (r"GSTTA|TSMA", 1600),
                (r"GS(?:17|30)MA[SM]", 3000), (r"TSQTA[45]550", 1600), (r"TSPL45(?:42C|64R)", 2300),
                (r"PTC(?:PMS|EM06S|EM12S)", 500), (r"Sidecut 2\.0", 3500), (r"Lance drill", 3000),
-               (r"drill 2\.2\*", 3000), (r"OBT3|Bone tack 3mm", 850), (r"GSCS40L-G", 500), (r"Guide pin", 1500),
+               (r"drill 2\.2\*", 3000), (r"OBT\d|Bone tac", 850), (r"GSCS40L-G", 500), (r"Guide pin", 1500),
                (r"GSBP\d\d", 3500), (r"SB3H107F", 5000), (r"SBS2008I", 3500), (r"SBCC4000", 1500),
                (r"Bone compaction kit", 60000), (r"Taper kit|新款一階器械盒", 80000)]
 MODEL_PRICES = []  # 單價表.csv 裡的型號，長的優先
@@ -81,7 +81,7 @@ QTY_RE = re.compile(rf"^[\s.]*(?:(?:[*x:_\-–(]|要)[\s*x:_\-–(]*(?P<a>{N})\s
 LINK_RE = re.compile(r"^(?:\s(?!\s*\d+$)|\]|\((?!\*)[^)]*\)|healing|transfer|coping|regular|rgular|mini|screw|\(r\)|\(m\)|\(rp\)|的|短|長)+", re.I)
 SIZE = r"(?:(?<![A-Z])(?P<hp>[RM]))?(?<![\d.])(?P<w>[2-7](?:\.\d)?)\s*[*x]\s*(?P<l>1\d(?:\.5)?|\d(?:\.[05])?)(?!\d)"
 CODE = (r"(?P<code>PTC(?:MK|IC|LA40|MC|PMS|MT|EM06S|EM12S)|PRCLA40|TWLDSK|GSAB[SB][SMB]|TSNSB(?:[MR][LS](?:TH)?|HDM|HDR)|GSCS40L-G|"
-        r"AHD09SH|SB3H107F|SBS2008I|SBCC4000|OSTIP38|OBT3|GSBP\d\d|MT[RW]100(?:TH)?|MERR300|MHCR100|MSR[12]00|SSCI?TI?S?\d{3}|SSFA\d{3}|SSH\d{3}|SSCA\d{3}|"
+        r"AHD09SH|SB3H107F|SBS2008I|SBCC4000|OSTIP38|OBT\d{1,2}|GSBP\d\d|MT[RW]100(?:TH)?|MERR300|MHCR100|MSR[12]00|SSCI?TI?S?\d{3}|SSFA\d{3}|SSH\d{3}|SSCA\d{3}|"
         r"(?:GS|TS|GA)\d{0,2}[A-Z]{1,4}\d{3,4}(?:CWH|TH|WH|[A-WYZ](?=\s*x\s*\d|\s+\d+\s*[支個隻顆])|[A-Z](?![A-Z\d]|\s*\d))?)")
 HEAL = r"(?<![A-Z\d])(?P<heal>[RM]\s?[4-7]0?5?\d(?!\d|\.)|[4-7][05]\d[RM])"
 ABUT = r"(?<![\d.*])(?:(?P<am>[RM]|mini|regular)\s*)?(?P<ab>[3-7]\d[1-7][0-24](?:\s?[RM](?![a-z]))?)(?![\d.])"
@@ -160,6 +160,10 @@ class Parser:
         heads = [c for c, p in HEADS if re.search(p, low)]
         if heads:
             self.cat = heads[0]
+        m = re.search(r"bone\s*tac[ck]?(?P<mm>\s*\d+\s*mm)?", text, re.I)
+        q = m and QTY_RE.match(text[m.end():])
+        if q:  # 沒有數量的「Bone tac」是小標，不算品項
+            return [("other", "Bone tac" + (" " + re.sub(r"\s", "", m["mm"]) if m["mm"] else ""), qty_of(q), [])], True
         if re.search(r"sidecut|side cut|drill|kit|driver|guide pin|cytoplast|ossmem|locator|loctor", low):
             return self.word(text, "other")
         core = ANALOG_RE if self.cat in ("analog", "danalog") else CORE_RE
