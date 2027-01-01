@@ -65,6 +65,13 @@
 - 依客戶分開下載「客戶名稱_訂貨總彙整_起月-迄月.xlsx」（總表、品項統計、月份品項統計、明細，合計都是公式），或存到檔案網站的「訂貨彙整」資料夾，之後再開啟繼續編輯
 - 離線版：`python tools/merge_orders/merge_orders.py 資料夾`（需要 openpyxl）或 Windows 執行檔（GitHub Actions「Build 訂貨彙整加總 exe」打包），每個客戶輸出一個「客戶名稱_訂貨總彙整_起月-迄月.xlsx」
 
+## 叫貨內容轉訂單（`tools/text_to_order/text_to_order.py`）
+`python tools/text_to_order/text_to_order.py LINE聊天記錄.txt -o 訂單.xlsx`（需要 openpyxl）
+- 從 LINE 匯出的聊天記錄挑出「150萬扣」「個人扣」的叫貨，列出叫貨日期、品名、數量、單價、金額，兩個帳戶各一張明細，另有依分類和月份的總表
+- 預設單價：Osstem 植體 3000、healing 1400、impression／coping 1100、analog 400；用 `--price hiossen=2800` 之類的參數修改或增加。沒有單價的品項留白並另外列表
+- 7 天內重貼的同一張單只算一次；沒算進去的、沒寫帳戶的叫貨都有列出來
+- 缺貨、退貨、改單等要看對話才知道的情況，用 `--fix 修正.json` 指定（格式見程式開頭說明）。聊天記錄和修正檔含客戶資料，不要放進這個 repo
+
 ## 全台牙醫診所資料庫（`dental.html`）
 網址：**https://dental.top-geng.com/**（登入後使用；每日排程以 `scripts/upload_erp_data.py` 和 secret `DENTAL_DATA_TOKEN` 把資料送進 ERP）
 
