@@ -69,6 +69,8 @@ ITEM_PRICES = [(r"MERR300", 350), (r"MHCR100|MSR[12]00", 1000), (r"Bone profiler
                (r"drill 2\.2\*", 3000), (r"OBT\d|Bone tac", 850), (r"GSCS40L-G", 500), (r"Guide pin", 1500),
                (r"GSBP\d\d", 3500), (r"SB3H107F", 5000), (r"SBS2008I", 3500), (r"SBCC4000", 1500),
                (r"Bone compaction kit", 60000), (r"Taper kit|新款一階器械盒", 80000)]
+ITEM_PRICES += [(r"OssMem.* 15\*20", 1500), (r"OssMem.* 20\*30", 2500), (r"OssMem.* 30\*40", 4500),
+                (r"OssGuide 15\*20", 1800), (r"OssGuide 20\*30", 3200), (r"OssGuide 30\*40", 5500)]
 MODEL_PRICES = []  # 單價表.csv 裡的型號，長的優先
 
 DATE_RE = re.compile(r"^(\d{4})/(\d\d)/(\d\d)（.）$")
@@ -87,6 +89,9 @@ HEAL = r"(?<![A-Z\d])(?P<heal>[RM]\s?[4-7]0?5?\d(?!\d|\.)|[4-7][05]\d[RM])"
 ABUT = r"(?<![\d.*])(?:(?P<am>[RM]|mini|regular)\s*)?(?P<ab>[3-7]\d[1-7][0-24](?:\s?[RM](?![a-z]))?)(?![\d.])"
 SHORT = r"(?<![\d.])(?P<sw>30|35|40|45|50)(?P<sl>70|85|10|11|13)(?=\s*\*)"
 LAB = r"(?P<lab>(?<![A-Z])(?:[RM]\s?)?(?:3\.5|4\.0|[34][05]0)(?![\d.]))"
+# 再生膜：OssMem 15*20、Ossmem2030、OCMS1520、OssGuide 15*20、TG-1
+MEM_RE = re.compile(r"(?:ocm(?P<hs>[hs])\s*|(?P<brand>ossmem|ossguide)[\s_]*(?P<kind>hard|soft|硬|軟)?[\s_的]*)"
+                    r"(?P<w>15|20|30)\s*[*x]?\s*(?P<l>20|30|40)(?!\d)|(?<![a-z])tg\s*-?\s*(?P<tg>[123])(?!\d)", re.I)
 CORE_RE = re.compile("|".join([CODE, SHORT, SIZE, HEAL, ABUT]), re.I)
 ANALOG_RE = re.compile("|".join([CODE, HEAL, LAB]), re.I)
 HEADS = [("danalog", r"數位.*analog|digital\s*analog"), ("healing", r"hea?i?ling?\b|healin|heling"),
@@ -164,6 +169,16 @@ class Parser:
         q = m and QTY_RE.match(text[m.end():])
         if q:  # 沒有數量的「Bone tac」是小標，不算品項
             return [("other", "Bone tac" + (" " + re.sub(r"\s", "", m["mm"]) if m["mm"] else ""), qty_of(q), [])], True
+        m = MEM_RE.search(text)
+        if m:
+            tg = {"1": "15*20", "2": "20*30", "3": "30*40"}.get(m["tg"])
+            if tg or m["brand"] and m["brand"].lower() == "ossguide":
+                name = f"OssGuide {tg or m['w'] + '*' + m['l']}"
+            else:
+                kind = {"h": "Hard ", "硬": "Hard ", "s": "Soft ", "軟": "Soft "}.get((m["hs"] or m["kind"] or " ")[0].lower(), "")
+                name = f"OssMem {kind}{m['w']}*{m['l']}"
+            q = QTY_RE.match(re.sub(r"^[\s_]*(?:hard|soft|硬的?|軟的?)", "", text[m.end():], flags=re.I))
+            return [("other", name, qty_of(q) if q else 1, ["再生膜，請確認是不是另外付款"] + ([] if q else ["沒寫數量，以 1 計"]))], True
         if re.search(r"sidecut|side cut|drill|kit|driver|guide pin|cytoplast|ossmem|locator|loctor", low):
             return self.word(text, "other")
         core = ANALOG_RE if self.cat in ("analog", "danalog") else CORE_RE
@@ -294,7 +309,7 @@ def extract(chat, fix):
                 more = auto is not None and auto["msg"] == msg
                 nq = lambda i: "沒寫數量，以 1 計" in i[3]
                 ask = re.search(r"牌價|多少|沒錯|有貨", text)
-                items = [i for i in found if not ask and (re.search(CODE, text, re.I) or (not nq(i) if i[0] == "other" and more
+                items = [i for i in found if not ask and (re.search(CODE, text, re.I) or MEM_RE.search(text) or (not nq(i) if i[0] == "other" and more
                                                                                           else i[0] != "other" and (more or not nq(i))))]
                 if items:
                     if not more:
