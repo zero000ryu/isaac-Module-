@@ -37,10 +37,13 @@ CATS = {"implant": "Osstem 植體", "hiossen": "Hiossen 植體", "healing": "Hea
         "temp": "臨時支台", "tspl": "TSPL 支台", "screw": "Abutment screw",
         "scan": "Scan body", "other": "其他"}
 PRICES = {"implant": 9500, "hiossen": 10000, "healing": 1400, "coping": 1100, "analog": 400, "abutment": 2000, "screw": 900, "danalog": 1200, "locator": 3000}
+# 對照表有列型號的 healing（TSHA505R 等），其餘用分類單價
+HEALING_MODELS = dict.fromkeys(("R505", "R404", "R405", "R445", "M405", "M407", "R504"), 1100)
 # 沒有分類單價的依品名定價（牌價）；對不到的留白
-ITEM_PRICES = [(r"PTCMC", 1200), (r"TSQTA4550", 1600), (r"TSPL45(?:42C|64R)", 2300),
+ITEM_PRICES = [(r"PTCMC|PTCMK", 1200), (r"PTCIC|MTR100", 1400), (r"PTCLA40", 500), (r"GSTTA|TSMA", 1600),
+               (r"GS(?:17|30)MA[SM]", 3000), (r"TSQTA4550", 1600), (r"TSPL45(?:42C|64R)", 2300),
                (r"PTC(?:PMS|EM06S|EM12S)", 500), (r"Sidecut 2\.0", 3500), (r"Lance drill", 3000),
-               (r"drill 2\.2\*", 3000), (r"OBT3|Bone tack 3mm", 850), (r"GSCS40L-G", 3500), (r"Guide pin", 1500),
+               (r"drill 2\.2\*", 3000), (r"OBT3|Bone tack 3mm", 850), (r"GSCS40L-G", 500), (r"Guide pin", 1500),
                (r"GSBP\d\d", 3500), (r"SB3H107F", 5000), (r"SBS2008I", 3500), (r"SBCC4000", 1500),
                (r"Bone compaction kit", 60000), (r"Taper kit|新款一階器械盒", 80000)]
 
@@ -87,7 +90,18 @@ def qty_of(m):
     return to_int(next(v for v in m.groupdict().values() if v))
 
 
+def healing_model(name):
+    """Healing R505、Healing R 5.0*5、TSHA505R → R505"""
+    if m := re.match(r"TSHA(\d{3})([RM])", name):
+        return m[2] + m[1]
+    if m := re.match(r"Healing ([RM]) ?(\d)\.(\d)\*(\d)$", name):
+        return m[1] + m[2] + m[3] + m[4]
+    return name.replace("Healing ", "")
+
+
 def price_of(it, prices):
+    if it["cat"] == "healing" and healing_model(it["name"]) in HEALING_MODELS:
+        return HEALING_MODELS[healing_model(it["name"])]
     if it["cat"] in prices:
         return prices[it["cat"]]
     return next((p for pat, p in ITEM_PRICES if re.match(pat, it["name"], re.I)), None)
@@ -360,8 +374,9 @@ def write_excel(orders, unknown, prices, out):
     r = 3
     for cat, label in CATS.items():
         r += 1
+        unit = "依型號" if cat in ("healing", "other", "temp", "tspl") else prices.get(cat, "未提供")
         f = [f"=SUMIFS({rg(a, c)},{rg(a, 'C')},$A{r})" for a in ACCOUNTS for c in "EG"]
-        put(sm, r, [label, prices.get(cat, "依品項" if cat in ("other", "temp", "tspl") else "未提供")] + f + [f"=C{r}+E{r}", f"=D{r}+F{r}"], None if cat in prices else WARN)
+        put(sm, r, [label, unit] + f + [f"=C{r}+E{r}", f"=D{r}+F{r}"], None if cat in prices else WARN)
     put(sm, r + 1, ["合計", ""] + [f"=SUM({c}4:{c}{r})" for c in "CDEFGH"], TOTAL, True)
     sm.cell(r + 2, 1, "黃色分類有品項還沒有單價，金額不含那些品項（見「未定價品項」）；在明細填入單價後會自動加總。")
     r += 4
