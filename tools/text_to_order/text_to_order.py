@@ -65,10 +65,10 @@ CATS = {"implant": "Osstem 植體", "hiossen": "Hiossen 植體", "healing": "Hea
         "temp": "Temp abutment", "tspl": "TSPL 支台", "screw": "Abutment screw",
         "scan": "Scan body", "mua": "MUA", "other": "其他"}
 PRICES = {"implant": 9500, "hiossen": 10000, "healing": 1100, "coping": 1400, "analog": 400, "abutment": 2000, "screw": 900, "danalog": 1200, "locator": 3000,
-          "scan": 2500, "mua": 3000}
+          "scan": 2500}
 # 沒有分類單價的依品名定價（牌價）；對不到的留白
 ITEM_PRICES = [(r"MERR300", 350), (r"MHCR100|MSR[12]00", 1000), (r"Bone profiler|Fixture driver|Extension driver", 3500),
-               (r"PTCMC|PTCMK", 1200), (r"PTCIC|MTR100", 1400), (r"PTCLA40", 500), (r"GSTTA|TSMA", 1600),
+               (r"PTCMC|PTCMK", 1200), (r"PTCIC|MTR100", 1400), (r"PTCLA40", 500), (r"GSTTA|TSMA", 1600), (r"GS(?:17|30)M", 3000),
                (r"TSQTA[45]550", 1600), (r"TSPL45(?:42C|64R)", 2300),
                (r"PTC(?:PMS|EM06S|EM12S)", 500), (r"Sidecut 2\.0", 3500), (r"Lance drill", 3000),
                (r"drill 2\.2\*", 3000), (r"OBT\d|Bone tac", 850), (r"GSCS40L-G", 500), (r"Guide pin", 1500),
@@ -151,7 +151,7 @@ def code_cat(code):
     c = code.upper()
     for cat, pat in (("coping", r"G[SA][TP]I|SSC(?:IT|TI)"), ("danalog", r"[GT]SDLA"), ("analog", r"G[SA]TLA|SSFA"), ("healing", r"TSHA|SSH"),
                      ("screw", r"GSAB"), ("scan", r"TSNSB"),
-                     ("locator", r"TS(?:TP|PT)A"), ("temp", r"GSTTA|GSRRA|TSQTA"), ("tspl", r"TSPL"), ("mua", r"GS(?:17|30)M"),
+                     ("locator", r"TS(?:TP|PT)A"), ("temp", r"GSTTA|GSRRA|TSQTA"), ("tspl", r"TSPL"), ("mua", r"GS(?:17|30)M|TSMA"),
                      ("abutment", r"GSTA|GSAA|SSCA")):
         if re.match(pat, c):
             return cat
@@ -440,7 +440,7 @@ def write_excel(orders, unknown, prices, out):
     r = 3
     for cat, label in CATS.items():
         r += 1
-        unit = "依型號" if cat in ("other", "temp", "tspl") else prices.get(cat, "未提供")
+        unit = "依型號" if cat in ("other", "temp", "tspl", "mua") else prices.get(cat, "未提供")
         f = [f"=SUMIFS({rg(a, c)},{rg(a, 'C')},$A{r})" for a in ACCOUNTS for c in "EG"]
         put(sm, r, [label, unit] + f + [f"=C{r}+E{r}", f"=D{r}+F{r}"], None if cat in prices else WARN)
     put(sm, r + 1, ["合計", ""] + [f"=SUM({c}4:{c}{r})" for c in "CDEFGH"], TOTAL, True)
@@ -490,7 +490,7 @@ LABS = re.compile(r"威登|家家|興鴻|崧皓|達爾文|柏創")
 CLINICS = re.compile(r"星采|星漾|星皓|星承")
 TYPO = [(r"(?<![a-z])g(?:ata|sat|at|sta)a?s(?=\d{4})", "GSTAS"), (r"(?<![a-z])gstss(?=\d{4})", "GSTAS"), (r"(?<![a-z])(?:gata|gst|gats|gets|\(g\)sta|gtsa)(?=\d{4})", "GSTA"),
         (r"(?<![a-z])gtta(?=\d{4})", "GSTTA"), (r"(?<![a-z])tstpa(?=\d{4})", "TSPTA"), (r"(?<![a-z])tspta405(?=r)", "TSPTA4050"),
-        (r"(?<![a-z])ga(?=(?:17|30)ma)", "GS"), (r"(?<![a-z])gtis(?=\d{4})", "GSTIS"), (r"hios+tem|hioseen", "hiossen"), (r"ptmck", "PTCMK"), (r"(?<=ma[sm])41(?=8\d0)", "4"), (r"0s+tem|ossstem|(?<![a-z])osst?(?![a-z])", "osstem"),
+        (r"(?<![a-z])ga(?=(?:17|30)ma)", "GS"), (r"(?<![a-z])gtis(?=\d{4})", "GSTIS"), (r"hios+tem|hioseen", "hiossen"), (r"ptmck", "PTCMK"), (r"(?<=gs30mas)4800", "4850"), (r"(?<=ma[sm])41(?=8\d0)", "4"), (r"0s+tem|ossstem|(?<![a-z])osst?(?![a-z])", "osstem"),
         (r"(?<=\d{4}) (?=[rm](?![a-z]))", "")]
 PLAIN_CODE = re.compile(r"(?<![A-Z\d])(?P<code>PTCMK|PTCIC|PTCLA\d\d|PTCMC|PTAAH\d+P|TWLDSK|TS(?:17|30)PA\s?M?\d{3}|(?:GS|TS)(?:17|30)MA[MS]\d{4}|TSMTB\d{4}G?|TSPM10[A-Z]+|"
                         r"GSPGPM\d+|GSP[IG][MS]\d{4}N?|HGLCA\d{4}S?|GSBI[MS]\d{4}S?|MT[RSW]\d{3}(?:TH)?|MERR\d{3}|MHCR\d{3}|MSR\d{3}|GP\d{3}|GSCS\d\dL(?:-G)?|GSBP\d\d|"
@@ -806,7 +806,7 @@ def write_plain(orders, prices, out):
     put(sm, r, ["分類", "牌價"] + heads, HEAD, True, "FFFFFF")
     for cat, label in CATS.items():
         r += 1
-        put(sm, r, [label, "依型號" if cat in ("other", "temp", "tspl") else prices.get(cat, "未提供")] + [f"=SUMIFS({rg(a, c)},{rg(a, 'C')},$A{r})" for a, c in cols])
+        put(sm, r, [label, "依型號" if cat in ("other", "temp", "tspl", "mua") else prices.get(cat, "未提供")] + [f"=SUMIFS({rg(a, c)},{rg(a, 'C')},$A{r})" for a, c in cols])
     put(sm, r + 1, ["合計", ""] + [f"=SUM({c}{base}:{c}{r})" for c in "CDEFGHIJ"], TOTAL, True)
     for title, keys in (("年份", sorted({(o["date"].year, 0) for o in good})), ("月份", sorted({(o["date"].year, o["date"].month) for o in good}))):
         r += 3
