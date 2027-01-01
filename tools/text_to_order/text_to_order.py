@@ -140,7 +140,7 @@ def side(text):
 def code_cat(code):
     c = code.upper()
     for cat, pat in (("coping", r"G[SA][TP]I|SSC(?:IT|TI)"), ("danalog", r"[GT]SDLA"), ("analog", r"G[SA]TLA|SSFA"), ("healing", r"TSHA|SSH"),
-                     ("screw", r"GSAB"), ("scan", r"TSNSB[MR]"),
+                     ("screw", r"GSAB"), ("scan", r"TSNSB"),
                      ("locator", r"TS(?:TP|PT)A"), ("temp", r"GSTTA|GSRRA|TSQTA"), ("tspl", r"TSPL"),
                      ("abutment", r"GSTA|GSAA|SSCA")):
         if re.match(pat, c):
