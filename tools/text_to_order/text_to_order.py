@@ -57,7 +57,7 @@ from openpyxl.utils import get_column_letter
 ACCOUNTS = ("150萬扣", "個人扣")
 CATS = {"implant": "Osstem 植體", "hiossen": "Hiossen 植體", "healing": "Healing", "coping": "Impression coping",
         "analog": "Analog", "danalog": "數位 Analog", "abutment": "Abutment", "locator": "Locator 支台",
-        "temp": "臨時支台", "tspl": "TSPL 支台", "screw": "Abutment screw",
+        "temp": "Temp abutment", "tspl": "TSPL 支台", "screw": "Abutment screw",
         "scan": "Scan body", "other": "其他"}
 PRICES = {"implant": 9500, "hiossen": 10000, "healing": 1100, "coping": 1400, "analog": 400, "abutment": 2000, "screw": 900, "danalog": 1200, "locator": 3000,
           "scan": 2500}
@@ -81,8 +81,8 @@ QTY_RE = re.compile(rf"^[\s.]*(?:(?:[*x:_\-–(]|要)[\s*x:_\-–(]*(?P<a>{N})\s
 LINK_RE = re.compile(r"^(?:\s(?!\s*\d+$)|\]|\((?!\*)[^)]*\)|healing|transfer|coping|regular|rgular|mini|screw|\(r\)|\(m\)|\(rp\)|的|短|長)+", re.I)
 SIZE = r"(?:(?<![A-Z])(?P<hp>[RM]))?(?<![\d.])(?P<w>[2-7](?:\.\d)?)\s*[*x]\s*(?P<l>1\d(?:\.5)?|\d(?:\.[05])?)(?!\d)"
 CODE = (r"(?P<code>PTC(?:MK|IC|LA40|MC|PMS|MT|EM06S|EM12S)|PRCLA40|TWLDSK|GSAB[SB][SMB]|TSNSB(?:[MR][LS](?:TH)?|HDM|HDR)|GSCS40L-G|"
-        r"AHD09SH|SB3H107F|SBS2008I|SBCC4000|OSTIP38|OBT3|GSBP\d\d|MT[RW]100|MERR300|MHCR100|MSR[12]00|SSCI?TI?S?\d{3}|SSFA\d{3}|SSH\d{3}|SSCA\d{3}|"
-        r"(?:GS|TS|GA)\d{0,2}[A-Z]{1,4}\d{3,4}(?:CWH|TH|[A-WYZ](?=\s*x\s*\d)|[A-Z](?![A-Z\d]|\s*\d))?)")
+        r"AHD09SH|SB3H107F|SBS2008I|SBCC4000|OSTIP38|OBT3|GSBP\d\d|MT[RW]100(?:TH)?|MERR300|MHCR100|MSR[12]00|SSCI?TI?S?\d{3}|SSFA\d{3}|SSH\d{3}|SSCA\d{3}|"
+        r"(?:GS|TS|GA)\d{0,2}[A-Z]{1,4}\d{3,4}(?:CWH|TH|WH|[A-WYZ](?=\s*x\s*\d|\s+\d+\s*[支個隻顆])|[A-Z](?![A-Z\d]|\s*\d))?)")
 HEAL = r"(?<![A-Z\d])(?P<heal>[RM]\s?[4-7]0?5?\d(?!\d|\.)|[4-7][05]\d[RM])"
 ABUT = r"(?<![\d.*])(?:(?P<am>[RM]|mini|regular)\s*)?(?P<ab>[3-7]\d[1-7][0-24](?:\s?[RM](?![a-z]))?)(?![\d.])"
 SHORT = r"(?<![\d.])(?P<sw>30|35|40|45|50)(?P<sl>70|85|10|11|13)(?=\s*\*)"
