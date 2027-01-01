@@ -8,7 +8,7 @@
 處理方式
   - 一則訊息裡「150萬扣／扣個人」之後的品項都算那個帳戶，直到下一個標記或訊息結束
   - 分類：植體（Osstem、Hiossen 分開）、healing、coping（impression／transfer／GSTIM／GSTIS／GSPIM／GSPIS）、
-    analog（GSTLA）；數位 analog（TSDLA）和其他料號不套單價，單價留白
+    analog（GSTLA）；數位 analog（TSDLA）；其他料號依 ITEM_PRICES 定價，查不到的單價留白
   - 同一帳戶 7 天內後面的訊息完整包含前面那張單 → 視為重貼，只算後面那張，前面的列在「沒有計入」
   - 沒寫數量以 1 計，和其他不確定的地方一起寫在「檢查」欄並標黃
 
@@ -33,9 +33,16 @@ from openpyxl.utils import get_column_letter
 
 ACCOUNTS = ("150萬扣", "個人扣")
 CATS = {"implant": "Osstem 植體", "hiossen": "Hiossen 植體", "healing": "Healing", "coping": "Impression coping",
-        "analog": "Analog", "danalog": "數位 Analog", "abutment": "Abutment", "screw": "Abutment screw",
+        "analog": "Analog", "danalog": "數位 Analog", "abutment": "Abutment", "locator": "Locator 支台",
+        "temp": "臨時支台", "tspl": "TSPL 支台", "screw": "Abutment screw",
         "scan": "Scan body", "other": "其他"}
-PRICES = {"implant": 9500, "hiossen": 10000, "healing": 1400, "coping": 1100, "analog": 400, "abutment": 2000, "screw": 900}
+PRICES = {"implant": 9500, "hiossen": 10000, "healing": 1400, "coping": 1100, "analog": 400, "abutment": 2000, "screw": 900, "danalog": 1200}
+# 沒有分類單價的依品名定價（牌價）；對不到的留白
+ITEM_PRICES = [(r"PTCMC", 1200), (r"TSQTA4550", 1600), (r"TSPL45(?:42C|64R)", 2300),
+               (r"PTC(?:PMS|EM06S|EM12S)", 500), (r"Sidecut 2\.0", 3500), (r"Lance drill", 3000),
+               (r"drill 2\.2\*", 3000), (r"OBT3|Bone tack 3mm", 850), (r"GSCS40L-G", 3500), (r"Guide pin", 1500),
+               (r"GSBP\d\d", 3500), (r"SB3H107F", 5000), (r"SBS2008I", 3500), (r"SBCC4000", 1500),
+               (r"Bone compaction kit", 60000), (r"Taper kit|新款一階器械盒", 80000)]
 
 DATE_RE = re.compile(r"^(\d{4})/(\d\d)/(\d\d)（.）$")
 MSG_RE = re.compile(r"^(\d\d:\d\d)\t([^\t]*)\t(.*)$")
@@ -80,6 +87,12 @@ def qty_of(m):
     return to_int(next(v for v in m.groupdict().values() if v))
 
 
+def price_of(it, prices):
+    if it["cat"] in prices:
+        return prices[it["cat"]]
+    return next((p for pat, p in ITEM_PRICES if re.match(pat, it["name"], re.I)), None)
+
+
 def dim(s):
     """4 → 4.0；8.5 → 8.5（植體、healing 的直徑統一寫法）"""
     return f"{float(s):.1f}"
@@ -98,7 +111,8 @@ def code_cat(code):
     c = code.upper()
     for cat, pat in (("coping", r"G[SA][TP]I[MS]"), ("danalog", r"[GT]SDLA"), ("analog", r"G[SA]TLA"), ("healing", r"TSHA"),
                      ("screw", r"GSAB"), ("scan", r"TSNSB[MR]L"),
-                     ("abutment", r"(?:GSTA|GSTTA|GSRRA|TSPL|TSTPA|TSPTA|TSQTA|GSAA)")):
+                     ("locator", r"TS(?:TP|PT)A"), ("temp", r"GSTTA|GSRRA|TSQTA"), ("tspl", r"TSPL"),
+                     ("abutment", r"GSTA|GSAA")):
         if re.match(pat, c):
             return cat
     return "other"
@@ -151,7 +165,7 @@ class Parser:
         g = h.groupdict()
         if g.get("code"):
             cat, code = code_cat(g["code"]), g["code"].upper()
-            return cat, f"{code} {sd}" if cat == "abutment" and sd and code[-1].isdigit() else code, []
+            return cat, f"{code} {sd}" if cat in ("abutment", "locator", "temp", "tspl") and sd and code[-1].isdigit() else code, []
         if g.get("lab"):
             s = re.sub(r"[^\d]", "", g["lab"]).ljust(3, "0")
             m = side(g["lab"][0]) or sd
@@ -331,7 +345,7 @@ def write_excel(orders, unknown, prices, out):
             for it in (i for i in o["items"] if not i["why"]):
                 r += 1
                 chk = "；".join(dict.fromkeys(([o["note"]] if o["note"] else []) + it["checks"]))
-                put(ws, r, [o["date"], o["no"], CATS[it["cat"]], it["name"], it["qty"], prices.get(it["cat"]),
+                put(ws, r, [o["date"], o["no"], CATS[it["cat"]], it["name"], it["qty"], price_of(it, prices),
                             f'=IF(F{r}="","",E{r}*F{r})', o["pick"], "、".join(o["place"]), chk, it["raw"], it["line"]],
                     WARN if chk else SUB if shade else None)
         last[acct] = max(r, 2)
@@ -347,9 +361,9 @@ def write_excel(orders, unknown, prices, out):
     for cat, label in CATS.items():
         r += 1
         f = [f"=SUMIFS({rg(a, c)},{rg(a, 'C')},$A{r})" for a in ACCOUNTS for c in "EG"]
-        put(sm, r, [label, prices.get(cat, "未提供")] + f + [f"=C{r}+E{r}", f"=D{r}+F{r}"], None if cat in prices else WARN)
+        put(sm, r, [label, prices.get(cat, "依品項" if cat in ("other", "temp", "tspl") else "未提供")] + f + [f"=C{r}+E{r}", f"=D{r}+F{r}"], None if cat in prices else WARN)
     put(sm, r + 1, ["合計", ""] + [f"=SUM({c}4:{c}{r})" for c in "CDEFGH"], TOTAL, True)
-    sm.cell(r + 2, 1, "黃色分類沒有單價，金額不含這些品項；在明細填入單價後會自動加總。")
+    sm.cell(r + 2, 1, "黃色分類有品項還沒有單價，金額不含那些品項（見「未定價品項」）；在明細填入單價後會自動加總。")
     r += 4
     put(sm, r, ["月份", "", "150萬扣 數量", "150萬扣 金額", "個人扣 數量", "個人扣 金額", "合計數量", "合計金額"], HEAD, True, "FFFFFF")
     a0 = r + 1
@@ -366,7 +380,7 @@ def write_excel(orders, unknown, prices, out):
     tot = Counter()
     for o in good:
         for i in o["items"]:
-            if not i["why"] and i["cat"] not in prices:
+            if not i["why"] and price_of(i, prices) is None:
                 tot[i["cat"], i["name"], o["acct"]] += i["qty"]
     order = list(CATS)
     for r, (c, nm) in enumerate(sorted({k[:2] for k in tot}, key=lambda x: (order.index(x[0]), x[1])), 2):
@@ -416,8 +430,8 @@ def main(argv=None):
     for acct in ACCOUNTS:
         its = [i for o in good if o["acct"] == acct for i in o["items"] if not i["why"]]
         print(f"{acct}：{sum(o['acct'] == acct for o in good)} 張單、{len(its)} 筆、{sum(i['qty'] for i in its)} 個；"
-              f"已定價金額 {sum(i['qty'] * prices.get(i['cat'], 0) for i in its):,}；"
-              f"未定價 {sum(i['qty'] for i in its if i['cat'] not in prices)} 個")
+              f"已定價金額 {sum(i['qty'] * (price_of(i, prices) or 0) for i in its):,}；"
+              f"未定價 {sum(i['qty'] for i in its if price_of(i, prices) is None)} 個")
     print(f"沒有計入：{len(orders) - len(good)} 張；沒寫帳戶：{sum(u[2] == '沒寫' for u in unknown)} 行；看不懂：{sum(u[2] != '沒寫' for u in unknown)} 行")
     print(f"已輸出 {a.output}")
     return 0
