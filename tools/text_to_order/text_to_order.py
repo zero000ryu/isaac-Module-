@@ -3,7 +3,7 @@
 
 用法
   python text_to_order.py 聊天記錄.txt [-o 訂單.xlsx] [--fix 修正.json]
-      [--price implant=9500 --price hiossen=10000 --price healing=1400 --price coping=1100 --price analog=400 --price abutment=2000 --price screw=900 --price locator=3000]
+      [--price implant=9500 --price hiossen=10000 --price healing=1100 --price coping=1100 --price analog=400 --price abutment=2000 --price screw=900 --price locator=3000]
 
 處理方式
   - 一則訊息裡「150萬扣／扣個人」之後的品項都算那個帳戶，直到下一個標記或訊息結束
@@ -36,9 +36,7 @@ CATS = {"implant": "Osstem 植體", "hiossen": "Hiossen 植體", "healing": "Hea
         "analog": "Analog", "danalog": "數位 Analog", "abutment": "Abutment", "locator": "Locator 支台",
         "temp": "臨時支台", "tspl": "TSPL 支台", "screw": "Abutment screw",
         "scan": "Scan body", "other": "其他"}
-PRICES = {"implant": 9500, "hiossen": 10000, "healing": 1400, "coping": 1100, "analog": 400, "abutment": 2000, "screw": 900, "danalog": 1200, "locator": 3000}
-# 對照表有列型號的 healing（TSHA505R 等），其餘用分類單價
-HEALING_MODELS = dict.fromkeys(("R505", "R404", "R405", "R445", "M405", "M407", "R504"), 1100)
+PRICES = {"implant": 9500, "hiossen": 10000, "healing": 1100, "coping": 1100, "analog": 400, "abutment": 2000, "screw": 900, "danalog": 1200, "locator": 3000}
 # 沒有分類單價的依品名定價（牌價）；對不到的留白
 ITEM_PRICES = [(r"PTCMC|PTCMK", 1200), (r"PTCIC|MTR100", 1400), (r"PTCLA40", 500), (r"GSTTA|TSMA", 1600),
                (r"GS(?:17|30)MA[SM]", 3000), (r"TSQTA4550", 1600), (r"TSPL45(?:42C|64R)", 2300),
@@ -90,18 +88,7 @@ def qty_of(m):
     return to_int(next(v for v in m.groupdict().values() if v))
 
 
-def healing_model(name):
-    """Healing R505、Healing R 5.0*5、TSHA505R → R505"""
-    if m := re.match(r"TSHA(\d{3})([RM])", name):
-        return m[2] + m[1]
-    if m := re.match(r"Healing ([RM]) ?(\d)\.(\d)\*(\d)$", name):
-        return m[1] + m[2] + m[3] + m[4]
-    return name.replace("Healing ", "")
-
-
 def price_of(it, prices):
-    if it["cat"] == "healing" and healing_model(it["name"]) in HEALING_MODELS:
-        return HEALING_MODELS[healing_model(it["name"])]
     if it["cat"] in prices:
         return prices[it["cat"]]
     return next((p for pat, p in ITEM_PRICES if re.match(pat, it["name"], re.I)), None)
@@ -374,7 +361,7 @@ def write_excel(orders, unknown, prices, out):
     r = 3
     for cat, label in CATS.items():
         r += 1
-        unit = "依型號" if cat in ("healing", "other", "temp", "tspl") else prices.get(cat, "未提供")
+        unit = "依型號" if cat in ("other", "temp", "tspl") else prices.get(cat, "未提供")
         f = [f"=SUMIFS({rg(a, c)},{rg(a, 'C')},$A{r})" for a in ACCOUNTS for c in "EG"]
         put(sm, r, [label, unit] + f + [f"=C{r}+E{r}", f"=D{r}+F{r}"], None if cat in prices else WARN)
     put(sm, r + 1, ["合計", ""] + [f"=SUM({c}4:{c}{r})" for c in "CDEFGH"], TOTAL, True)
