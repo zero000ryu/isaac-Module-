@@ -3,7 +3,7 @@
 
 用法
   python text_to_order.py 聊天記錄.txt [-o 訂單.xlsx] [--fix 修正.json]
-      [--price implant=9500 --price hiossen=10000 --price healing=1400 --price coping=1100 --price analog=400 --price abutment=2000 --price screw=900]
+      [--price implant=9500 --price hiossen=10000 --price healing=1400 --price coping=1100 --price analog=400 --price abutment=2000 --price screw=900 --price locator=3000]
 
 處理方式
   - 一則訊息裡「150萬扣／扣個人」之後的品項都算那個帳戶，直到下一個標記或訊息結束
@@ -36,7 +36,7 @@ CATS = {"implant": "Osstem 植體", "hiossen": "Hiossen 植體", "healing": "Hea
         "analog": "Analog", "danalog": "數位 Analog", "abutment": "Abutment", "locator": "Locator 支台",
         "temp": "臨時支台", "tspl": "TSPL 支台", "screw": "Abutment screw",
         "scan": "Scan body", "other": "其他"}
-PRICES = {"implant": 9500, "hiossen": 10000, "healing": 1400, "coping": 1100, "analog": 400, "abutment": 2000, "screw": 900, "danalog": 1200}
+PRICES = {"implant": 9500, "hiossen": 10000, "healing": 1400, "coping": 1100, "analog": 400, "abutment": 2000, "screw": 900, "danalog": 1200, "locator": 3000}
 # 沒有分類單價的依品名定價（牌價）；對不到的留白
 ITEM_PRICES = [(r"PTCMC", 1200), (r"TSQTA4550", 1600), (r"TSPL45(?:42C|64R)", 2300),
                (r"PTC(?:PMS|EM06S|EM12S)", 500), (r"Sidecut 2\.0", 3500), (r"Lance drill", 3000),
