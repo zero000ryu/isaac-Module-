@@ -70,7 +70,7 @@
 **在電腦上使用**：到 Actions →「Build 叫貨轉訂單 exe」最新一次執行下載 `text-to-order-windows`（Windows，不用裝 Python），或直接用 `text_to_order.py`（需要 Python 3.9 以上，第一次會自動安裝 openpyxl）。雙擊 → 選 LINE 匯出的 `.txt` → 同一個資料夾會產生 `叫貨訂單_日期.xlsx`。程式旁邊放 `單價表.csv`（兩欄「名稱,單價」，名稱是分類或型號開頭）和 `修正.json` 會自動套用。
 `python tools/text_to_order/text_to_order.py LINE聊天記錄.txt -o 訂單.xlsx`（需要 openpyxl）
 - 從 LINE 匯出的聊天記錄挑出「150萬扣」「個人扣」的叫貨，列出叫貨日期、品名、數量、單價、金額，兩個帳戶各一張明細，另有依分類和月份的總表
-- 預設單價：Osstem 植體 9500、Hiossen 植體 10000、healing 1100、impression／coping 1100、analog 400、abutment 2000（一般支台；臨時支台、TSPL 另計）、locator 3000、abutment screw 900、數位 analog 1200，器械和其他料號查程式裡的 `ITEM_PRICES`；用 `--price scan=1000` 之類的參數修改或增加。沒有單價的品項留白並另外列表
+- 預設單價：Osstem 植體 9500、Hiossen 植體 10000、healing 1100、impression／coping 1400、analog 400、abutment 2000（一般支台；臨時支台、TSPL 另計）、locator 3000、abutment screw 900、數位 analog 1200、scan body 2500，器械和其他料號查程式裡的 `ITEM_PRICES`；用 `--price scan=2000` 之類的參數修改或增加。沒有單價的品項留白並另外列表
 - 7 天內重貼的同一張單只算一次；沒算進去的、沒寫帳戶的叫貨都有列出來
 - 缺貨、退貨、改單等要看對話才知道的情況，用 `--fix 修正.json` 指定（格式見程式開頭說明）。聊天記錄和修正檔含客戶資料，不要放進這個 repo
 

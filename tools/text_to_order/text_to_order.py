@@ -4,11 +4,11 @@
 用法
   雙擊（exe 或 .py）→ 選 LINE 匯出的聊天記錄 → 同一個資料夾會產生「叫貨訂單_日期.xlsx」
   程式旁邊（或聊天記錄旁邊）有這兩個檔就會自動使用：
-    單價表.csv   兩欄「名稱,單價」；名稱是總表的分類（如 Healing）或型號開頭（如 TSNSB），型號優先
+    單價表.csv   兩欄「名稱,單價」；名稱是總表的分類（如 Healing）或型號開頭（如 TSQTA5550），型號優先
     修正.json    人工修正，格式見下面
   也可以用指令：
   python text_to_order.py 聊天記錄.txt [-o 訂單.xlsx] [--fix 修正.json]
-      [--price implant=9500 --price hiossen=10000 --price healing=1100 --price coping=1100 --price analog=400 --price abutment=2000 --price screw=900 --price locator=3000]
+      [--price implant=9500 --price hiossen=10000 --price healing=1100 --price coping=1400 --price analog=400 --price abutment=2000 --price screw=900 --price locator=3000]
 
 處理方式
   - 一則訊息裡「150萬扣／扣個人」之後的品項都算那個帳戶，直到下一個標記或訊息結束
@@ -59,9 +59,11 @@ CATS = {"implant": "Osstem 植體", "hiossen": "Hiossen 植體", "healing": "Hea
         "analog": "Analog", "danalog": "數位 Analog", "abutment": "Abutment", "locator": "Locator 支台",
         "temp": "臨時支台", "tspl": "TSPL 支台", "screw": "Abutment screw",
         "scan": "Scan body", "other": "其他"}
-PRICES = {"implant": 9500, "hiossen": 10000, "healing": 1100, "coping": 1100, "analog": 400, "abutment": 2000, "screw": 900, "danalog": 1200, "locator": 3000}
+PRICES = {"implant": 9500, "hiossen": 10000, "healing": 1100, "coping": 1400, "analog": 400, "abutment": 2000, "screw": 900, "danalog": 1200, "locator": 3000,
+          "scan": 2500}
 # 沒有分類單價的依品名定價（牌價）；對不到的留白
-ITEM_PRICES = [(r"PTCMC|PTCMK", 1200), (r"PTCIC|MTR100", 1400), (r"PTCLA40", 500), (r"GSTTA|TSMA", 1600),
+ITEM_PRICES = [(r"MERR300", 350), (r"MHCR100|MSR[12]00", 1000), (r"Bone profiler", 3500),
+               (r"PTCMC|PTCMK", 1200), (r"PTCIC|MTR100", 1400), (r"PTCLA40", 500), (r"GSTTA|TSMA", 1600),
                (r"GS(?:17|30)MA[SM]", 3000), (r"TSQTA4550", 1600), (r"TSPL45(?:42C|64R)", 2300),
                (r"PTC(?:PMS|EM06S|EM12S)", 500), (r"Sidecut 2\.0", 3500), (r"Lance drill", 3000),
                (r"drill 2\.2\*", 3000), (r"OBT3|Bone tack 3mm", 850), (r"GSCS40L-G", 500), (r"Guide pin", 1500),
@@ -78,8 +80,8 @@ UNIT = r"(?:支|個|隻|顆|組|pc|盒|片)"
 QTY_RE = re.compile(rf"^[\s.]*(?:(?:[*x:_\-–(]|要)[\s*x:_\-–(]*(?P<a>{N})\s*{UNIT}?|(?P<b>{N})\s*{UNIT}|(?<=\s)(?P<c>\d+)$)", re.I)
 LINK_RE = re.compile(r"^(?:\s(?!\s*\d+$)|\]|\((?!\*)[^)]*\)|healing|transfer|coping|regular|rgular|mini|screw|\(r\)|\(m\)|\(rp\)|的|短|長)+", re.I)
 SIZE = r"(?:(?<![A-Z])(?P<hp>[RM]))?(?<![\d.])(?P<w>[2-7](?:\.\d)?)\s*[*x]\s*(?P<l>1\d(?:\.5)?|\d(?:\.[05])?)(?!\d)"
-CODE = (r"(?P<code>PTC(?:MK|IC|LA40|MC|PMS|MT|EM06S|EM12S)|PRCLA40|TWLDSK|GSAB[SB][SMB]|TSNSB(?:ML|RL|HDM|HDR)|GSCS40L-G|"
-        r"AHD09SH|SB3H107F|SBS2008I|SBCC4000|OSTIP38|OBT3|GSBP\d\d|MT[RW]100|"
+CODE = (r"(?P<code>PTC(?:MK|IC|LA40|MC|PMS|MT|EM06S|EM12S)|PRCLA40|TWLDSK|GSAB[SB][SMB]|TSNSB(?:[MR][LS](?:TH)?|HDM|HDR)|GSCS40L-G|"
+        r"AHD09SH|SB3H107F|SBS2008I|SBCC4000|OSTIP38|OBT3|GSBP\d\d|MT[RW]100|MERR300|MHCR100|MSR[12]00|SSCI?TI?S?\d{3}|SSFA\d{3}|SSH\d{3}|SSCA\d{3}|"
         r"(?:GS|TS|GA)\d{0,2}[A-Z]{1,4}\d{3,4}(?:CWH|TH|[A-WYZ](?=\s*x\s*\d)|[A-Z](?![A-Z\d]|\s*\d))?)")
 HEAL = r"(?<![A-Z\d])(?P<heal>[RM]\s?[4-7]0?5?\d(?!\d|\.)|[4-7][05]\d[RM])"
 ABUT = r"(?<![\d.*])(?:(?P<am>[RM]|mini|regular)\s*)?(?P<ab>[3-7]\d[1-7][0-24](?:\s?[RM](?![a-z]))?)(?![\d.])"
@@ -137,10 +139,10 @@ def side(text):
 
 def code_cat(code):
     c = code.upper()
-    for cat, pat in (("coping", r"G[SA][TP]I[MS]"), ("danalog", r"[GT]SDLA"), ("analog", r"G[SA]TLA"), ("healing", r"TSHA"),
-                     ("screw", r"GSAB"), ("scan", r"TSNSB[MR]L"),
+    for cat, pat in (("coping", r"G[SA][TP]I[MS]|SSC(?:IT|TI)"), ("danalog", r"[GT]SDLA"), ("analog", r"G[SA]TLA|SSFA"), ("healing", r"TSHA|SSH"),
+                     ("screw", r"GSAB"), ("scan", r"TSNSB[MR]"),
                      ("locator", r"TS(?:TP|PT)A"), ("temp", r"GSTTA|GSRRA|TSQTA"), ("tspl", r"TSPL"),
-                     ("abutment", r"GSTA|GSAA")):
+                     ("abutment", r"GSTA|GSAA|SSCA")):
         if re.match(pat, c):
             return cat
     return "other"
