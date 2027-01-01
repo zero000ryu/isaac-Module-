@@ -2,6 +2,11 @@
 """叫貨內容轉訂單：從 LINE 匯出的聊天記錄挑出「150萬扣」「個人扣」的叫貨，加上單價，輸出訂單 Excel。
 
 用法
+  雙擊（exe 或 .py）→ 選 LINE 匯出的聊天記錄 → 同一個資料夾會產生「叫貨訂單_日期.xlsx」
+  程式旁邊（或聊天記錄旁邊）有這兩個檔就會自動使用：
+    單價表.csv   兩欄「名稱,單價」；名稱是總表的分類（如 Healing）或型號開頭（如 TSNSB），型號優先
+    修正.json    人工修正，格式見下面
+  也可以用指令：
   python text_to_order.py 聊天記錄.txt [-o 訂單.xlsx] [--fix 修正.json]
       [--price implant=9500 --price hiossen=10000 --price healing=1100 --price coping=1100 --price analog=400 --price abutment=2000 --price screw=900 --price locator=3000]
 
@@ -17,15 +22,33 @@
   keep    [行號]                      自動判為重貼、但其實要算的單
   replace {"行號": [[分類, 品名, 數量], ...]}   用指定品項取代那一行
   add     {"行號": "150萬扣"}         沒寫標記、但要算進某帳戶的行（從那一行開始）
+  lines   {"行號": "日期|文字"}       那一行原本的內容；重新匯出後行號移動時用來重新對位，對不到就不套用並提醒
   note    {"行號": "說明"}            加到「檢查」欄（標記行 → 整張；品項行 → 那一行）
 """
 import argparse
+import csv
 import datetime as dt
+import io
 import json
+import os
 import re
+import subprocess
 import sys
 import unicodedata
 from collections import Counter
+
+try:
+    import openpyxl  # noqa: F401
+except ImportError:
+    if getattr(sys, "frozen", False):
+        raise
+    print("第一次使用，正在安裝 openpyxl（讀寫 Excel 的套件）…")
+    subprocess.run([sys.executable, "-m", "pip", "install", "--user", "openpyxl"], check=False)
+    import importlib
+    import site
+    if site.getusersitepackages() not in sys.path:
+        sys.path.append(site.getusersitepackages())
+    importlib.invalidate_caches()
 
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
@@ -44,6 +67,7 @@ ITEM_PRICES = [(r"PTCMC|PTCMK", 1200), (r"PTCIC|MTR100", 1400), (r"PTCLA40", 500
                (r"drill 2\.2\*", 3000), (r"OBT3|Bone tack 3mm", 850), (r"GSCS40L-G", 500), (r"Guide pin", 1500),
                (r"GSBP\d\d", 3500), (r"SB3H107F", 5000), (r"SBS2008I", 3500), (r"SBCC4000", 1500),
                (r"Bone compaction kit", 60000), (r"Taper kit|新款一階器械盒", 80000)]
+MODEL_PRICES = []  # 單價表.csv 裡的型號，長的優先
 
 DATE_RE = re.compile(r"^(\d{4})/(\d\d)/(\d\d)（.）$")
 MSG_RE = re.compile(r"^(\d\d:\d\d)\t([^\t]*)\t(.*)$")
@@ -89,6 +113,9 @@ def qty_of(m):
 
 
 def price_of(it, prices):
+    for key, p in MODEL_PRICES:
+        if re.sub(r"^(?:Healing|Abutment) (?=[RM]?\d)", "", it["name"]).upper().startswith(key):
+            return p
     if it["cat"] in prices:
         return prices[it["cat"]]
     return next((p for pat, p in ITEM_PRICES if re.match(pat, it["name"], re.I)), None)
@@ -406,38 +433,174 @@ def write_excel(orders, unknown, prices, out):
     return good
 
 
+def app_dir():
+    return os.path.dirname(os.path.abspath(sys.executable if getattr(sys, "frozen", False) else __file__))
+
+
+def beside(chat, name):
+    """聊天記錄旁邊或程式旁邊的檔案"""
+    for d in (os.path.dirname(os.path.abspath(chat)), app_dir()):
+        if os.path.isfile(os.path.join(d, name)):
+            return os.path.join(d, name)
+    return None
+
+
+def load_prices(path, prices):
+    with open(path, "rb") as f:
+        raw = f.read()
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = raw.decode("cp950")  # Excel 存的 CSV 是 Big5
+    names = {v.upper(): k for k, v in CATS.items()}
+    models = []
+    for n, row in enumerate(csv.reader(io.StringIO(text)), 1):
+        name = row[0].strip() if row else ""
+        p = re.sub(r"[,$\s]|NT|元", "", row[1]) if len(row) > 1 else ""
+        if not name or not p or name == "名稱":
+            continue
+        if not re.fullmatch(r"\d+(\.\d+)?", p):
+            raise SystemExit(f"單價表第 {n} 行的單價看不懂：{row[1]}")
+        p = float(p) if "." in p else int(p)
+        if name.upper() in names:
+            prices[names[name.upper()]] = p
+        else:
+            models.append((name.upper(), p))
+    MODEL_PRICES[:] = sorted(models, key=lambda x: -len(x[0]))
+
+
+def realign(fix, chat):
+    """重新匯出後行號可能移動：用日期和文字把修正對回正確的行，回傳（新的修正, 對不到的數量）"""
+    want = fix.get("lines")
+    if not want:
+        return fix, 0
+    where = {}
+    for n, date, _, _, text in chat:
+        where.setdefault(f"{date}|{text}", []).append(n)
+    moved, lost = {}, 0
+    for k, sig in want.items():
+        hits = where.get(sig, [])
+        if int(k) in hits:
+            moved[k] = k
+    shift = 0
+    for k in sorted(want, key=int):
+        if k in moved:
+            shift = 0
+            continue
+        hits = where.get(want[k], [])
+        if hits:  # 同一天同樣文字有好幾行時，取最接近目前位移的
+            best = min(hits, key=lambda n: abs(n - int(k) - shift))
+            shift, moved[k] = best - int(k), str(best)
+        else:
+            lost += 1
+    out = {"keep": [int(moved[str(k)]) for k in fix.get("keep", []) if str(k) in moved]}
+    for part in ("skip", "replace", "add", "note"):
+        out[part] = {moved[k]: v for k, v in fix.get(part, {}).items() if k in moved}
+    return out, lost
+
+
+def pick_file():
+    """雙擊執行時跳出選檔視窗；沒有視窗環境就請使用者輸入路徑"""
+    try:
+        import tkinter
+        from tkinter import filedialog
+        root = tkinter.Tk()
+        root.withdraw()
+        root.attributes("-topmost", True)
+        path = filedialog.askopenfilename(parent=root, title="選擇 LINE 匯出的聊天記錄（.txt）",
+                                          filetypes=[("LINE 聊天記錄", "*.txt"), ("所有檔案", "*.*")])
+        root.destroy()
+        return path
+    except Exception:  # noqa: BLE001
+        return input("把聊天記錄 .txt 拖進來，再按 Enter：").strip().strip('"')
+
+
+def free_path(path):
+    stem, ext = os.path.splitext(path)
+    n = 2
+    while os.path.exists(path):
+        path, n = f"{stem}-{n}{ext}", n + 1
+    return path
+
+
 def main(argv=None):
     for stream in (sys.stdout, sys.stderr):
-        if hasattr(stream, "reconfigure"):
+        if stream and hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description="LINE 叫貨內容轉訂單 Excel")
-    ap.add_argument("chat", help="LINE 匯出的聊天記錄 .txt")
-    ap.add_argument("-o", "--output", default="叫貨訂單.xlsx")
-    ap.add_argument("--fix", help="人工修正 .json")
+    ap.add_argument("chat", nargs="?", help="LINE 匯出的聊天記錄 .txt；不給就跳出選檔視窗")
+    ap.add_argument("-o", "--output", help="輸出檔名（預設放在聊天記錄旁邊）")
+    ap.add_argument("--fix", help="人工修正 .json（預設用旁邊的 修正.json）")
+    ap.add_argument("--price-list", help="單價表 .csv（預設用旁邊的 單價表.csv）")
     ap.add_argument("--price", action="append", default=[], metavar="分類=單價", help="分類：" + "、".join(CATS))
     a = ap.parse_args(argv)
+    path = a.chat or pick_file()
+    if not path:
+        print("沒有選檔案。")
+        return 1
+    if not os.path.isfile(path):
+        print(f"找不到檔案：{path}")
+        return 1
+    try:
+        chat = read_chat(path)
+    except UnicodeDecodeError:
+        print("這個檔案不是 UTF-8 文字檔，請直接用 LINE 匯出的 .txt。")
+        return 1
+
     prices = dict(PRICES)
+    MODEL_PRICES.clear()
+    plist = a.price_list or beside(path, "單價表.csv")
+    if plist:
+        load_prices(plist, prices)
+        print(f"使用單價表：{plist}")
     for p in a.price:
         k, _, v = p.partition("=")
         if k not in CATS or not re.fullmatch(r"\d+(\.\d+)?", v):
             ap.error(f"--price 格式錯誤：{p}")
         prices[k] = float(v) if "." in v else int(v)
-    fix = {}
-    if a.fix:
-        with open(a.fix, encoding="utf-8") as f:
-            fix = json.load(f)
-    orders, unknown = extract(read_chat(a.chat), fix)
+    fix, fpath = {}, a.fix or beside(path, "修正.json")
+    if fpath:
+        with open(fpath, encoding="utf-8-sig") as f:
+            fix, lost = realign(json.load(f), chat)
+        print(f"使用修正檔：{fpath}")
+        if lost:
+            print(f"注意：有 {lost} 筆修正在這份聊天記錄裡找不到，沒有套用。")
+    orders, unknown = extract(chat, fix)
     drop_resends(orders, set(fix.get("keep", [])))
-    good = write_excel(orders, unknown, prices, a.output)
+    if not orders:
+        print("沒有找到「150萬扣」或「個人扣」的叫貨。請確認是電腦版 LINE 匯出的聊天記錄。")
+        return 1
+    out = a.output or free_path(os.path.join(os.path.dirname(os.path.abspath(path)), f"叫貨訂單_{dt.date.today():%Y%m%d}.xlsx"))
+    good = write_excel(orders, unknown, prices, out)
     for acct in ACCOUNTS:
         its = [i for o in good if o["acct"] == acct for i in o["items"] if not i["why"]]
         print(f"{acct}：{sum(o['acct'] == acct for o in good)} 張單、{len(its)} 筆、{sum(i['qty'] for i in its)} 個；"
               f"已定價金額 {sum(i['qty'] * (price_of(i, prices) or 0) for i in its):,}；"
               f"未定價 {sum(i['qty'] for i in its if price_of(i, prices) is None)} 個")
-    print(f"沒有計入：{len(orders) - len(good)} 張；沒寫帳戶：{sum(u[2] == '沒寫' for u in unknown)} 行；看不懂：{sum(u[2] != '沒寫' for u in unknown)} 行")
-    print(f"已輸出 {a.output}")
+    print(f"沒有計入：{len(orders) - len(good)} 張；沒寫帳戶：{sum(u[2] == '沒寫' for u in unknown)} 行；"
+          f"看不懂：{sum(u[2] != '沒寫' for u in unknown)} 行")
+    print(f"已輸出：{out}")
+    if not a.chat and hasattr(os, "startfile"):
+        os.startfile(out)
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    code = 1
+    try:
+        code = main()
+    except SystemExit as e:
+        if isinstance(e.code, str):
+            print(e.code)
+        else:
+            code = e.code
+    except Exception as e:  # noqa: BLE001  雙擊執行時視窗會馬上關掉，要讓人看得到錯誤
+        import traceback
+        traceback.print_exc()
+        print(f"發生錯誤：{e}")
+    if os.name == "nt" and not any(x.startswith("-") for x in sys.argv[1:]):
+        try:
+            input("\n按 Enter 關閉視窗…")
+        except EOFError:
+            pass
+    sys.exit(code)

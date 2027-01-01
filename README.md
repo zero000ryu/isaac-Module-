@@ -66,6 +66,8 @@
 - 離線版：`python tools/merge_orders/merge_orders.py 資料夾`（需要 openpyxl）或 Windows 執行檔（GitHub Actions「Build 訂貨彙整加總 exe」打包），每個客戶輸出一個「客戶名稱_訂貨總彙整_起月-迄月.xlsx」
 
 ## 叫貨內容轉訂單（`tools/text_to_order/text_to_order.py`）
+
+**在電腦上使用**：到 Actions →「Build 叫貨轉訂單 exe」最新一次執行下載 `text-to-order-windows`（Windows，不用裝 Python），或直接用 `text_to_order.py`（需要 Python 3.9 以上，第一次會自動安裝 openpyxl）。雙擊 → 選 LINE 匯出的 `.txt` → 同一個資料夾會產生 `叫貨訂單_日期.xlsx`。程式旁邊放 `單價表.csv`（兩欄「名稱,單價」，名稱是分類或型號開頭）和 `修正.json` 會自動套用。
 `python tools/text_to_order/text_to_order.py LINE聊天記錄.txt -o 訂單.xlsx`（需要 openpyxl）
 - 從 LINE 匯出的聊天記錄挑出「150萬扣」「個人扣」的叫貨，列出叫貨日期、品名、數量、單價、金額，兩個帳戶各一張明細，另有依分類和月份的總表
 - 預設單價：Osstem 植體 9500、Hiossen 植體 10000、healing 1100、impression／coping 1100、analog 400、abutment 2000（一般支台；臨時支台、TSPL 另計）、locator 3000、abutment screw 900、數位 analog 1200，器械和其他料號查程式裡的 `ITEM_PRICES`；用 `--price scan=1000` 之類的參數修改或增加。沒有單價的品項留白並另外列表

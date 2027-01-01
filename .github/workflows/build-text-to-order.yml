@@ -1,0 +1,51 @@
+name: Build 叫貨轉訂單 exe
+
+on:
+  push:
+    paths:
+      - tools/text_to_order/**
+      - .github/workflows/build-text-to-order.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install openpyxl pyinstaller
+      - name: Build exe
+        run: pyinstaller --onefile --console --hidden-import tkinter --hidden-import tkinter.filedialog --name 叫貨轉訂單 tools/text_to_order/text_to_order.py
+      - name: Smoke test
+        shell: python
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          import glob, os, shutil, subprocess, openpyxl
+          os.makedirs("smoke", exist_ok=True)
+          chat = ('[LINE] 測試\r\n\r\n2026/01/05（一）\r\n09:00\tA\t"150萬扣。週一拿\nOsstem\n4.0*10 X3\nHealing\nR4.5*5-2支"\r\n'
+                  '09:01\tA\t"扣個人\nGSTLA400兩支"\r\n\r\n2026/01/06（二）\r\n'
+                  '09:00\tA\t"150萬扣。週三拿\nOsstem\n4.0*10 X3\nHealing\nR4.5*5-2支\nGSABSS x2"\r\n')
+          open("smoke/聊天.txt", "w", encoding="utf-8", newline="").write(chat)
+          open("smoke/單價表.csv", "w", encoding="cp950").write("名稱,單價\nOsstem 植體,9000\nGSABSS,800\n")
+          for cmd in (["dist/叫貨轉訂單.exe"], ["python", "tools/text_to_order/text_to_order.py"]):
+              for f in glob.glob("smoke/*.xlsx"): os.remove(f)
+              p = subprocess.run(cmd + ["smoke/聊天.txt"], capture_output=True, input=b"", timeout=120)
+              out = p.stdout.decode("utf-8", "replace") + p.stderr.decode("utf-8", "replace")
+              print(out)
+              assert p.returncode == 0, p.returncode
+              ws = openpyxl.load_workbook(glob.glob("smoke/叫貨訂單_*.xlsx")[0])["150萬扣"]
+              got = [[c.value for c in r][3:6] for r in ws.iter_rows(min_row=2, max_row=4)]
+              assert got == [["Osstem 4.0*10", 3, 9000], ["Healing R 4.5*5", 2, 1100], ["GSABSS", 2, 800]], got
+          print("OK")
+      - uses: actions/upload-artifact@v4
+        with:
+          name: text-to-order-windows
+          path: dist/叫貨轉訂單.exe
+          retention-days: 30
