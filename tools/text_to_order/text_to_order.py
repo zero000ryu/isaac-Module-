@@ -63,13 +63,13 @@ ACCOUNTS = ("150萬扣", "個人扣")
 CATS = {"implant": "Osstem 植體", "hiossen": "Hiossen 植體", "healing": "Healing", "coping": "Impression coping",
         "analog": "Analog", "danalog": "數位 Analog", "abutment": "Abutment", "locator": "Locator 支台",
         "temp": "Temp abutment", "tspl": "TSPL 支台", "screw": "Abutment screw",
-        "scan": "Scan body", "other": "其他"}
+        "scan": "Scan body", "mua": "MUA", "other": "其他"}
 PRICES = {"implant": 9500, "hiossen": 10000, "healing": 1100, "coping": 1400, "analog": 400, "abutment": 2000, "screw": 900, "danalog": 1200, "locator": 3000,
-          "scan": 2500}
+          "scan": 2500, "mua": 3000}
 # 沒有分類單價的依品名定價（牌價）；對不到的留白
 ITEM_PRICES = [(r"MERR300", 350), (r"MHCR100|MSR[12]00", 1000), (r"Bone profiler|Fixture driver|Extension driver", 3500),
                (r"PTCMC|PTCMK", 1200), (r"PTCIC|MTR100", 1400), (r"PTCLA40", 500), (r"GSTTA|TSMA", 1600),
-               (r"GS(?:17|30)MA[SM]", 3000), (r"TSQTA[45]550", 1600), (r"TSPL45(?:42C|64R)", 2300),
+               (r"TSQTA[45]550", 1600), (r"TSPL45(?:42C|64R)", 2300),
                (r"PTC(?:PMS|EM06S|EM12S)", 500), (r"Sidecut 2\.0", 3500), (r"Lance drill", 3000),
                (r"drill 2\.2\*", 3000), (r"OBT\d|Bone tac", 850), (r"GSCS40L-G", 500), (r"Guide pin", 1500),
                (r"GSBP\d\d", 3500), (r"SB3H107F", 5000), (r"SBS2008I", 3500), (r"SBCC4000", 1500),
@@ -151,7 +151,7 @@ def code_cat(code):
     c = code.upper()
     for cat, pat in (("coping", r"G[SA][TP]I|SSC(?:IT|TI)"), ("danalog", r"[GT]SDLA"), ("analog", r"G[SA]TLA|SSFA"), ("healing", r"TSHA|SSH"),
                      ("screw", r"GSAB"), ("scan", r"TSNSB"),
-                     ("locator", r"TS(?:TP|PT)A"), ("temp", r"GSTTA|GSRRA|TSQTA"), ("tspl", r"TSPL"),
+                     ("locator", r"TS(?:TP|PT)A"), ("temp", r"GSTTA|GSRRA|TSQTA"), ("tspl", r"TSPL"), ("mua", r"GS(?:17|30)M"),
                      ("abutment", r"GSTA|GSAA|SSCA")):
         if re.match(pat, c):
             return cat
