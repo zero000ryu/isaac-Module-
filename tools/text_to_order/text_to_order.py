@@ -287,9 +287,13 @@ def extract(chat, fix):
                 loose, loose_msg = Parser(), msg
             if orders and who == orders[0]["who"] and k not in skip:
                 items, _ = loose.line(text)
-                items = [i for i in items if i[0] != "other" and "沒寫數量，以 1 計" not in i[3]]
+                # 有完整料號就算；只有尺寸又沒寫數量的，要同一則訊息前面已經有叫貨才算
+                more = bool(unknown) and unknown[-1][2] == "沒寫" and unknown[-1][5] == msg
+                ask = re.search(r"牌價|多少|沒錯|有貨", text)
+                items = [i for i in items if not ask and (re.search(CODE, text, re.I) or i[0] != "other" and (
+                    more or "沒寫數量，以 1 計" not in i[3]))]
                 if items:
-                    unknown.append((n, date, "沒寫", text, "像叫貨，但沒寫是 150萬 還是個人"))
+                    unknown.append((n, date, "沒寫", text, "像叫貨，但沒寫是 150萬 還是個人", msg))
             continue
         cur["place"] += [p for p in PLACE_RE.findall(text) if p not in cur["place"]]
         if k in replace:
@@ -299,12 +303,12 @@ def extract(chat, fix):
         else:
             items, ok = cur["parser"].line(text)
         if not ok and not cur["why"]:
-            unknown.append((n, date, cur["acct"], text, "看不懂，沒有計入"))
+            unknown.append((n, date, cur["acct"], text, "看不懂，沒有計入", msg))
         for c, nm, q, chk in items:
             own = skip.get(k, "") if n != cur["line"] else ""
             extra = [note[k]] if k in note and n != cur["line"] else []
             cur["items"].append({"cat": c, "name": nm, "qty": q, "checks": chk + extra, "line": n, "raw": text, "why": own})
-    return orders, unknown
+    return orders, [u[:5] for u in unknown]
 
 
 def bag(o):
