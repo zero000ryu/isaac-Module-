@@ -89,7 +89,7 @@ footer{background:var(--soft);padding-block:20px 32px;font-size:14px;color:var(-
 <label>金額（元）<input id="s-amt" type="number" min="1000" step="1000"></label>
 <label>開始年份<select id="s-start"></select></label></div>
 <p class="say" id="ssay"></p>
-<p class="key"><i style="background:var(--bar)"></i><span id="sname"></span><i style="background:var(--mute)"></i>同樣的錢買大盤（含息）</p>
+<p class="key"><i style="background:var(--bar)"></i><span id="sname"></span><i style="background:var(--mute)"></i>同樣的錢買大盤（含息）<i style="background:var(--line)"></i>累計投入</p>
 <svg class="line" id="sch" role="img" aria-label="單檔投資與大盤的市值變化"></svg><p class="tip" id="stip"></p>
 <p>股利全部再投入，已扣買賣手續費與證交稅；大盤以加權報酬指數計算，實際買 ETF 還有管理費。挑一檔「現在已經很成功」的股票回頭試算，結果一定漂亮，不代表當年就選得到它。</p>
 </section>
@@ -138,8 +138,11 @@ function draw(){
  $('count').textContent=`符合 ${shown.length} 檔`;
  $('tb').innerHTML=shown.slice(0,limit).map(r=>`<tr><td style="padding:0"><button class="star" data-star="${esc(r.code)}" aria-pressed="false" aria-label="${star.has(r.code)?'取消收藏':'收藏'} ${esc(r.name)}">${star.has(r.code)?'★':'☆'}</button></td><td class="name"><button class="open" data-open="${esc(r.code)}">${esc(r.name)}<small>${esc(r.code)} ${esc(r.ind)}</small></button></td>${COLS.map(c=>c==='tag'?`<td class="tag">${tag(r)}<small>${r.fair?'合理價 '+fmt('fair',r.fair):''}</small></td>`:c==='five'?`<td>${five(r)}</td>`:c===COLS[0]?`<td class="score">${fmt(c,r[c])}</td>`:c==='close'?`<td>${fmt(c,r.close)}<small>${fmt('chg',r.chg)}</small></td>`:`<td>${fmt(c,r[c])}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${COLS.length+2}" style="text-align:left;padding:24px 10px">${st.p===WATCH&&!star.size?'還沒有收藏。在任一策略的名單按 ☆ 就會出現在這裡。':'沒有符合的股票，放寬條件再試。'}</td></tr>`;
  $('more').hidden=shown.length<=limit;head();save('tw-state2',st)}
+let bs;
+// 選股頁直接寫出這套條件的歷史成績，輸給大盤也照寫
+function base(){if(!hm)return '';if(!bs){const r=TW.backtest(H,hm,{});bs=` 過去十年照這套條件每年換股，年化報酬 ${r.stat.cagr.toFixed(1)}%，${r.stat.cagr<r.bstat.cagr?'輸給':'勝過'}大盤的 ${r.bstat.cagr.toFixed(1)}%。`}return bs}
 function controls(){
- $('presets').innerHTML=P.map(([n],i)=>`<button data-p="${i}" aria-pressed="${st.p===i}">${n}</button>`).join('');$('why').textContent=P[st.p][1];
+ $('presets').innerHTML=P.map(([n],i)=>`<button data-p="${i}" aria-pressed="${st.p===i}">${n}</button>`).join('');$('why').textContent=P[st.p][1]+(st.p?'':base());
  for(const k of['q','mkt','ind'])$(k).value=st[k];
  $('conds').innerHTML=st.conds.map(([k,a,b],i)=>`<div class="cond"><select id="c${i}k" data-c="${i}" data-j="0" aria-label="指標">${Object.entries(F).map(([f,[n,u]])=>`<option value="${f}"${f===k?' selected':''}>${n}${u?`（${u}）`:''}</option>`).join('')}</select><input id="c${i}a" data-c="${i}" data-j="1" type="number" step="any" placeholder="最小" aria-label="最小值" value="${a??''}"><input id="c${i}b" data-c="${i}" data-j="2" type="number" step="any" placeholder="最大" aria-label="最大值" value="${b??''}"><button data-del="${i}" aria-label="刪除條件">✕</button></div>`).join('');
  $('weights').innerHTML=S.map(([k,n],i)=>`<label>${n}權重 <b id="wv${i}">${st.w[i]}</b><input id="w${i}" data-w="${i}" type="range" min="0" max="5" value="${st.w[i]}"></label>`).join('')}
