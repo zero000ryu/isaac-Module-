@@ -1,0 +1,51 @@
+name: Update Taiwan stock data
+
+on:
+  schedule:
+    - cron: '37 11 * * 1-5'   # weekdays 19:37 Taiwan time, after prices and 三大法人 are published
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: update-tw-stocks
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # published prices never change, so every run only downloads the new days; the first run takes about 30 minutes
+      - uses: actions/cache/restore@v4
+        with:
+          path: .cache/tw
+          key: tw-${{ github.run_id }}
+          restore-keys: tw-
+      - run: python -u scripts/build_tw_stocks.py
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: .cache/tw
+          key: tw-${{ github.run_id }}-${{ github.run_attempt }}
+      - run: node scripts/test_tw_engine.js
+      - name: Commit and publish if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add data/tw_stocks.json data/tw_history.json
+          if git diff --cached --quiet; then echo "No data changes"; exit 0; fi
+          git commit -m "Update Taiwan stock data $(TZ=Asia/Taipei date +%F)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run pages.yml --ref main

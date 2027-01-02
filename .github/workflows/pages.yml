@@ -46,6 +46,12 @@ jobs:
           <title>美股篩選已搬家</title></head>
           <body><p>美股篩選已搬到 <a href="https://zero000ryu.github.io/invest/">https://zero000ryu.github.io/invest/</a></p></body></html>
           HTML
+      - name: Taiwan stock screener at /tw/
+        run: |
+          mkdir -p _site/tw/data
+          cp tw-stocks.html _site/tw/index.html
+          cp tw-engine.js _site/tw/
+          cp data/tw_stocks.json data/tw_history.json _site/tw/data/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
